@@ -10,16 +10,24 @@ Typical uses for a book distributor:
   with email, phone, website and directors.
 - **Syncing** — `export_schools` returns a flat table; with `changed_since` only the changes.
 - **Mapping books to goals** — `search_minimumdoelen` and `get_goal_set_outline` per level, grade and subject.
+- **Print-run estimates** — `school_pupils_by_grade`: pupils per leerjaar (and per studierichting in SO) per school,
+  compared with the previous year.
 
-## Tools (v0.1)
+## Tools
 
 | Tool | Purpose |
 |---|---|
 | `search_schools` | Search institutions (filters: name, municipality, province, postcode, level, network, koepel, bestuur, scholengemeenschap, changed since) |
-| `get_school` | Full institution profile, optionally with its sites |
+| `get_school` | Full institution profile, optionally with sites, pupils per grade and organised offer |
 | `export_schools` | Flat column/row export for CRM syncs |
 | `search_school_locations` / `get_school_location` | Vestigingsplaatsen and lesplaatsen |
 | `list_codes` | Official code lists (net, instellingstype, hoofdstructuur, studierichting, …) |
+| `school_pupils_by_grade` | Pupils per grade / study programme for 1-25 schools, vs. previous year |
+| `get_enrolment_counts` | Raw enrolment counts per site and class group or per institution (BaO, SO, DKO, VWO; since 2013) |
+| `search_class_groups` | Catalogue of administratieve groepen (BaO, SO, DKO) |
+| `list_school_offer` | What schools organise per site and school year (or which schools organise a group) |
+| `search_adult_education_offer` | VWO opleidingen and modules |
+| `list_school_years` | Available enrolment and offer years |
 | `list_goal_frameworks` | Goal frameworks and minimum-goal levels |
 | `get_goal_filters` | Allowed filters and values per framework/level |
 | `search_minimumdoelen` | Current minimum goals per level (kleuter, lager, secundair per graad) |
@@ -32,8 +40,6 @@ See [SERVICE_SPEC.md](SERVICE_SPEC.md) for parameters, output and error codes an
 
 ## Roadmap
 
-- **v0.2** — Onderwijsaanbod (BAO/SO/DKO/VWO) and Inschrijvingsaantallen, with `school_pupils_by_grade`
-  (pupils per leerjaar/studierichting per school) for print-run estimates.
 - **v0.3** — Structuuronderdelen, Beroepskwalificaties and Opleidingstrajecten.
 
 ## Development

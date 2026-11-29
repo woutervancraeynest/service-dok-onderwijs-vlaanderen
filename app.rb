@@ -2,6 +2,7 @@ require "sinatra/base"
 require "json"
 
 require_relative "lib/tools/schools"
+require_relative "lib/tools/offer"
 require_relative "lib/tools/goals"
 
 class DokService < Sinatra::Base
@@ -12,6 +13,12 @@ class DokService < Sinatra::Base
     "search_school_locations" => Tools::SearchSchoolLocations,
     "get_school_location" => Tools::GetSchoolLocation,
     "list_codes" => Tools::ListCodes,
+    "school_pupils_by_grade" => Tools::SchoolPupilsByGrade,
+    "get_enrolment_counts" => Tools::GetEnrolmentCounts,
+    "search_class_groups" => Tools::SearchClassGroups,
+    "list_school_offer" => Tools::ListSchoolOffer,
+    "search_adult_education_offer" => Tools::SearchAdultEducationOffer,
+    "list_school_years" => Tools::ListSchoolYears,
     "list_goal_frameworks" => Tools::ListGoalFrameworks,
     "get_goal_filters" => Tools::GetGoalFilters,
     "search_minimumdoelen" => Tools::SearchMinimumdoelen,

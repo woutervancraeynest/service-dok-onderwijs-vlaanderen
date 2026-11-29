@@ -1,6 +1,7 @@
 require_relative "base"
 require_relative "../onderwijs/school"
 require_relative "../onderwijs/cache"
+require_relative "offer"
 
 module Tools
   # Filters shared by search_schools and export_schools (Instelling API v2).
@@ -65,7 +66,11 @@ module Tools
   end
 
   class GetSchool < Base
-    INCLUDES = %w[locations].freeze
+    include OfferParams
+    include PupilAggregation
+
+    INCLUDES = %w[locations pupils offer].freeze
+    MAX_OFFER = 200
 
     def call
       number = integer_param("number", min: 1) || raise(InvalidParams, "number is required")
@@ -85,7 +90,41 @@ module Tools
 
     private
 
-    def add_includes(_result, _record, _includes); end
+    def add_includes(result, record, includes)
+      level = Onderwijs::Offer::INSTITUTION_LEVELS[record.dig("instelling_niveau", "code")]
+      return if level.nil? || (includes & %w[pupils offer]).empty?
+
+      number = record["instelling_nummer"]
+      result[:pupils] = pupils(number, level) if includes.include?("pupils")
+      result[:offer] = offer(number, level) if includes.include?("offer")
+    end
+
+    def pupils(number, level)
+      if %w[bao so dko].include?(level)
+        year = latest_enrolment_year(level)
+        summary = pupils_by_grade([number], [level], year: year, compare: true, programmes: false, per_location: false).first
+        return summary&.slice(:total, :previous_total, :by_grade)&.merge(school_year: "#{year}-#{year + 1}")
+      end
+
+      data = client.get("#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/inschrijvingsaantalperinstelling",
+                        { filter_instelling_nummer: number, filter_schooljaar: [latest_enrolment_year(level)], size: 10 })
+      row = Array(data["content"]).first
+      row && { school_year: "#{row['schooljaar']}-#{row['schooljaar'].to_i + 1}", total: Onderwijs::Offer.count(row["aantal_inschrijvingen"]) }
+    end
+
+    def offer(number, level)
+      base = Onderwijs::Offer::OFFER_PATHS[level]
+      path = level == "vwo" ? "#{base}/ingerichteopleidingsvariant" : "#{base}/ingerichteadministratievegroep"
+      data = client.get(path, { filter_instelling_nummer: number, size: MAX_OFFER })
+      Array(data["content"]).map do |r|
+        {
+          location_number: r["instellingslocatie_vestigingsnummer"],
+          code: r["administratievegroep_code"] || r["opleidingsvariant_code"],
+          name: r["administratievegroep_omschrijving"] || r["opleidingsvariant_omschrijving"],
+          school_year: r["schooljaar"]
+        }.compact
+      end
+    end
 
     def locations(number, situation_date)
       data = client.get(Onderwijs::School::LOCATIE_PATH,

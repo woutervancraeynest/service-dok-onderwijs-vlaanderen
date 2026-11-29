@@ -29,6 +29,9 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
   **404 `NO_DATA_FOUND` means an empty result**. Goal texts are HTML with MathML (`Onderwijs::HtmlText`).
 - Minimumdoelen: BaO uses `versie=2.0` with types "Te bereiken minimumdoelen op populatieniveau/individueel niveau"
   (lager per vakdiscipline, 4de/6de leerjaar). SO uses `versie=2.1` with type "Eindtermen"/"Specifieke eindtermen".
+- Inschrijvingsaantal: BaO class groups are per leerjaar (kleuter as one group); ~10% of SO enrolment codes of past
+  years are no longer in the class group catalogue (also not via the detail endpoint) → "Overig" bucket.
+  Without `filter_schooljaar` only the latest year is returned. The catalogue has hardly any history (2025 works, 2023 and older are empty).
 - `/onderwijsdoelen/filters/{code}` gives the fixed parameters (`vaste_filters`) and allowed filter values per
   framework; see `Onderwijs::Frameworks`.
 
@@ -38,7 +41,8 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
 - `lib/onderwijs/client.rb` — HTTP client, one retry on 429/502/503/504, error mapping.
 - `lib/onderwijs/school.rb` — Instelling/Instellingslocatie normalization and export columns.
 - `lib/onderwijs/goal.rb`, `html_text.rb`, `frameworks.rb` — goal normalization, HTML/MathML → text, frameworks.
-- `lib/onderwijs/cache.rb` — TTL cache for public reference data.
+- `lib/onderwijs/offer.rb` — offer/enrolment paths, class group catalogue (cached), grade bucketing.
+- `lib/onderwijs/cache.rb` — TTL cache for public reference data; concurrent misses for one key load once.
 - `lib/tools/` — tool handlers; `base.rb` holds parameter parsing, paging and error handling.
 - `docs/specs/` — OpenAPI specs of all 16 catalogue APIs (reference for later phases).
 - `spec/fixtures/` — real API responses (public data, no keys).

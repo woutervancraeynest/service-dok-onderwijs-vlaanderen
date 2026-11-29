@@ -55,6 +55,31 @@ Source: Instelling API v2 and Instellingslocatie API v1 (data refreshed 5× per 
 Koepels, besturen and scholengemeenschappen are institutions themselves: filter with their instellingsnummer
 (e.g. koepel 61581 Katholiek Onderwijs Vlaanderen, 111311 GO!).
 
+## Offer and enrolment tools
+
+Sources: Onderwijsaanbod BAO/SO/DKO (v2) and VWO (v1), Inschrijvingsaantal BaO/SO/DKO/VWO (v1).
+School years are written as their start year (2025 = 2025-2026). Enrolments are the verified counts of
+1 February, since 2013, Dutch-language education only. The offer year switches to the next year on 15 June.
+
+- `school_pupils_by_grade` (1-25 schools, levels default `bao`+`so`, default latest enrolment year) →
+  `school_year, previous_school_year, counted_on, schools[], no_data[]`. Per school:
+  `institution_number, institution_name, level, total, previous_total, by_grade[{grade, pupils, previous, change}]`,
+  in SO also `by_programme[{graad, leerjaar, onderwijsvorm, studierichting, pupils, previous, change}]` (max 150 rows).
+  Grades: BaO `Kleuteronderwijs`, `1ste`–`6de leerjaar`, `Buitengewoon kleuter-/lager onderwijs`;
+  SO `1ste`–`7de leerjaar`, `BuSO …`. Class groups that no longer exist in the catalogue are counted under
+  `Overig (afgebouwde of onbekende klasgroepen)`. BaO methodescholen publish no class-group breakdown → `no_data`.
+- `get_enrolment_counts` → `counts[{school_year, institution_number, institution_name, location_number, postcode,
+  municipality, code, name, grade, pupils, male, female}]`; `per=institution` gives totals per institution.
+- `search_class_groups` → `class_groups[]` with names and code descriptions (graad, leerjaar, onderwijsvorm, finaliteit,
+  studierichting, …, `structuuronderdeel`). Filters are level-specific codes; others return `INVALID_PARAMS`.
+- `list_school_offer` → `offer[]` organised groups per site, enriched from the catalogue with graad, leerjaar,
+  onderwijsvorm, finaliteit and studierichting; `vwo` lists organised opleidingsvarianten.
+- `search_adult_education_offer` → `items[]` (API fields, code objects flattened to their description) or `item` with `code`.
+- `list_school_years` → `enrolment_years[]`, `offer_default_school_year`, `offer_max_school_year`.
+- `get_school` `include: ["pupils"]` → `{school_year, total, previous_total, by_grade}`; `include: ["offer"]` → organised groups.
+
+The class group catalogues (BaO 44, SO ~3000 groups) are loaded once per 24 h (SO ~4 s on first use).
+
 ## Goal tools
 
 Source: Onderwijsdoelen API 1.0 and Onderwijsdoelen-filters API 1.0 (same data as onderwijsdoelen.be).
