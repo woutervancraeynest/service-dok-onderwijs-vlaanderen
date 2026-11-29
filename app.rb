@@ -4,6 +4,7 @@ require "json"
 require_relative "lib/tools/schools"
 require_relative "lib/tools/offer"
 require_relative "lib/tools/goals"
+require_relative "lib/tools/curriculum"
 
 class DokService < Sinatra::Base
   TOOLS = {
@@ -24,7 +25,14 @@ class DokService < Sinatra::Base
     "search_minimumdoelen" => Tools::SearchMinimumdoelen,
     "search_goals" => Tools::SearchGoals,
     "get_goal_set_outline" => Tools::GetGoalSetOutline,
-    "get_goal_starting_points" => Tools::GetGoalStartingPoints
+    "get_goal_starting_points" => Tools::GetGoalStartingPoints,
+    "search_study_programmes" => Tools::SearchStudyProgrammes,
+    "get_study_programme" => Tools::GetStudyProgramme,
+    "get_curriculum_dossier" => Tools::GetCurriculumDossier,
+    "search_professional_qualifications" => Tools::SearchProfessionalQualifications,
+    "get_professional_qualification" => Tools::GetProfessionalQualification,
+    "search_training_paths" => Tools::SearchTrainingPaths,
+    "get_training_path" => Tools::GetTrainingPath
   }.freeze
 
   set :show_exceptions, false

@@ -112,3 +112,32 @@ Filters (`leerjaar`, `vakdiscipline`, `vlaamse_sleutelcompetentie`, `wetenschaps
 - `list_goal_frameworks` → static list, no API call.
 
 Full-text search (`query`) uses the API's `zoek` parameter and takes about 8 seconds.
+
+## Curriculum and qualification tools
+
+Sources: Structuuronderdelen 2.0, Beroepskwalificaties 2.1 and Opleidingstrajecten 1.0 (`pagenr`/`size` paging).
+
+| Tool | Default / max limit |
+|---|---|
+| `search_study_programmes` | 20 / 100 |
+| `search_professional_qualifications`, `search_training_paths` | 25 / 100 |
+
+- `search_study_programmes` → `groups[{group_number, title, graad, finaliteit, programmes[{number, title, onderwijsvorm,
+  studiedomein, discipline, duaal, aanloop, niche, stem, leerjaren[], start_date, end_date}]}]`.
+  `group_number` (G-xxxx) is the `structuuronderdeel_groep_nummer` filter of the goal tools; SO class groups
+  (`search_class_groups`) carry the programme `number` as `structuuronderdeel`.
+- `get_study_programme` → `programme` with group, coefficient, systems, institution types, preparatory programmes and
+  `details[{detail_number, version, status, dates, description, progression_profile, admission_requirements,
+  professional_qualifications, training_paths, certificates, workplace}]` (texts plain, max 1500 chars).
+- `get_curriculum_dossier` → `{detail_number, filename, total_chars, offset, next_offset, text}`. The API returns a
+  base64 .docx; the service extracts the paragraph text (max 10 MB, 25 000 chars per call). Only some programme
+  versions (mainly recent duaal / 7th-year ones) have a dossier; others give `NOT_FOUND`.
+- `search_professional_qualifications` searches a cached index of all qualifications (the API has no search; first
+  load ~7 s, then 24 h cached). All query words must occur in title, number, synonyms or domains; titles starting with
+  the words rank first. Withdrawn qualifications are hidden unless `include_withdrawn`.
+- `get_professional_qualification` (`BK-0038-3`, or `BK-0038` for the latest recognised version; optional
+  `partial_qualification`) → definition, summary, VKS level, domains, synonyms, ISCED, competences;
+  `detail=full` adds skills, knowledge, context, autonomy and responsibility.
+- `search_training_paths` / `get_training_path` → id, code, name, types, study area, linked beroepskwalificaties;
+  detail adds description, duration, coherence, document names and `modules[{code, name, lesson_periods}]`
+  (`detail=full`: content and competences). Embedded images and documents are not returned.

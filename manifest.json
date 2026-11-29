@@ -1375,6 +1375,281 @@
         "destructive_hint": false,
         "idempotent_hint": true
       }
+    },
+    {
+      "name": "search_study_programmes",
+      "description": "Study programmes (structuuronderdelen, studierichtingen) of the modernised secondary education, grouped per structuuronderdeelgroep, by title, graad and finaliteit. The group_number (e.g. G-0099) links to the eindtermen (search_goals filter structuuronderdeel_groep_nummer); the number to get_study_programme.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text in the title, e.g. Latijn."
+          },
+          "graad": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            "description": "Graad."
+          },
+          "finaliteit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "DO doorstroom, DU dubbele, A arbeidsmarkt."
+          },
+          "basisoptiecombinatie": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1ste graad, e.g. BOC-0002."
+          },
+          "situation_date": {
+            "type": "string",
+            "description": "Valid on this date (YYYY-MM-DD)."
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "YYYY-MM-DD."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "1-100, default 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Multiple of limit; use next_offset."
+          }
+        }
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "get_study_programme",
+      "description": "One secondary study programme (structuuronderdeel) in detail: group, graad, finaliteit, onderwijsvorm, leerjaren, domain, preparatory programmes and per version the description, progression profile, admission requirements, linked beroepskwalificaties, training paths and certificates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "structuuronderdeel_nummer, e.g. 151."
+          }
+        },
+        "required": [
+          "number"
+        ]
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "get_curriculum_dossier",
+      "description": "Plain text of the official curriculum dossier (Word document) of a study programme version, e.g. for duaal and 7th-year programmes: positioning, composition, goals. Use detail_number from get_study_programme. Long texts are paged with offset/next_offset (25 000 characters per call).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "detail_number": {
+            "type": "string",
+            "description": "structuuronderdeel_detail_nummer, e.g. ADV-1818."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset; use next_offset."
+          }
+        },
+        "required": [
+          "detail_number"
+        ]
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "search_professional_qualifications",
+      "description": "Search the ~600 Flemish professional qualifications (beroepskwalificaties, VKS) by words in title, synonyms or domain, VKS level and change date. Returns number, latest version, title, VKS level, domains and partial qualifications.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words that must all occur, e.g. schrijnwerker."
+          },
+          "vks_levels": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "VKS levels 1-8."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Text in the domain path, e.g. Hout."
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Changed since (YYYY-MM-DD)."
+          },
+          "include_withdrawn": {
+            "type": "boolean",
+            "description": "Include geschrapte qualifications."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "1-100, default 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Multiple of limit; use next_offset."
+          }
+        }
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "get_professional_qualification",
+      "description": "One professional qualification (or a partial qualification) in detail: definition, summary, VKS level, domains, synonyms, competences; detail=full adds skills, knowledge, context, autonomy and responsibility.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version like BK-0038-3, or BK-0038 for the latest recognised version."
+          },
+          "partial_qualification": {
+            "type": "string",
+            "description": "Partial qualification number, e.g. BK-0038-3-DBK-01."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "description": "Default compact."
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "search_training_paths",
+      "description": "Training paths (opleidingstrajecten) of volwassenenonderwijs and BuSO OV3 by name, code, type and change date, with linked beroepskwalificaties.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text in the name."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code, e.g. OT-00458."
+          },
+          "main_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BUSO_OV3",
+                "DUAAL",
+                "VOLWASSENENONDERWIJS"
+              ]
+            },
+            "description": "Main type."
+          },
+          "subtypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BUSO_OV3_OPLEIDINGSFASE",
+                "BUSO_OV3_KWALIFICATIEFASE",
+                "BUSO_OV3_INTEGRATIEFASE",
+                "DUAAL_BUSO_OV3",
+                "VO_BEROEPSOPLEIDING",
+                "VO_OPLEIDING_ZONDER_BK",
+                "BASISEDUCATIE"
+              ]
+            },
+            "description": "Subtype."
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Changed after (YYYY-MM-DD)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "1-100, default 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Multiple of limit; use next_offset."
+          }
+        }
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
+    },
+    {
+      "name": "get_training_path",
+      "description": "One training path in detail: description, duration, coherence, linked qualifications, documents and modules (code, name, lesson periods; detail=full adds content and competences).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id (ot_versie_id) from search_training_paths."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "description": "Default compact."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true
+      }
     }
   ],
   "configuration": {

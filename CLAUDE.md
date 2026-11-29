@@ -32,6 +32,9 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
 - Inschrijvingsaantal: BaO class groups are per leerjaar (kleuter as one group); ~10% of SO enrolment codes of past
   years are no longer in the class group catalogue (also not via the detail endpoint) → "Overig" bucket.
   Without `filter_schooljaar` only the latest year is returned. The catalogue has hardly any history (2025 works, 2023 and older are empty).
+- Kwalificaties & Curriculum APIs page with `pagenr`/`size`; 404 bodies are `{uitzonderingen: [...]}`.
+  Beroepskwalificaties has no text search (we index all ~600, `size=1000`, ~7 s). Curriculum dossiers are base64
+  .docx files, only for some structuuronderdeel details. Opleidingstraject details embed a base64 JPG (never return it).
 - `/onderwijsdoelen/filters/{code}` gives the fixed parameters (`vaste_filters`) and allowed filter values per
   framework; see `Onderwijs::Frameworks`.
 
@@ -42,6 +45,8 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
 - `lib/onderwijs/school.rb` — Instelling/Instellingslocatie normalization and export columns.
 - `lib/onderwijs/goal.rb`, `html_text.rb`, `frameworks.rb` — goal normalization, HTML/MathML → text, frameworks.
 - `lib/onderwijs/offer.rb` — offer/enrolment paths, class group catalogue (cached), grade bucketing.
+- `lib/onderwijs/curriculum.rb` — structuuronderdelen, beroepskwalificaties (cached index), opleidingstrajecten,
+  .docx text extraction (rubyzip) for curriculum dossiers.
 - `lib/onderwijs/cache.rb` — TTL cache for public reference data; concurrent misses for one key load once.
 - `lib/tools/` — tool handlers; `base.rb` holds parameter parsing, paging and error handling.
 - `docs/specs/` — OpenAPI specs of all 16 catalogue APIs (reference for later phases).

@@ -34,13 +34,15 @@ Typical uses for a book distributor:
 | `search_goals` | All onderwijsdoelen, including older versions, DKO, VWO |
 | `get_goal_set_outline` | Heading tree of a goal set with codes and short texts |
 | `get_goal_starting_points` | Uitgangspunten of a goal set |
+| `search_study_programmes` / `get_study_programme` | Modernised SO study programmes (structuuronderdelen) |
+| `get_curriculum_dossier` | Plain text of the official curriculum dossier of a programme |
+| `search_professional_qualifications` / `get_professional_qualification` | Beroepskwalificaties (VKS) and partial qualifications |
+| `search_training_paths` / `get_training_path` | Opleidingstrajecten of VWO and BuSO OV3 |
+
+All 16 APIs of the catalogue are covered.
 
 See [SERVICE_SPEC.md](SERVICE_SPEC.md) for parameters, output and error codes and
 [DOK_SETUP.md](DOK_SETUP.md) for registration in Dok.
-
-## Roadmap
-
-- **v0.3** — Structuuronderdelen, Beroepskwalificaties and Opleidingstrajecten.
 
 ## Development
 

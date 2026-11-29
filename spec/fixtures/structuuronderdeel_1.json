@@ -1,0 +1,686 @@
+{
+"structuuronderdeel_nummer":1
+,"titel":"Afwerking bouw duaal"
+,"structuuronderdeel_groep":{
+"structuuronderdeel_groep_nummer":"G-0001"
+,"titel":"Afwerking bouw"
+,"finaliteit":{
+"code":"A"
+,"omschrijving":"Arbeidsmarktfinaliteit"
+}
+,"graad":{
+"code":"3"
+,"omschrijving":"Derde graad"
+}
+,"onderwijsniveau":{
+"code":"3"
+,"omschrijving":"Secundair Onderwijs"
+}
+,"soort_leerjaar":{
+"code":"1"
+,"omschrijving":"Leerjaar"
+}
+}
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/structuuronderdelen\/v2\/structuuronderdeel\/1"
+,"begindatum":"2017-09-01"
+,"ov4_mogelijk":true
+,"studierichting_nummer_oud":"1099"
+,"duaal":true
+,"aanloop":false
+,"discipline":"Hout en bouw"
+,"coefficient":3.05
+,"stem_classificatie":"STEM"
+,"niche":false
+,"datum_laatste_wijziging":"2026-09-08"
+,"onderwijsvorm":{
+"code":"BSO"
+,"omschrijving":"Beroepssecundair onderwijs"
+}
+,"studiedomein":{
+"code":"2"
+,"omschrijving":"STEM"
+}
+,"voorbereidende_structuuronderdelen":[
+{
+"structuuronderdeel_nummer":564
+,"titel":"Aanloop afwerking bouw duaal"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/structuuronderdelen\/v2\/structuuronderdeel\/564"
+}
+]
+,"onderwijsstelsels":[
+{
+"code":"L"
+,"omschrijving":"Lineair"
+}
+,{
+"code":"M"
+,"omschrijving":"Modulair"
+}
+]
+,"instellingstypes":[
+{
+"code":"122"
+,"omschrijving":"School voor voltijds gewoon secundair onderwijs en deeltijds beroepsonderwijs"
+}
+,{
+"code":"123"
+,"omschrijving":"Centrum voor deeltijds onderwijs"
+}
+,{
+"code":"121"
+,"omschrijving":"School voor voltijds gewoon secundair onderwijs"
+}
+,{
+"code":"126"
+,"omschrijving":"School voor buitengewoon secundair onderwijs"
+}
+,{
+"code":"125"
+,"omschrijving":"Syntra"
+}
+]
+,"hoofdstructuren":[
+{
+"code":"311"
+,"omschrijving":"Secundair onderwijs"
+}
+,{
+"code":"312"
+,"omschrijving":"Deeltijds beroeps secundair onderwijs"
+}
+,{
+"code":"315"
+,"omschrijving":"Syntra"
+}
+,{
+"code":"321"
+,"omschrijving":"Buitengewoon secundair onderwijs"
+}
+]
+,"leerjaren":[
+{
+"code":"1"
+,"omschrijving":"Eerste leerjaar"
+,"begindatum":"2017-09-01"
+}
+,{
+"code":"2"
+,"omschrijving":"Tweede leerjaar"
+,"begindatum":"2017-09-01"
+}
+]
+,"structuuronderdeel_details":[
+{
+"structuuronderdeel_detail_nummer":"ADV-1193"
+,"structuuronderdeel_detail_versie":"S-1-V1"
+,"omschrijving":"\u003Cp style=\"margin-left:revert;\"\u003EDe leerlingen krijgen een pakket\u003Cstrong\u003E basisvorming\u003C\/strong\u003E voor de arbeidsmarktfinaliteit met inhouden uit de zestien sleutelcompetenties.\u003C\/p\u003E\u003Cp style=\"margin-left:revert;\"\u003EIn deze studierichting worden de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E dekvloerlegger gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe dekvloerlegger brengt een afwerklaag of dekvloer aan op dragende vloeren, afzonderingslagen en\/of isolatielagen, afgestemd op de vereisten van de uiteindelijke vloerbedekking.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe dekvloerlegger:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst vloerisolatie en een lucht- en\/of dampscherm;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de uitvoering voor bij zowel hechtende, niet-hechtende als zwevende dekvloeren;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt de diverse soorten dekvloer aan;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert gietvloeren uit;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert voegen en naden in dek- of gietvloeren uit;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert herstelwerkzaamheden aan dekvloeren uit.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Cp style=\"margin-left:revert;\"\u003EDaarnaast worden in deze studierichting ook de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E stukadoor gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe stukadoor voert natte binnenbepleisteringen, buitenbepleisteringen en droge bepleisteringen (droogbouwsystemen) uit en plaatst gipsblokken om de bouwfysische en esthetische eigenschappen van gebouwen te verbeteren en af te werken.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe stukadoor:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplant de werkzaamheden;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert thermische isolatiewerken uit en plaatst lucht- en dampschermen;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst gipsblokken;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt natte bepleistering aan in \u00E9\u00E9n of twee lagen en beschermt ze;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt lijstwerk op bepleisterde vlakken aan;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt sierwerk aan (ornamenten);\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt buitenbepleistering aan en beschermt die;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de plaatsingswerken van droogbouwsystemen voor (voor vlakke en gebogen wanden en plafonds);\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebevestigt platen van droogbouwsystemen aan de stijlen en regels van de eerst geplaatste structuur;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ewerkt de aangebrachte droogbouwsystemen af.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Cp style=\"margin-left:revert;\"\u003ETot slot worden in deze studierichting ook de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E vloerder-tegelzetter gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe vloerder-tegelzetter werkt oppervlakken van vloeren, muren, trappen, terrassen ... af met tegels om die te beschermen en te verfraaien.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe vloerder-tegelzetter:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eorganiseert zijn werkplek veilig en ordelijk;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebehandelt het te betegelen oppervlak voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst vloertegels in een mortelbed of een verse dekvloer;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Elijmt vloertegels op een verharde dekvloer;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Elijmt wandtegels;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebetegelt trappen;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoegt vloer- en wandtegels;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst buitentegels op gestabiliseerd zand;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst tegels op ondersteuning.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E"
+,"doorstroomprofiel":"\u003Cp style=\"margin-left:0px;\"\u003EAfwerking Bouw Duaal is een studierichting met een arbeidsmarktfinaliteit. Dat houdt in dat de leerling voorbereid wordt op succesvolle doorstroom naar een job op de arbeidsmarkt of naar 7de leerjaren of\u0026nbsp;graduaatsopleidingen\u0026nbsp;binnen hetzelfde interessegebied. De leerlingen kunnen ook een Voorbereidend Jaar op het Hoger Onderwijs na Structuuronderdeel met Arbeidsmarktfinaliteit kiezen, waarna ze de mogelijkheid hebben om te starten in een bacheloropleiding.\u0026nbsp;\u003C\/p\u003E\u003Cp style=\"margin-left:0px;\"\u003EHet hangt van meerdere factoren af of doorstroom naar een specifieke vervolgopleiding succesvol is: concrete inhoudelijke invulling van de opleiding, motivatie, inzet, slaagcijfers \u2026\u003C\/p\u003E\u003Cp\u003EDe leerlingen kunnen in principe kiezen uit alle \u003Cstrong\u003E7de leerjaren\u003C\/strong\u003E die voorbereiden op instroom naar de arbeidsmarkt (na OK3), maar de meest logische voor deze studierichting\u0026nbsp;is:\u0026nbsp;\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003ERestauratievakman Pleister- en Stucwerk\u003C\/li\u003E\u003C\/ul\u003E\u003Cp\u003EDe meest logische \u003Cstrong\u003Egraduaatsopleidingen\u0026nbsp;\u003C\/strong\u003Ezijn:\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"background-color:white;color:black;\"\u003EGraduaat in de werforganisatie\u0026nbsp;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003EGraduaat in het bouwkundig tekenen\u003C\/li\u003E\u003C\/ul\u003E"
+,"begindatum":"2017-09-01"
+,"einddatum":"2024-08-31"
+,"status":{
+"code":"ERKEND"
+,"omschrijving":"Erkend"
+}
+,"led_onderwerp":{
+"code":"582017"
+,"led_onderwerp_nummer":"LED-0213"
+,"omschrijving":"Ruwbouw afwerking"
+}
+,"isced":{
+"studiegebieden":{
+"broad":{
+"code":"07"
+,"omschrijving":"Engineering, manufacturing and construction"
+}
+,"narrow":{
+"code":"073"
+,"omschrijving":"Architecture and construction"
+}
+,"detail":{
+"code":"0732"
+,"omschrijving":"Building and civil engineering"
+}
+}
+}
+,"bijkomende_toelatingsvoorwaarden":[
+{
+"omschrijving":"voldaan hebben aan de voltijdse leerplicht."
+}
+,{
+"omschrijving":"als de leerling zijinstromer is: een gunstige beslissing van de klassenraad. Voor de beslissing houdt de klassenraad in de volgende gevallen rekening met het advies van de Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding of het Openbaar Centrum voor Maatschappelijk Welzijn:\r\na) de Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding geeft advies voor een zijinstromer die geen leefloongerechtigde of equivalent leefloongerechtigde is. De Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding gaat daarbij na wat de meest passende opleiding in het traject naar werk is, en stelt een meer passend opleidings- of begeleidingstraject aan de zijinstromer voor als dat nodig is;\r\nb) het Openbaar Centrum voor Maatschappelijk Welzijn geeft zijn advies als de zijinstromer een leefloongerechtigde of equivalent leefloongerechtigde is.\r\n"
+}
+]
+,"beroepskwalificaties":[
+{
+"beroepskwalificatie_nr":"BK-0168"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0168-3"
+,"titel":"Dekvloerlegger "
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0168-3"
+,"volledigheid":"Volledig"
+}
+,{
+"beroepskwalificatie_nr":"BK-0130"
+,"versie_nr_kort":5
+,"versie_nr_lang":"BK-0130-5"
+,"titel":"Stukadoor"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0130-5"
+,"volledigheid":"Volledig"
+}
+,{
+"beroepskwalificatie_nr":"BK-0169"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0169-3"
+,"titel":"Vloerder-tegelzetter"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0169-3"
+,"volledigheid":"Volledig"
+}
+]
+,"trajecten":[
+{
+"code":"OT-00214"
+,"naam":"Afwerking bouw"
+,"type":"DUAAL_OK3"
+,"soort":"Standaardtraject"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/trajecten\/v1\/opleidingstraject\/1264"
+}
+,{
+"code":"OT-00351"
+,"naam":"Afwerking bouw"
+,"type":"DUAAL_BUSO_OV4_V_OK3"
+,"soort":"Standaardtraject"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/trajecten\/v1\/opleidingstraject\/1266"
+}
+]
+,"leerjaren":[
+{
+"code":"1"
+,"omschrijving":"Eerste leerjaar"
+,"begindatum":"2017-09-01"
+,"einddatum":"2023-08-31"
+}
+,{
+"code":"2"
+,"omschrijving":"Tweede leerjaar"
+,"begindatum":"2017-09-01"
+,"einddatum":"2024-08-31"
+}
+]
+,"studiebekrachtigingen":[
+{
+"naam":"Diploma van secundair onderwijs, onderwijskwalificatie niveau 3"
+,"uitgebreide_naam":"Diploma van secundair onderwijs, onderwijskwalificatie niveau 3 Afwerking bouw duaal"
+,"led_bewijstype":"Diploma, onderwijskwalificatie niveau 3"
+,"vks_niveau":"OK3"
+,"onderwijskwalificatie":true
+,"categorie":"Diploma"
+,"maximale_studiebekrachtiging":true
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2 Medewerker tegelzetwerken en dekvloeren duaal"
+,"led_bewijstype":"Getuigschrift, onderwijskwalificatie niveau 2"
+,"vks_niveau":"OK2"
+,"onderwijskwalificatie":true
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2 Medewerker tegelzetwerken en dekvloeren"
+,"led_bewijstype":"Getuigschrift, onderwijskwalificatie niveau 2"
+,"vks_niveau":"OK2"
+,"onderwijskwalificatie":true
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs tezamen met een certificaat van de opleiding dekvloerlegger"
+,"led_bewijstype":"Getuigschrift, geen onderwijskwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs tezamen met een certificaat van de opleiding tegelzetter"
+,"led_bewijstype":"Getuigschrift, geen onderwijskwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Stukadoor (BK-0130-5)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0130"
+,"versie_nr_kort":5
+,"versie_nr_lang":"BK-0130-5"
+,"titel":"Stukadoor"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0130-5"
+}
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Vloerder-tegelzetter (BK-0169-3)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0169"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0169-3"
+,"titel":"Vloerder-tegelzetter"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0169-3"
+}
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Dekvloerlegger (BK-0168-3)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0168"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0168-3"
+,"titel":"Dekvloerlegger "
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0168-3"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser buitenbepleistering (BK-0130-5-DBK-01)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-01"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-01"
+,"titel":"Plaatser buitenbepleistering"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser natte binnenbepleistering (BK-0130-5-DBK-03)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-03"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-03"
+,"titel":"Plaatser natte binnenbepleistering"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser droge bepleistering (BK-0130-5-DBK-02)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-02"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-02"
+,"titel":"Plaatser droge bepleistering"
+}
+}
+,{
+"naam":"Bewijs van competenties"
+,"uitgebreide_naam":"Bewijs van competenties"
+,"led_bewijstype":"Bewijs van competenties"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+}
+]
+,"flexibele_instap":{
+"certificaat":{
+"via_certificaat":true
+,"titel":"E\u00E9n van volgende certificaten (stelsel leren en werken) verleent toelating tot de opleiding:"
+,"certificaten":[
+{
+"naam":"Dekvloerlegger"
+,"uitgebreide_naam":"Certificaat Dekvloerlegger"
+}
+,{
+"naam":"Tegelzetter"
+,"uitgebreide_naam":"Certificaat Tegelzetter"
+}
+]
+}
+,"bewijs":{
+"code":"VIA_ALLE_BEWIJZEN"
+,"titel":"De combinatie van volgende bewijzen verleent toelating tot de opleiding:"
+,"bewijzen":[
+{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Medewerker dekvloeren"
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Medewerker tegelzetwerken"
+}
+]
+}
+}
+,"arbeidsovereenkomst":{
+"soort_arbeidsovereenkomst":{
+"code":"OAO"
+,"naam":"Overeenkomst Alternerende Opleiding"
+}
+,"werkplekcomponent_type":"Min. 20 opleidingsuren"
+,"maribel":false
+,"omschrijving":"De werkplekcomponent in de opleiding Afwerking bouw duaal omvat gemiddeld op jaarbasis minstens 20 opleidingsuren per week op de re\u00EBle werkplek."
+}
+,"verplichte_contexten":{
+"code":"EXACT"
+,"aantal":3
+,"contexten":[
+{
+"naam":"dekvloer"
+}
+,{
+"naam":"tegelzetwerk"
+}
+,{
+"naam":"pleisterwerk (natte binnenbepleistering, buitenbepleistering en droge bepleistering)"
+}
+]
+}
+}
+,{
+"structuuronderdeel_detail_nummer":"ADV-1608"
+,"structuuronderdeel_detail_versie":"S-1-V2"
+,"omschrijving":"\u003Cp style=\"margin-left:revert;\"\u003EDe leerlingen krijgen een pakket\u003Cstrong\u003E basisvorming\u003C\/strong\u003E voor de arbeidsmarktfinaliteit met inhouden uit de zestien sleutelcompetenties.\u003C\/p\u003E\u003Cp style=\"margin-left:revert;\"\u003EIn deze studierichting worden de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E dekvloerlegger gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe dekvloerlegger brengt een afwerklaag of dekvloer aan op dragende vloeren, afzonderingslagen en\/of isolatielagen, afgestemd op de vereisten van de uiteindelijke vloerbedekking.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe dekvloerlegger:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst vloerisolatie en een lucht- en\/of dampscherm;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de uitvoering voor bij zowel hechtende, niet-hechtende als zwevende dekvloeren;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt de diverse soorten dekvloer aan;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert gietvloeren uit;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert voegen en naden in dek- of gietvloeren uit;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert herstelwerkzaamheden aan dekvloeren uit.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Cp style=\"margin-left:revert;\"\u003EDaarnaast worden in deze studierichting ook de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E stukadoor gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe stukadoor voert natte binnenbepleisteringen, buitenbepleisteringen en droge bepleisteringen (droogbouwsystemen) uit en plaatst gipsblokken om de bouwfysische en esthetische eigenschappen van gebouwen te verbeteren en af te werken.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe stukadoor:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplant de werkzaamheden;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoert thermische isolatiewerken uit en plaatst lucht- en dampschermen;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst gipsblokken;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt natte bepleistering aan in \u00E9\u00E9n of twee lagen en beschermt ze;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt lijstwerk op bepleisterde vlakken aan;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt sierwerk aan (ornamenten);\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebrengt buitenbepleistering aan en beschermt die;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de plaatsingswerken van droogbouwsystemen voor (voor vlakke en gebogen wanden en plafonds);\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebevestigt platen van droogbouwsystemen aan de stijlen en regels van de eerst geplaatste structuur;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ewerkt de aangebrachte droogbouwsystemen af.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Cp style=\"margin-left:revert;\"\u003ETot slot worden in deze studierichting ook de competenties van de \u003Cstrong\u003Eberoepskwalificatie\u003C\/strong\u003E vloerder-tegelzetter gerealiseerd. \u003Cspan style=\"color:black;\"\u003EDe vloerder-tegelzetter werkt oppervlakken van vloeren, muren, trappen, terrassen ... af met tegels om die te beschermen en te verfraaien.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan style=\"color:black;\"\u003EDe vloerder-tegelzetter:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eorganiseert zijn werkplek veilig en ordelijk;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebereidt de eigen werkzaamheden voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebehandelt het te betegelen oppervlak voor;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst vloertegels in een mortelbed of een verse dekvloer;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Elijmt vloertegels op een verharde dekvloer;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Elijmt wandtegels;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Ebetegelt trappen;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Evoegt vloer- en wandtegels;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst buitentegels op gestabiliseerd zand;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003E\u003Cspan style=\"color:black;\"\u003Eplaatst tegels op ondersteuning.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E"
+,"doorstroomprofiel":"\u003Cp style=\"margin-left:0px;\"\u003EAfwerking Bouw Duaal is een studierichting met een arbeidsmarktfinaliteit. Dat houdt in dat de leerling voorbereid wordt op succesvolle doorstroom naar een job op de arbeidsmarkt of naar 7de leerjaren of\u0026nbsp;graduaatsopleidingen\u0026nbsp;binnen hetzelfde interessegebied. De leerlingen kunnen ook een Voorbereidend Jaar op het Hoger Onderwijs na Structuuronderdeel met Arbeidsmarktfinaliteit kiezen, waarna ze de mogelijkheid hebben om te starten in een bacheloropleiding.\u0026nbsp;\u003C\/p\u003E\u003Cp style=\"margin-left:0px;\"\u003EHet hangt van meerdere factoren af of doorstroom naar een specifieke vervolgopleiding succesvol is: concrete inhoudelijke invulling van de opleiding, motivatie, inzet, slaagcijfers \u2026\u003C\/p\u003E\u003Cp\u003EDe leerlingen kunnen in principe kiezen uit alle \u003Cstrong\u003E7de leerjaren\u003C\/strong\u003E die voorbereiden op instroom naar de arbeidsmarkt (na OK3), maar de meest logische voor deze studierichting\u0026nbsp;is:\u0026nbsp;\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003ERestauratievakman Pleister- en Stucwerk\u003C\/li\u003E\u003C\/ul\u003E\u003Cp\u003EDe meest logische \u003Cstrong\u003Egraduaatsopleidingen\u0026nbsp;\u003C\/strong\u003Ezijn:\u003C\/p\u003E\u003Cul\u003E\u003Cli\u003E\u003Cspan style=\"background-color:white;color:black;\"\u003EGraduaat in de werforganisatie\u0026nbsp;\u003C\/span\u003E\u003C\/li\u003E\u003Cli\u003EGraduaat in het bouwkundig tekenen\u003C\/li\u003E\u003C\/ul\u003E"
+,"begindatum":"2023-09-01"
+,"curriculumdossier":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/structuuronderdelen\/v2\/structuuronderdeel_detail\/ADV-1608\/curriculumdossier"
+,"status":{
+"code":"ERKEND"
+,"omschrijving":"Erkend"
+}
+,"led_onderwerp":{
+"code":"582017"
+,"led_onderwerp_nummer":"LED-0213"
+,"omschrijving":"Ruwbouw afwerking"
+}
+,"isced":{
+"studiegebieden":{
+"broad":{
+"code":"07"
+,"omschrijving":"Engineering, manufacturing and construction"
+}
+,"narrow":{
+"code":"073"
+,"omschrijving":"Architecture and construction"
+}
+,"detail":{
+"code":"0732"
+,"omschrijving":"Building and civil engineering"
+}
+}
+}
+,"bijkomende_toelatingsvoorwaarden":[
+{
+"omschrijving":"voldaan hebben aan de voltijdse leerplicht."
+}
+,{
+"omschrijving":"als de leerling zijinstromer is: een gunstige beslissing van de klassenraad. Voor de beslissing houdt de klassenraad in de volgende gevallen rekening met het advies van de Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding of het Openbaar Centrum voor Maatschappelijk Welzijn:\r\na) de Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding geeft advies voor een zijinstromer die geen leefloongerechtigde of equivalent leefloongerechtigde is. De Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding gaat daarbij na wat de meest passende opleiding in het traject naar werk is, en stelt een meer passend opleidings- of begeleidingstraject aan de zijinstromer voor als dat nodig is;\r\nb) het Openbaar Centrum voor Maatschappelijk Welzijn geeft zijn advies als de zijinstromer een leefloongerechtigde of equivalent leefloongerechtigde is.\r\n"
+}
+]
+,"beroepskwalificaties":[
+{
+"beroepskwalificatie_nr":"BK-0130"
+,"versie_nr_kort":5
+,"versie_nr_lang":"BK-0130-5"
+,"titel":"Stukadoor"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0130-5"
+,"volledigheid":"Volledig"
+}
+,{
+"beroepskwalificatie_nr":"BK-0168"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0168-3"
+,"titel":"Dekvloerlegger "
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0168-3"
+,"volledigheid":"Volledig"
+}
+,{
+"beroepskwalificatie_nr":"BK-0169"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0169-3"
+,"titel":"Vloerder-tegelzetter"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0169-3"
+,"volledigheid":"Volledig"
+}
+]
+,"leerjaren":[
+{
+"code":"1"
+,"omschrijving":"Eerste leerjaar"
+,"begindatum":"2023-09-01"
+}
+,{
+"code":"2"
+,"omschrijving":"Tweede leerjaar"
+,"begindatum":"2024-09-01"
+}
+]
+,"studiebekrachtigingen":[
+{
+"naam":"Diploma van secundair onderwijs, onderwijskwalificatie niveau 3"
+,"uitgebreide_naam":"Diploma van secundair onderwijs, onderwijskwalificatie niveau 3 Afwerking bouw duaal"
+,"led_bewijstype":"Diploma, onderwijskwalificatie niveau 3"
+,"vks_niveau":"OK3"
+,"onderwijskwalificatie":true
+,"categorie":"Diploma"
+,"maximale_studiebekrachtiging":true
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2 Medewerker tegelzetwerken en dekvloeren duaal"
+,"led_bewijstype":"Getuigschrift, onderwijskwalificatie niveau 2"
+,"vks_niveau":"OK2"
+,"onderwijskwalificatie":true
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs, onderwijskwalificatie niveau 2 Medewerker tegelzetwerken en dekvloeren"
+,"led_bewijstype":"Getuigschrift, onderwijskwalificatie niveau 2"
+,"vks_niveau":"OK2"
+,"onderwijskwalificatie":true
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs tezamen met een certificaat van de opleiding dekvloerlegger"
+,"led_bewijstype":"Getuigschrift, geen onderwijskwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Getuigschrift van de tweede graad van het secundair onderwijs"
+,"uitgebreide_naam":"Getuigschrift van de tweede graad van het secundair onderwijs tezamen met een certificaat van de opleiding tegelzetter"
+,"led_bewijstype":"Getuigschrift, geen onderwijskwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Getuigschrift"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Bewijs van slagen voor de basisvorming"
+,"uitgebreide_naam":"Bewijs van slagen voor de basisvorming Afwerking bouw duaal"
+,"led_bewijstype":"Bewijs van slagen voor de basisvorming"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Dekvloerlegger (BK-0168-3)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0168"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0168-3"
+,"titel":"Dekvloerlegger "
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0168-3"
+}
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Vloerder-tegelzetter (BK-0169-3)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0169"
+,"versie_nr_kort":3
+,"versie_nr_lang":"BK-0169-3"
+,"titel":"Vloerder-tegelzetter"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0169-3"
+}
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Stukadoor (BK-0130-5)"
+,"led_bewijstype":"Bewijs van beroepskwalificatie"
+,"vks_niveau":"BK3"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"beroepskwalificatie":{
+"beroepskwalificatie_nr":"BK-0130"
+,"versie_nr_kort":5
+,"versie_nr_lang":"BK-0130-5"
+,"titel":"Stukadoor"
+,"api_url":"https:\/\/onderwijs.api.vlaanderen.be\/beroepskwalificatie\/v1\/BK-0130-5"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser buitenbepleistering (BK-0130-5-DBK-01)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-01"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-01"
+,"titel":"Plaatser buitenbepleistering"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser natte binnenbepleistering (BK-0130-5-DBK-03)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-03"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-03"
+,"titel":"Plaatser natte binnenbepleistering"
+}
+}
+,{
+"naam":"Bewijs van deelkwalificatie"
+,"uitgebreide_naam":"Bewijs van deelkwalificatie Plaatser droge bepleistering (BK-0130-5-DBK-02)"
+,"led_bewijstype":"Bewijs van deelkwalificatie"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+,"deelkwalificatie":{
+"deelkwalificatie_nr_kort":"DBK-02"
+,"deelkwalificatie_nr_lang":"BK-0130-5-DBK-02"
+,"titel":"Plaatser droge bepleistering"
+}
+}
+,{
+"naam":"Bewijs van competenties"
+,"uitgebreide_naam":"Bewijs van competenties"
+,"led_bewijstype":"Bewijs van competenties"
+,"onderwijskwalificatie":false
+,"categorie":"Bewijs"
+,"maximale_studiebekrachtiging":false
+}
+]
+,"flexibele_instap":{
+"certificaat":{
+"via_certificaat":true
+,"titel":"E\u00E9n van volgende certificaten (stelsel leren en werken) verleent toelating tot de opleiding:"
+,"certificaten":[
+{
+"naam":"Dekvloerlegger"
+,"uitgebreide_naam":"Certificaat Dekvloerlegger"
+}
+,{
+"naam":"Tegelzetter"
+,"uitgebreide_naam":"Certificaat Tegelzetter"
+}
+]
+}
+,"bewijs":{
+"code":"VIA_ALLE_BEWIJZEN"
+,"titel":"De combinatie van volgende bewijzen verleent toelating tot de opleiding:"
+,"bewijzen":[
+{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Medewerker dekvloeren"
+}
+,{
+"naam":"Bewijs van beroepskwalificatie"
+,"uitgebreide_naam":"Bewijs van beroepskwalificatie Medewerker tegelzetwerken"
+}
+]
+}
+}
+,"arbeidsovereenkomst":{
+"soort_arbeidsovereenkomst":{
+"code":"OAO"
+,"naam":"Overeenkomst Alternerende Opleiding"
+}
+,"werkplekcomponent_type":"Min. 20 opleidingsuren"
+,"maribel":false
+,"omschrijving":"De werkplekcomponent in de opleiding Afwerking bouw duaal duaal omvat gemiddeld op jaarbasis minstens 20 opleidingsuren per week op de re\u00EBle werkplek."
+}
+,"verplichte_contexten":{
+"code":"EXACT"
+,"aantal":3
+,"contexten":[
+{
+"naam":"dekvloer"
+}
+,{
+"naam":"tegelzetwerk"
+}
+,{
+"naam":"pleisterwerk (natte binnenbepleistering, buitenbepleistering en droge bepleistering)"
+}
+]
+}
+}
+]
+}

@@ -1,0 +1,571 @@
+{
+"beroepskwalificatie":{
+"versie_nr_lang":"BK-0001-1"
+,"versie_nr_kort":1
+,"titel":"Dispatcher goederenvervoer "
+,"status":"erkend"
+,"statuscode":"ERKEND"
+,"vks_niveau":5
+,"nieuwste_versie":true
+,"titel_toelichting":"Deze benaming wordt gebruikt in de Competent-fiche (N420301) die een clusterfiche is voor de beroepen \u2018dispatcher goederenvervoer over de weg\u0027."
+,"definitie":"Het co\u00F6rdineren en organiseren van diverse activiteiten m.b.t. het goederentransport en het bewaken van de reglementeringen rond veiligheid, milieu en kwaliteit teneinde te verzekeren dat (een deel van) de transportwerkzaamheden van een bedrijfssite voor goederenvervoer over de weg adequaat verlopen."
+,"omschrijving_kort":"De dispatcher goederenvervoer (VKS-niveau 5) co\u00F6rdineert en organiseert diverse activiteiten met betrekking tot het goederentransport over de weg en bewaakt de reglementeringen rond veiligheid, milieu en kwaliteit om te verzekeren dat de transportwerkzaamheden adequaat verlopen.\r\n\r\nDe dispatcher goederenvervoer:\r\n-\torganiseert de behandeling van bestellingen voor goederenvervoer;\r\n-\tstelt het dossier voor wegvoeren samen;\r\n-\torganiseert en plant de route van chauffeurs;\r\n-\tstelt de dagplanning van chauffeurs op en werkt bij;\r\n-\tvolgt de uitvoering van het transport op en stuurt bij;\r\n-\tbiedt technische ondersteuning aan chauffeurs bij problemen;\r\n-\tvult opvolgdocumenten in en stelt afwijkingen vast;\r\n-\tvolgt de activiteiten van het personeel op."
+,"extra_info":"De dispatcher maakt een planning op om de verschillende opdrachten te verdelen over de beschikbare chauffeurs en vrachtwagens\/trailers. In de loop van de dag past hij de planning aan waar nodig. De dispatcher staat in voor het doorgeven van de planning en de benodigde documenten aan de chauffeurs en het magazijn. Hij volgt daarnaast het transport op en zorgt voor de praktische afspraken met de klant."
+,"erkenningsjaar":2012
+,"erkenningsdatum":"2012-04-20"
+,"led_onderwerp":{
+"code":"345004"
+,"led_onderwerp_nummer":"LED-0097"
+,"omschrijving":"Logistiek management"
+}
+,"isced":{
+"studiegebieden":{
+"broad":{
+"code":"04"
+,"omschrijving":"Business, administration and law"
+}
+,"narrow":{
+"code":"041"
+,"omschrijving":"Business and administration"
+}
+,"detail":{
+"code":"0413"
+,"omschrijving":"Management and administration"
+}
+}
+}
+,"synoniemen":[
+{
+"waarde":"Assistent afdeling goederenvervoer"
+}
+,{
+"waarde":"Beheerder goederenvervoer over de weg"
+}
+,{
+"waarde":"Beheerder goederenvervoer over de weg (m\/v)"
+}
+,{
+"waarde":"Chef goederenvervoer over de weg"
+}
+,{
+"waarde":"Chef goederenvervoer over de weg (m\/v)"
+}
+,{
+"waarde":"Chef vrachtwagenvervoer"
+}
+,{
+"waarde":"Chef vrachtwagenvervoer (m\/v)"
+}
+,{
+"waarde":"Dispatcher"
+}
+,{
+"waarde":"Dispatcher dagshift goederenvervoer over de weg"
+}
+,{
+"waarde":"Dispatcher goederenvervoer over de weg (m\/v)"
+}
+,{
+"waarde":"Dispatcher nachtshift goederenvervoer over de weg"
+}
+,{
+"waarde":"Expert planning goederenvervoer over de weg"
+}
+,{
+"waarde":"Medewerker afdeling goederenvervoer over de weg"
+}
+,{
+"waarde":"Medewerker afdeling goederenvervoer over de weg (m\/v)"
+}
+,{
+"waarde":"Medewerker geschillen goederenvervoer"
+}
+,{
+"waarde":"Medewerker geschillen goederenvervoer over de weg"
+}
+,{
+"waarde":"Medewerker klantenservice goederenvervoer over de weg"
+}
+,{
+"waarde":"Medewerker transportgeschillen"
+}
+,{
+"waarde":"Technisch beheerder goederenvervoer over de weg"
+}
+,{
+"waarde":"Technisch beheerder goederenvervoer over de weg (m\/v)"
+}
+,{
+"waarde":"Verantwoordelijke kade koerierdienst"
+}
+]
+,"domeinen":[
+{
+"domein":"Organisatie"
+,"pad":[
+{
+"level":1
+,"domein":"Vervoer, transport en logistiek"
+}
+,{
+"level":2
+,"domein":"Organisatie"
+}
+]
+,"pad_tekst":"Vervoer, transport en logistiek \u003E Organisatie"
+}
+]
+,"competenties":[
+{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":1
+,"competentie_code":"bkc0008203"
+,"waarde":"Organiseert de behandeling van de bestellingen voor goederenvervoer over de weg volgens de opdrachten van de klanten"
+,"referenties":[
+{
+"referentie_nr":"27555-c"
+}
+,{
+"referentie_nr":"-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Voert de gegevens van de vervoersopdracht in een softwareprogramma in"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Raadpleegt de interne en externe informatiebronnen om de opdracht te plannen en te organiseren"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt bij het organiseren van de opdrachten zo veel mogelijk rekening met de wensen van de klant"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Kiest een vrachtwagen\/trailer in functie van de eigenschappen van de goederen en van de los- en laadmogelijkheden van de klant"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Stelt laad- en leveringsschema\u2019s op in functie van de afgesproken prioriteiten"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Geeft tijdig de planning door aan het magazijn"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":2
+,"competentie_code":"bkc0008240"
+,"waarde":"Stelt het dossier voor het wegvoeren samen en bezorgt de documenten aan de klanten, chauffeurs, \u2026"
+,"referenties":[
+{
+"referentie_nr":"26107-c"
+}
+,{
+"referentie_nr":"SK-15941-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Controleert of de chauffeur en de vrachtwagen\/trailer voorzien zijn van de nodige attesten en voldoen aan de op het transport toepasselijke wet- en regelgeving"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt rekening met de regelgeving en omstandigheden van de landen\/regio\u2019s waarbinnen de opdracht uitgevoerd wordt"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Controleert of de documenten die noodzakelijk zijn voor de opdracht aanwezig zijn en geen fouten bevatten"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":3
+,"competentie_code":"bkc0008241"
+,"waarde":"Organiseert en plant de route van de chauffeurs"
+,"referenties":[
+{
+"referentie_nr":"16345-c"
+}
+,{
+"referentie_nr":"SK-2761-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt navigatiemateriaal (routeplanner, GPS, VHF, radar, wegenkaarten, ...)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Verdeelt de opdrachten over de beschikbare vrachtwagens (heen- en terugvracht)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Schat de tijd in die elk transport in beslag neemt rekening houdend met de transportgeografie en de los- en laadtijden van de klant"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Zorgt ervoor dat de chauffeur zo weinig mogelijk lege kilometers rijdt"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Groepeert indien mogelijk verschillende zendingen voor \u00E9\u00E9n klant of regio"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Past de planning aan bij wijzigende omstandigheden, rekening houdend met de afgesproken prioriteiten"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt indien nodig rekening met de vergunningen van de chauffeur of onderaannemer"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":4
+,"competentie_code":"bkc0008242"
+,"waarde":"Stelt de dagplanning van de chauffeurs op en werkt bij"
+,"referenties":[
+{
+"referentie_nr":"10134-c"
+}
+,{
+"referentie_nr":"SK-2761-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Voert de planning in het hiervoor ontwikkelde softwarepakket in"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Wijst opdrachten toe aan chauffeurs binnen hun regio"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Schat de tijd in die elk transport in beslag neemt rekening houdend met de transportgeografie en de los- en laadtijden van de klant"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Communiceert met de onderaannemers, chauffeurs en opdrachtgever"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Past de planning aan bij wijzigende omstandigheden, rekening houdend met de afgesproken prioriteiten"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt rekening met de regelgeving en omstandigheden van de landen\/regio\u2019s waarbinnen de opdracht uitgevoerd wordt"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt indien nodig rekening met de vergunningen van de chauffeur of onderaannemer"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Zorgt ervoor dat de chauffeur zo weinig mogelijk lege kilometers rijdt"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":5
+,"competentie_code":"bkc0008244"
+,"waarde":"Volgt de uitvoering van het transport op, controleert, identificeert gebreken en stuurt bij"
+,"referenties":[
+{
+"referentie_nr":"17561-c"
+}
+,{
+"referentie_nr":"SK-16261-c"
+}
+,{
+"referentie_nr":"SK-7347-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt navigatiemateriaal (routeplanner, GPS, VHF, radar, wegenkaarten, ...)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI - Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Licht de technische dienst in bij problemen met de vrachtwagen, zowel op het bedrijf als onderweg"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Volgt de locatie van de chauffeurs op"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Houdt de klant op de hoogte van het transport"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":6
+,"competentie_code":"bkc0008245"
+,"waarde":"Biedt technische ondersteuning aan de chauffeurs (wijziging van reisweg, reistijd,\u2026) in geval panne, ongeval,\u2026"
+,"referenties":[
+{
+"referentie_nr":"23119-c"
+}
+,{
+"referentie_nr":"SK-2737-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt navigatiemateriaal (routeplanner, GPS, VHF, radar, wegenkaarten, ...)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Communiceert met de onderaannemers, chauffeurs en opdrachtgever"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Contacteert indien nodig de hulpdiensten"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":7
+,"competentie_code":"bkc0008246"
+,"waarde":"Vult de opvolgdocumenten van de activiteiten in en stelt afwijkingen vast"
+,"referenties":[
+{
+"referentie_nr":"17299-c"
+}
+,{
+"referentie_nr":"SK-4576-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS- Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt kantoorsoftware (tekstverwerking, rekenblad, ...)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Wisselt informatie uit met interne en externe diensten"
+}
+]
+}
+,{
+"competentie_type":"Vakspecifieke competentie"
+,"nr":8
+,"competentie_code":"bkc0008247"
+,"waarde":"Volgt de activiteiten van het personeel op en kijkt  na (rijtijden, geldigheid van attesten,\u2026)"
+,"referenties":[
+{
+"referentie_nr":"17593-c"
+}
+,{
+"referentie_nr":"SK-7719-c"
+}
+]
+,"vaardigheden":[
+{
+"vaardigheid_type":null
+,"waarde":"Gebruikt professionele software voor een bedrijf voor wegtransport (TMS - Transport Management System)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt navigatiemateriaal (routeplanner, GPS, VHF, radar, wegenkaarten, ...)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Gebruikt software voor de uitwisseling van computergegenereerde gegevens (EDI \u2013 Electronic Data Interchange)"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Voert de planning met betrekking tot de vrije dagen en afwezigheden van het personeel uit"
+}
+,{
+"vaardigheid_type":null
+,"waarde":"Volgt de incidenten per chauffeur op"
+}
+]
+}
+]
+,"kennis":[
+{
+"kennis_type":"Basiskennis"
+,"waarde":"Basiskennis Duits, Engels, Frans"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van courante software (tekstverwerking, rekenblad, ...)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis en toepassing van navigatiemateriaal (routeplanner, GPS, VHF, radar, wegenkaarten, ...)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis en toepassing van professionele software voor wegtransport (Transport Management Systeem) voor de uitwisseling van computergegenereerde gegevens (EDI - Electronic Data Interchange)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van het gebruik van de informatie- en communicatietechnologie\u00EBn (internet, e-mail, ...)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van de reglementering voor het goederentransport en wegtransport (zoals rij- en rusttijden)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van de organisatie van de nationale en internationale transportketen"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van transportgeografie (wegennet, zee-, vlieg-, en binnenvaartroutes,\u2026)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van de voor het transport noodzakelijke douane-vergunningen (nationaal-vervoer, communautair vervoer, extra-communautair vervoer)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van samenladingsvoorschriften"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van het gebruik en de toepassing van alle relevante documenten (los- en laadlijsten, vrachtbrieven, exportdocumenten, ADR-goederen, \u2026)"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van technieken voor tariefberekening"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van technieken voor het leiden van een team"
+}
+,{
+"kennis_type":"Kennis"
+,"waarde":"Kennis van planningstechnieken"
+}
+]
+,"omgevingscontext":[
+{
+"waarde":"Het rekening houden met de vergunningen van de chauffeurs of onderaannemer, met de wisselende regelgeving en omstandigheden van de landen\/regio\u2019s waarbinnen de opdracht uitgevoerd wordt, met de transportgeografie en de los- en laadtijden van de klant."
+}
+,{
+"waarde":"Het opvolgen van meerdere elementen tegelijkertijd."
+}
+]
+,"handelingscontext":[
+{
+"waarde":"Het organiseren van opdrachten\/inplannen van zendingen, rekening houdend met het kosten-\/tijd-effici\u00EBntie principe en de dienstverlening (o.a. de wensen van klanten)."
+}
+,{
+"waarde":"Voor dit beroep\/kwalificatieniveau quasi niet van toepassing"
+}
+]
+,"autonomie":[
+{
+"autonomie_type":"Is zelfstandig in"
+,"waarde":"het kiezen van vrachtwagens\/trailers in functie van de eigenschappen van de goederen en van de los- en laadmogelijkheden van de klant, in het opstellen en aanpassen van laad- en leveringsschema\u2019s maar wel in functie van de afgesproken prioriteiten, in het opstellen en bijwerken van de dagplanning van de chauffeurs, in het samenstellen van het dossier voor wegvervoer, in het organiseren van de routes, in het opvolgen en controleren van de uitvoering van het transport en het oplossen van (normale) problemen."
+}
+,{
+"autonomie_type":"Is gebonden aan"
+,"waarde":"interne afspraken en de reglementering bij het opvolgen en nakijken van de activiteiten van het personeel (bijvoorbeeld rijtijden), het invullen van opvolgdocumenten."
+}
+]
+,"verantwoordelijkheid":[
+{
+"waarde":"De organisatie van de behandeling van de bestellingen voor goederenvervoer over de weg volgens de opdrachten van de klanten."
+}
+,{
+"waarde":"Het samenstellen van het dossier voor het wegvervoer en het bezorgen van de documenten aan de klanten, chauffeurs, \u2026"
+}
+,{
+"waarde":"De organisatie en planning van de routes van de chauffeurs"
+}
+,{
+"waarde":"Het opstellen en bijwerken van de dagplanning van de chauffeurs"
+}
+,{
+"waarde":"De opvolging en controle van de uitvoering van het transport en de identificatie en bijsturing van gebreken"
+}
+,{
+"waarde":"Het bieden van technische ondersteuning aan de chauffeurs (wijziging van reisweg, reistijd, \u2026) in geval van panne, ongeval, \u2026"
+}
+,{
+"waarde":"Het invullen van de opvolgdocumenten van de activiteiten en de vaststelling van afwijkingen"
+}
+,{
+"waarde":"Het opvolgen en nakijken van de activiteiten van het personeel (rijtijden, geldigheid van de attesten, \u2026)"
+}
+]
+,"links":{
+"self":{
+"href":"https:\/\/onderwijs.api.vlaanderen.be\/kwalificaties-en-curriculum\/beroepskwalificaties\/v2\/beroepskwalificatie\/BK-0001-1"
+}
+,"website":{
+"href":"https:\/\/app.akov.be\/pls\/pakov\/r\/kwdb\/vlaamse_kwalificatiestructuur\/beroepskwalificatie?p1020_bk_nummer=BK-0001-1\u0026clear=1020"
+}
+}
+}
+,"totalItems":1
+}
