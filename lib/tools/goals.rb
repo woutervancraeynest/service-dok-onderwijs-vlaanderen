@@ -45,13 +45,16 @@ module Tools
           "fixed" => entry["vaste_filters"] || {},
           "filters" => Array(entry["filters"]).map do |f|
             { "parameter" => f["parameter"], "title" => f["titel"], "max" => f["maximum_selectie"],
-              "values" => Array(f["waardes"]).map { |w| w["waarde"] }.compact }
+              "values" => Array(f["waardes"]).map { |w| w["waarde"] }.compact,
+              "groups" => Array(f["waardes"]).select { |w| w["structuuronderdeel_groep_nummer"] }
+                                             .to_h { |w| [w["structuuronderdeel_groep_nummer"], w["waarde"]] } }
           end
-        }
+        }.freeze
       end
     end
 
-    # Strings are one value (values can contain commas); use arrays for several values.
+    # Strings are one value; use arrays for several values. The API separates
+    # values with commas, so a value itself cannot contain one.
     def user_filters
       raw = param("filters") || {}
       raise InvalidParams, "filters must be an object, e.g. {\"vakdiscipline\": [\"Wiskunde\"]}" unless raw.is_a?(Hash)
@@ -59,7 +62,14 @@ module Tools
       merged = raw.to_h { |k, v| [k.to_s, v] }
       SHORTCUTS.each { |key| merged[key] = param(key) unless param(key).nil? }
       merged.each_with_object({}) do |(key, value), result|
-        values = Array(value).map { |v| v.to_s.strip }.reject(&:empty?)
+        list = value.is_a?(Array) ? value : [value]
+        unless list.all? { |v| v.is_a?(String) || v.is_a?(Numeric) || v == true || v == false }
+          raise InvalidParams, "Filter #{key} must be a string or an array of strings"
+        end
+
+        values = list.map { |v| v.to_s.strip }.reject(&:empty?)
+        raise InvalidParams, "Filter #{key}: values cannot contain commas; pass several values as an array" if values.any? { |v| v.include?(",") }
+
         result[key] = values if values.any?
       end
     end
@@ -72,6 +82,7 @@ module Tools
         definition = framework_definition(framework_code)
         query.merge!(definition["fixed"])
         allowed = definition["filters"].to_h { |f| [f["parameter"], f] }
+        translate_group_numbers!(filters, definition, framework_code)
         filters.each do |key, values|
           query[key] = validated_values(framework_code, key, values, allowed).join(",")
         end
@@ -107,14 +118,35 @@ module Tools
       end
     end
 
+    # Study programmes (search_study_programmes) are identified by structuuronderdeel_groep_nummer
+    # (G-0135); the frameworks filter them by studierichting name. Translate the one into the other.
+    def translate_group_numbers!(filters, definition, framework_code)
+      numbers = filters.delete("structuuronderdeel_groep_nummer")
+      return unless numbers
+
+      filter = definition["filters"].find { |f| f["groups"].any? }
+      raise InvalidParams, "#{framework_code} has no study programme filter; structuuronderdeel_groep_nummer is not available" unless filter
+
+      names = numbers.map do |number|
+        filter["groups"][number.upcase] ||
+          raise(InvalidParams, "#{number} is not a study programme of #{framework_code} (e.g. check the graad)")
+      end
+      filters[filter["parameter"]] = (Array(filters[filter["parameter"]]) + names).uniq
+    end
+
     def comparable(value)
       value.to_s.downcase.tr("\u2013\u2014\u2010\u2011", "-").gsub(/\s+/, " ").strip
     end
 
+    # The API answers 404 for an empty selection and for pages past the end; in the
+    # latter case the total is looked up so paging stays consistent.
     def fetch_goal_page(query, page:, size:)
       data = client.get(GOALS_PATH, query.merge("paginanr" => page, "rijen_per_pagina" => size), allow_not_found: true)
       gegevens = data.is_a?(Hash) ? data["gegevens"] || {} : {}
-      [Array(gegevens["member"]), gegevens["totalItems"].to_i]
+      return [Array(gegevens["member"]), gegevens["totalItems"].to_i] if data || page == 1
+
+      _, total = fetch_goal_page(query, page: 1, size: 1)
+      [[], total]
     end
 
     def fetch_all_goals(query, max: MAX_BULK_GOALS)
@@ -137,6 +169,10 @@ module Tools
   end
 
   class ListGoalFrameworks < Base
+    def self.requires_key?
+      false
+    end
+
     def call
       {
         minimum_goal_levels: Onderwijs::Frameworks::MINIMUM_GOAL_LEVELS.map do |level, code|
@@ -162,7 +198,8 @@ module Tools
         fixed_parameters: definition["fixed"],
         filters: definition["filters"].map do |f|
           { parameter: f["parameter"], title: f["title"], max_values: f["max"], values: f["values"] }.compact
-        end
+        end,
+        hint: ("studierichting also accepts structuuronderdeel_groep_nummer (e.g. G-0135) from search_study_programmes" if definition["filters"].any? { |f| f["groups"].any? })
       }.compact
     end
   end
@@ -170,18 +207,22 @@ module Tools
   class SearchGoals < Base
     include GoalQuery
 
+    MAX_CODES = 100
+    MAX_CODE_RESULTS = 200
+
     def call
       detail = enum_param("detail", %w[compact full], default: "compact")
+      codes = list_param("codes")
+      raise InvalidParams, "codes accepts at most #{MAX_CODES} codes" if codes.size > MAX_CODES
+      raise InvalidParams, "Use either codes or query, not both" if codes.any? && param("query")
+
+      paging = paging(default_limit: 25, max_limit: 100) if codes.empty?
       code = framework_from_params(required: false)
       query = goal_query(code)
-      if code.nil? && query.keys == []
-        raise InvalidParams, "Give a framework, level, filters or query to select goals"
-      end
+      raise InvalidParams, "Give a framework, level, filters or query to select goals" if code.nil? && query.empty?
 
-      codes = list_param("codes")
       return by_codes(query, codes, detail, code) if codes.any?
 
-      paging = paging(default_limit: 25, max_limit: 100)
       members, total = fetch_goal_page(query, page: paging[:page], size: paging[:limit])
       goals = members.map { |m| Onderwijs::Goal.normalize(m, detail: detail) }
 
@@ -191,13 +232,13 @@ module Tools
     private
 
     def by_codes(query, codes, detail, code)
-      raise InvalidParams, "codes accepts at most 100 codes" if codes.size > 100
-
       goals = fetch_all_goals(query).select { |m| codes.include?(m["code"].to_s) }
       found = goals.map { |m| m["code"].to_s }.uniq
       {
         framework: code,
-        goals: goals.first(200).map { |m| Onderwijs::Goal.normalize(m, detail: detail) },
+        total_matches: goals.size,
+        goals: goals.first(MAX_CODE_RESULTS).map { |m| Onderwijs::Goal.normalize(m, detail: detail) },
+        truncated: (true if goals.size > MAX_CODE_RESULTS),
         not_found: codes - found,
         note: ("Goal codes are only unique within one goal set; add filters such as leerjaar or vakdiscipline." if goals.size > found.size)
       }.compact
@@ -220,16 +261,21 @@ module Tools
     TEXT_MODES = %w[none short full].freeze
     SHORT_LENGTH = 120
     AUTO_NONE_THRESHOLD = 300
+    MAX_GOALS = { "none" => 3000, "short" => 1000, "full" => 200 }.freeze
 
     def call
-      code = framework_from_params(required: true)
-      query = goal_query(code)
+      raise InvalidParams, "query is not supported here; use search_goals or search_minimumdoelen" if param("query")
+
       text_mode = enum_param("text", TEXT_MODES)
-      members = fetch_all_goals(query)
+      code = framework_from_params(required: true)
+      members = fetch_all_goals(goal_query(code))
       note = nil
       if text_mode.nil?
         text_mode = members.size > AUTO_NONE_THRESHOLD ? "none" : "short"
         note = "#{members.size} goals: texts omitted. Narrow the selection or pass text=short." if text_mode == "none"
+      elsif members.size > MAX_GOALS[text_mode]
+        raise InvalidParams, "#{members.size} goals is too many for text=#{text_mode} (max #{MAX_GOALS[text_mode]}). " \
+                             "Narrow the selection or use text=#{text_mode == 'full' ? 'short' : 'none'}."
       end
 
       sets = members.group_by { |m| m.dig("onderwijsdoelenset", "onderwijsdoelenset_id") }.map do |_, goals|
@@ -293,12 +339,20 @@ module Tools
       return { error: "Starting points #{id} were not found", code: "NOT_FOUND" } if members.empty?
 
       budget = MAX_LENGTH
-      sections = members.map do |m|
-        text = Onderwijs::HtmlText.convert(m["inhoud"], max_length: [budget, 200].max).to_s
+      truncated = false
+      sections = members.filter_map do |m|
+        if budget < 100
+          truncated = true
+          next
+        end
+        text = Onderwijs::HtmlText.convert(m["inhoud"], max_length: budget)
+        next if text.nil?
+
+        truncated ||= text.end_with?("…")
         budget -= text.length
         { type: m["type"], text: text }
       end
-      { id: id, sections: sections }
+      { id: id, sections: sections, truncated: (true if truncated) }.compact
     end
   end
 end

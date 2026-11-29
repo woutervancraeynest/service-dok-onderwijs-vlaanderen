@@ -20,7 +20,7 @@ RSpec.describe "curriculum tools" do
     it "maps filters and returns groups with programmes" do
       stub_api("#{structuur}/structuuronderdeelgroep", body: fixture("structuuronderdeelgroep_latijn.json"))
 
-      call_tool("search_study_programmes", params: { "query" => "latijn", "graad" => ["2"], "limit" => 2 })
+      call_tool("search_study_programmes", params: { "query" => "latijn", "graad" => "2", "limit" => 2 })
 
       expect_requested("#{structuur}/structuuronderdeelgroep", { "zoek_titel" => "latijn", "filter_graad" => "2",
                                                                  "pagenr" => "1", "size" => "2" })
@@ -30,7 +30,7 @@ RSpec.describe "curriculum tools" do
     end
 
     it "rejects an invalid graad" do
-      call_tool("search_study_programmes", params: { "graad" => ["7"] })
+      call_tool("search_study_programmes", params: { "graad" => "7" })
 
       expect(json_response["code"]).to eq("INVALID_PARAMS")
     end
@@ -152,7 +152,7 @@ RSpec.describe "curriculum tools" do
     it "searches training paths" do
       stub_api("#{trajecten}/opleidingstraject", body: fixture("opleidingstrajecten.json"))
 
-      call_tool("search_training_paths", params: { "query" => "huishoud", "main_types" => ["VOLWASSENENONDERWIJS"] })
+      call_tool("search_training_paths", params: { "query" => "huishoud", "main_type" => "VOLWASSENENONDERWIJS" })
 
       expect_requested("#{trajecten}/opleidingstraject", { "zoek_naam" => "huishoud", "filter_hoofdtype" => "VOLWASSENENONDERWIJS" })
       expect(json_response["training_paths"].first).to include("id" => 1838, "code" => "OT-00458", "diploma" => true)

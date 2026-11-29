@@ -8,11 +8,18 @@ module Tools
   # errors become {error:, code:} responses with HTTP 200 per the Dok contract.
   class Base
     def self.call(params:, context:)
-      new(params, context).call
+      tool = new(params, context)
+      tool.send(:client) if requires_key?
+      tool.call
     rescue InvalidParams => e
       { error: e.message, code: "INVALID_PARAMS" }
     rescue Onderwijs::Error => e
       { error: e.message, code: e.code }
+    end
+
+    # Tools answer from cached public data too, but the key contract stays the same.
+    def self.requires_key?
+      true
     end
 
     def initialize(params, context)
@@ -113,6 +120,24 @@ module Tools
       raise InvalidParams, "offset must be a multiple of limit (use next_offset from the previous response)" unless (offset % limit).zero?
 
       { limit: limit, offset: offset, page: (offset / limit) + 1 }
+    end
+
+    # One page of a list endpoint. Empty results (404 on some APIs) and pages past
+    # the end (400 "page" on instellingsgegevens) become an empty page with the real total.
+    # Returns [items, total].
+    def list_page(path, params, paging, items_key:, page_key: :page, size_key: :size)
+      query = params.merge(page_key => paging[:page], size_key => paging[:limit])
+      data = begin
+        client.get(path, query, allow_not_found: true)
+      rescue Onderwijs::Error => e
+        raise unless e.code == "INVALID_PARAMS" && paging[:page] > 1 && e.message.include?("page")
+
+        probe = client.get(path, params.merge(page_key => 1, size_key => 1), allow_not_found: true)
+        return [[], probe.is_a?(Hash) ? probe.dig("meta", "total_elements").to_i : 0]
+      end
+      return [[], 0] unless data.is_a?(Hash)
+
+      [Array(data[items_key]), data.dig("meta", "total_elements").to_i]
     end
 
     def page_info(paging, total, returned)

@@ -22,8 +22,9 @@ module Tools
 
     def latest_enrolment_year(level)
       Onderwijs::Cache.fetch("enrolment_years:#{level}", ttl: 6 * 60 * 60) do
-        data = client.get("#{Onderwijs::Offer::ENROLMENT_PATHS.fetch(level)}/schooljaar", { size: 100 })
-        Array(data["content"]).map { |r| r["schooljaar"].to_i }.max || raise(Onderwijs::Error.new("No enrolment years available", code: "INVALID_RESPONSE"))
+        data = client.get("#{Onderwijs::Offer::ENROLMENT_PATHS.fetch(level)}/schooljaar", { size: 100 }, allow_not_found: true) || {}
+        Array(data["content"]).map { |r| r["schooljaar"].to_i }.max ||
+          raise(Onderwijs::Error.new("No enrolment years available", code: "INVALID_RESPONSE"))
       end
     end
 
@@ -39,35 +40,36 @@ module Tools
   class SearchClassGroups < Base
     include OfferParams
 
-    COMMON = %w[hoofdstructuur leerjaar].freeze
+    # Filters per level as supported by the Onderwijsaanbod APIs.
     LEVEL_FIELDS = {
-      "bao" => COMMON + %w[niveau type_buitengewoon],
-      "so" => COMMON + %w[graad onderwijsvorm finaliteit domein studierichting studiegebied leerweg soortleerjaar
-                         stem_categorie fase_buso opleidingsvorm_buso],
-      "dko" => COMMON + %w[graad domein optie sectie studierichting traject]
+      "bao" => %w[hoofdstructuur niveau type_buitengewoon],
+      "so" => %w[hoofdstructuur leerjaar graad onderwijsvorm finaliteit domein studierichting studiegebied leerweg
+                 soortleerjaar stem_categorie fase_buso opleidingsvorm_buso],
+      "dko" => %w[leerjaar graad domein optie sectie studierichting traject]
     }.freeze
     BOOLEAN_FIELDS = {
       "bao" => %w[buitengewoon ingericht],
       "so" => %w[buitengewoon ingericht duaal gemoderniseerd modulair niche],
       "dko" => %w[ingericht]
     }.freeze
-    ALL_FIELDS = (LEVEL_FIELDS.values.flatten + BOOLEAN_FIELDS.values.flatten).uniq.freeze
+    ALL_FIELDS = (LEVEL_FIELDS.values.flatten + BOOLEAN_FIELDS.values.flatten + %w[subject_codes]).uniq.freeze
 
     def call
       level = level_param(Onderwijs::Offer::CLASS_GROUP_LEVELS)
       detail = enum_param("detail", %w[compact full], default: "compact")
       paging = paging(default_limit: 25, max_limit: 100)
-      data = client.get("#{Onderwijs::Offer::OFFER_PATHS[level]}/administratievegroep",
-                        filters(level).merge(page: paging[:page], size: paging[:limit]))
-      groups = Array(data["content"]).map { |r| Onderwijs::Offer.class_group(r, detail: detail) }
+      records, total = list_page("#{Onderwijs::Offer::OFFER_PATHS[level]}/administratievegroep", filters(level), paging,
+                                 items_key: "content")
+      groups = records.map { |r| Onderwijs::Offer.class_group(r, detail: detail) }
 
-      page_info(paging, data.dig("meta", "total_elements").to_i, groups.size).merge(level: level, class_groups: groups)
+      page_info(paging, total, groups.size).merge(level: level, class_groups: groups)
     end
 
     private
 
     def filters(level)
-      unsupported = ALL_FIELDS.reject { |f| param(f).nil? } - LEVEL_FIELDS[level] - BOOLEAN_FIELDS[level]
+      allowed = LEVEL_FIELDS[level] + BOOLEAN_FIELDS[level] + (level == "dko" ? %w[subject_codes] : [])
+      unsupported = ALL_FIELDS.reject { |f| param(f).nil? } - allowed
       raise InvalidParams, "Not available for level #{level}: #{unsupported.join(', ')}" if unsupported.any?
 
       result = {
@@ -90,26 +92,28 @@ module Tools
 
     def call
       level = level_param
+      code_param = level == "vwo" ? "programme_codes" : "class_group_codes"
       numbers = integer_list_param("institution_numbers")
-      codes = list_param(level == "vwo" ? "programme_codes" : "class_group_codes")
-      raise InvalidParams, "institution_numbers or #{level == 'vwo' ? 'programme_codes' : 'class_group_codes'} is required" if numbers.empty? && codes.empty?
+      codes = list_param(code_param)
+      raise InvalidParams, "institution_numbers or #{code_param} is required" if numbers.empty? && codes.empty?
 
+      year = school_year_param
       paging = paging(default_limit: 50, max_limit: 200)
-      path, params = request(level, numbers, codes)
-      data = client.get(path, params.merge(page: paging[:page], size: paging[:limit]))
-      catalog = level == "vwo" ? {} : Onderwijs::Offer.catalog(client, level)
-      offer = Array(data["content"]).map { |r| normalize(r, catalog) }
+      path, params = request(level, numbers, codes, year)
+      records, total = list_page(path, params, paging, items_key: "content")
+      catalog = level == "vwo" || records.empty? ? {} : Onderwijs::Offer.catalog_lookup(client, level, year)
+      offer = records.map { |r| normalize(r, catalog) }
 
-      page_info(paging, data.dig("meta", "total_elements").to_i, offer.size).merge(level: level, offer: offer)
+      page_info(paging, total, offer.size).merge(level: level, offer: offer)
     end
 
     private
 
-    def request(level, numbers, codes)
+    def request(level, numbers, codes, year)
       common = {
         filter_instelling_nummer: numbers,
         filter_instellingslocatie_vestigingsnummer: integer_list_param("location_numbers"),
-        filter_schooljaar: school_year_param,
+        filter_schooljaar: year,
         zoek_gewijzigd_sinds: date_param("changed_since")
       }
       base = Onderwijs::Offer::OFFER_PATHS[level]
@@ -160,21 +164,29 @@ module Tools
         raise InvalidParams, "code must be a number" unless code.to_s.match?(/\A\d+\z/)
 
         record = client.get("#{base}/#{code}", {}, allow_not_found: true)
-        return { error: "#{kind} #{code} was not found", code: "NOT_FOUND" } unless record
+        return { error: "#{kind} #{code} was not found", code: "NOT_FOUND" } unless record.is_a?(Hash) && record.any?
 
         return { kind: kind, item: compact_record(record) }
       end
 
       paging = paging(default_limit: 25, max_limit: 100)
-      data = client.get(base, filters(kind).merge(page: paging[:page], size: paging[:limit]))
-      items = Array(data["content"]).map { |r| compact_record(r) }
-      page_info(paging, data.dig("meta", "total_elements").to_i, items.size).merge(kind: kind, items: items)
+      records, total = list_page(base, filters(kind), paging, items_key: "content")
+      items = records.map { |r| compact_record(r) }
+      page_info(paging, total, items.size).merge(kind: kind, items: items)
     end
 
     private
 
     def filters(kind)
       subject = kind.start_with?("module") ? "module" : "opleiding"
+      if kind == "opleiding" && param("programme_codes")
+        raise InvalidParams, "programme_codes is not available for kind=opleiding; use code"
+      end
+      raise InvalidParams, "module_codes is not available for kind=module; use code" if kind == "module" && param("module_codes")
+      if subject == "module" && (param("programme_types") || param("study_areas"))
+        raise InvalidParams, "programme_types and study_areas are only available for opleidingen"
+      end
+
       query_key = kind == "opleidingsvariant" ? :zoek_opleidingsvariant_omschrijving : :"zoek_#{subject}_omschrijving"
       {
         query_key => param("query"),
@@ -182,10 +194,10 @@ module Tools
         "filter_#{kind}_ingericht": boolean_param("organised"),
         filter_instelling_nummer: integer_list_param("institution_numbers"),
         filter_instellingslocatie_vestigingsnummer: integer_list_param("location_numbers"),
-        filter_opleiding_code: (list_param("programme_codes") unless kind == "opleiding"),
-        filter_module_code: (list_param("module_codes") unless kind == "module"),
-        filter_opleiding_type: (enum_list_param("programme_types", %w[BE SVWO EX]) if subject == "opleiding"),
-        filter_opleiding_opleidingsgebied: (list_param("study_areas") if subject == "opleiding"),
+        filter_opleiding_code: list_param("programme_codes"),
+        filter_module_code: list_param("module_codes"),
+        filter_opleiding_type: enum_list_param("programme_types", %w[BE SVWO EX]),
+        filter_opleiding_opleidingsgebied: list_param("study_areas"),
         filter_schooljaar: school_year_param,
         zoek_instelling_naam: param("institution_name"),
         zoek_inclusief_toekomst: boolean_param("include_future")
@@ -196,16 +208,21 @@ module Tools
   class GetEnrolmentCounts < Base
     include OfferParams
 
+    ROW_FILTERS = %w[location_numbers class_group_codes programme_codes special_needs_types].freeze
+
     def call
       level = level_param
       per = enum_param("per", %w[class_group institution], default: "class_group")
       paging = paging(default_limit: 50, max_limit: 200)
+      filters = filters(level, per)
       path = "#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/#{per == 'institution' ? 'inschrijvingsaantalperinstelling' : 'inschrijvingsaantal'}"
-      data = client.get(path, filters(level, per).merge(page: paging[:page], size: paging[:limit]))
-      catalog = per == "class_group" && %w[bao so].include?(level) ? Onderwijs::Offer.catalog(client, level) : nil
-      rows = Array(data["content"]).map { |r| normalize(level, r, catalog) }
+      records, total = list_page(path, filters, paging, items_key: "content")
+      catalog = if per == "class_group" && %w[bao so dko].include?(level) && records.any?
+                  Onderwijs::Offer.catalog_lookup(client, level, records.map { |r| r["schooljaar"].to_i }.max)
+                end
+      rows = records.map { |r| normalize(level, r, catalog) }
 
-      page_info(paging, data.dig("meta", "total_elements").to_i, rows.size).merge(
+      page_info(paging, total, rows.size).merge(
         level: level,
         note: "School year 2025 = 2025-2026; pupils counted on 1 February. Without school_years only the latest year is returned.",
         counts: rows
@@ -216,22 +233,28 @@ module Tools
 
     def filters(level, per)
       result = { filter_instelling_nummer: integer_list_param("institution_numbers"), filter_schooljaar: school_years_param }
-      return result if per == "institution"
+      if per == "institution"
+        used = ROW_FILTERS.reject { |f| param(f).nil? }
+        raise InvalidParams, "Not available with per=institution: #{used.join(', ')}" if used.any?
+
+        return result
+      end
+
+      raise InvalidParams, "programme_codes is only for level vwo" if level != "vwo" && param("programme_codes")
+      raise InvalidParams, "class_group_codes is not available for level vwo; use programme_codes" if level == "vwo" && param("class_group_codes")
+      raise InvalidParams, "special_needs_types is only for level so" if level != "so" && param("special_needs_types")
 
       result[:filter_instellingslocatie_vestigingsnummer] = integer_list_param("location_numbers")
-      if level == "vwo"
-        result[:filter_opleiding_code] = list_param("programme_codes")
-      else
-        result[:filter_administratievegroep_code] = list_param("class_group_codes")
-      end
-      result[:filter_type_buitengewoon] = list_param("special_needs_types") if level == "so"
+      result[:filter_opleiding_code] = list_param("programme_codes")
+      result[:filter_administratievegroep_code] = list_param("class_group_codes")
+      result[:filter_type_buitengewoon] = list_param("special_needs_types")
       result
     end
 
     def normalize(level, r, catalog)
       pupils = r["aantal_inschrijvingen"]
       code = r["administratievegroep_code"]
-      grade = catalog && Onderwijs::Offer.grade_for(level, catalog[code], r["administratievegroep_omschrijving"])&.last
+      grade = catalog && Onderwijs::Offer.grade_for(level, catalog[code], r["administratievegroep_omschrijving"]).last
       {
         school_year: r["schooljaar"],
         institution_number: r["instelling_nummer"],
@@ -251,33 +274,27 @@ module Tools
     end
   end
 
-  # Pupils per grade (and per study programme in SO) for a set of schools.
+  # Pupils per grade (and per study programme in SO) for a set of schools, one level at a time.
   module PupilAggregation
     MAX_ROWS = 20_000
     MAX_PROGRAMMES = 150
 
     private
 
-    def pupils_by_grade(numbers, levels, year:, compare:, programmes:, per_location:)
+    def pupils_by_grade(numbers, level, year:, compare:, programmes:, per_location:)
       years = compare ? [year, year - 1] : [year]
-      schools = {}
-      levels.each do |level|
-        rows = Onderwijs::Offer.fetch_all(client, "#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/inschrijvingsaantal",
-                                          { filter_instelling_nummer: numbers, filter_schooljaar: years }, max: MAX_ROWS)
-        next if rows.empty?
+      rows = Onderwijs::Offer.fetch_all(client, "#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/inschrijvingsaantal",
+                                        { filter_instelling_nummer: numbers, filter_schooljaar: years }, max: MAX_ROWS)
+      return [] if rows.empty?
 
-        catalog = %w[bao so].include?(level) ? Onderwijs::Offer.catalog(client, level) : {}
-        rows.group_by { |r| [r["instelling_nummer"], per_location ? r["instellingslocatie_vestigingsnummer"] : nil] }.each do |key, school_rows|
-          schools[key] = summarize(level, school_rows, catalog, year, compare, programmes, per_location)
-        end
-      end
-      schools.sort_by { |(number, location), _| [numbers.index(number) || 0, location.to_i] }.map(&:last)
+      catalog = Onderwijs::Offer.catalog_lookup(client, level, year)
+      rows.group_by { |r| [r["instelling_nummer"], per_location ? r["instellingslocatie_vestigingsnummer"] : nil] }
+          .sort_by { |(number, location), _| [numbers.index(number) || numbers.size, location.to_i] }
+          .map { |_, school_rows| summarize(level, school_rows, catalog, year, compare, programmes, per_location) }
     end
 
     def summarize(level, rows, catalog, year, compare, programmes, per_location)
       first = rows.first
-      current = rows.select { |r| r["schooljaar"] == year }
-      previous = rows.select { |r| r["schooljaar"] == year - 1 }
       grades = Hash.new { |h, k| h[k] = { pupils: 0, previous: 0 } }
       programme_rows = Hash.new { |h, k| h[k] = { pupils: 0, previous: 0 } }
 
@@ -289,7 +306,11 @@ module Tools
         grades[[sort_key, label]][field] += count
         next unless programmes && level == "so"
 
-        programme = entry ? [entry[:graad], entry[:leerjaar], entry[:onderwijsvorm], entry[:studierichting] || entry[:name]] : [nil, nil, nil, r["administratievegroep_omschrijving"]]
+        programme = if entry
+                      [entry[:graad], entry[:leerjaar], entry[:onderwijsvorm], entry[:studierichting] || entry[:name]]
+                    else
+                      [nil, nil, nil, r["administratievegroep_omschrijving"]]
+                    end
         programme_rows[[sort_key, programme]][field] += count
       end
 
@@ -298,21 +319,24 @@ module Tools
         institution_name: first["instelling_naam"],
         location_number: (first["instellingslocatie_vestigingsnummer"] if per_location),
         level: level.upcase,
-        total: sum(current),
-        previous_total: (sum(previous) if compare),
-        by_grade: grades.sort_by { |(sort_key, _), _| sort_key }.map do |(_, label), counts|
+        school_year: "#{year}-#{year + 1}",
+        total: sum(rows, year),
+        previous_total: (sum(rows, year - 1) if compare),
+        by_grade: grades.sort_by { |(sort_key, _), _| sort_key.map(&:to_s) }.map do |(_, label), counts|
           grade_row({ grade: label }, counts, compare)
         end
       }
-      if programmes && level == "so"
-        list = programme_rows.sort_by { |(sort_key, programme), _| [sort_key, programme.map(&:to_s)] }.map do |(_, programme), counts|
-          graad, leerjaar, vorm, richting = programme
-          grade_row({ graad: graad, leerjaar: leerjaar&.to_i, onderwijsvorm: vorm, studierichting: richting }.compact, counts, compare)
-        end
-        result[:by_programme] = list.first(MAX_PROGRAMMES)
-        result[:by_programme_truncated] = true if list.size > MAX_PROGRAMMES
-      end
+      add_programmes(result, programme_rows, compare) if programmes && level == "so"
       result.compact
+    end
+
+    def add_programmes(result, programme_rows, compare)
+      list = programme_rows.sort_by { |(sort_key, programme), _| [sort_key.map(&:to_s), programme.map(&:to_s)] }.map do |(_, programme), counts|
+        graad, leerjaar, vorm, richting = programme
+        grade_row({ graad: graad, leerjaar: leerjaar&.to_i, onderwijsvorm: vorm, studierichting: richting }.compact, counts, compare)
+      end
+      result[:by_programme] = list.first(MAX_PROGRAMMES)
+      result[:by_programme_truncated] = true if list.size > MAX_PROGRAMMES
     end
 
     def grade_row(base, counts, compare)
@@ -322,8 +346,8 @@ module Tools
       row.merge(previous: counts[:previous], change: counts[:pupils] - counts[:previous])
     end
 
-    def sum(rows)
-      rows.sum { |r| Onderwijs::Offer.count(r["aantal_inschrijvingen"]) }
+    def sum(rows, year)
+      rows.select { |r| r["schooljaar"] == year }.sum { |r| Onderwijs::Offer.count(r["aantal_inschrijvingen"]) }
     end
   end
 
@@ -338,20 +362,32 @@ module Tools
       raise InvalidParams, "institution_numbers is required (1-#{MAX_SCHOOLS} instellingsnummers)" if numbers.empty?
 
       levels = enum_list_param("levels", %w[bao so dko]).then { |l| l.empty? ? %w[bao so] : l }
+      requested_year = school_year_param
       compare = boolean_param("compare_previous") != false
-      year = school_year_param || levels.map { |l| latest_enrolment_year(l) }.max
-      schools = pupils_by_grade(numbers, levels, year: year, compare: compare,
-                                                 programmes: boolean_param("by_programme") != false,
-                                                 per_location: boolean_param("per_location") == true)
-      found = schools.map { |s| s[:institution_number] }
+      programmes = boolean_param("by_programme") != false
+      per_location = boolean_param("per_location") == true
+
+      years = levels.to_h { |level| [level, latest_enrolment_year(level)] }
+      if requested_year && years.values.all? { |latest| requested_year > latest }
+        raise InvalidParams, "No enrolment counts for #{requested_year}-#{requested_year + 1} yet; " \
+                             "latest available: #{years.map { |l, y| "#{l} #{y}-#{y + 1}" }.join(', ')}"
+      end
+
+      schools = levels.flat_map do |level|
+        year = requested_year || years[level]
+        next [] if year > years[level]
+
+        pupils_by_grade(numbers, level, year: year, compare: compare, programmes: programmes, per_location: per_location)
+      end
+      schools.sort_by! { |s| [numbers.index(s[:institution_number]) || numbers.size, s[:location_number].to_i] }
+      missing = numbers - schools.map { |s| s[:institution_number] }
 
       {
-        school_year: "#{year}-#{year + 1}",
-        previous_school_year: ("#{year - 1}-#{year}" if compare),
-        counted_on: "#{year + 1}-02-01",
+        counted_on: "1 February of the school year (e.g. 2026-02-01 for 2025-2026)",
         schools: schools,
-        no_data: numbers - found,
-        note: ("No enrolments for some schools: wrong level, not a school, or methodeschool (BaO class groups not published)." if (numbers - found).any?)
+        no_data: missing,
+        note: ("No enrolment counts for #{missing.join(', ')} in #{levels.join('/')}: not a school of these levels, " \
+               "closed, or a BaO methodeschool without published class groups." if missing.any?)
       }.compact
     end
   end
@@ -362,7 +398,7 @@ module Tools
     def call
       level = level_param
       offer = Onderwijs::Offer::OFFER_PATHS[level]
-      enrolment = client.get("#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/schooljaar", { size: 100 })
+      enrolment = client.get("#{Onderwijs::Offer::ENROLMENT_PATHS[level]}/schooljaar", { size: 100 }, allow_not_found: true) || {}
       {
         level: level,
         enrolment_years: Array(enrolment["content"]).map { |r| r["schooljaar"] }.sort,

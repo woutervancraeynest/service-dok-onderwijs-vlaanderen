@@ -42,10 +42,13 @@ module Onderwijs
       end
 
       def write(key, value, ttl)
-        expires_at = Process.clock_gettime(Process::CLOCK_MONOTONIC) + ttl
+        now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         @mutex.synchronize do
-          @store.delete(@store.keys.first) while @store.size >= MAX_ENTRIES
-          @store[key] = { value: value, expires_at: expires_at }
+          if @store.size >= MAX_ENTRIES
+            @store.delete_if { |_, entry| entry[:expires_at] <= now }
+            @store.delete(@store.keys.first) while @store.size >= MAX_ENTRIES
+          end
+          @store[key] = { value: value, expires_at: now + ttl }
         end
       end
     end

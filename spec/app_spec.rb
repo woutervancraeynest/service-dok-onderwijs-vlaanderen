@@ -72,6 +72,20 @@ RSpec.describe DokService do
       end
     end
 
+    it "offers the same umbrella names as the code" do
+      %w[search_schools export_schools].each do |name|
+        tool = manifest["tools"].find { |t| t["name"] == name }
+        expect(tool.dig("input_schema", "properties", "umbrellas", "items", "enum")).to eq(Tools::SchoolFilters::UMBRELLAS.keys)
+      end
+    end
+
+    it "only marks parameters required that exist" do
+      manifest["tools"].each do |tool|
+        required = tool.dig("input_schema", "required") || []
+        expect(required - tool.dig("input_schema", "properties").keys).to be_empty, tool["name"]
+      end
+    end
+
     it "offers the same code lists as the code" do
       tool = manifest["tools"].find { |t| t["name"] == "list_codes" }
       expect(tool.dig("input_schema", "properties", "list", "enum")).to eq(Tools::ListCodes::LISTS)

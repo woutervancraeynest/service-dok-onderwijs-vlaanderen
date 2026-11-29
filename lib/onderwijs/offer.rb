@@ -19,8 +19,16 @@ module Onderwijs
       "vwo" => "/instellingsgegevens/inschrijvingsaantal_vwo/v1"
     }.freeze
     INSTITUTION_LEVELS = { "BAO" => "bao", "SO" => "so", "DKO" => "dko", "VWO" => "vwo" }.freeze
-    CATALOG_PAGE_SIZE = 1000
+    CATALOG_PAGE_SIZE = 5000
     BULK_PAGE_SIZE = 2000
+    OTHER_LABEL = "Overig (afgebouwde of onbekende klasgroepen)".freeze
+    # BuSO opleidingsvormen by their description in the catalogue.
+    BUSO_FORMS = {
+      "Sociale aanpassing" => "OV1",
+      "Sociale aanpassing en arbeidsgeschiktmaking" => "OV2",
+      "Beroepsonderwijs" => "OV3",
+      "Algemeen, beroeps-, kunst- en technisch onderwijs" => "OV4"
+    }.freeze
 
     CLASS_GROUP_FIELDS = %w[hoofdstructuur niveau graad leerjaar onderwijsvorm finaliteit domein studierichting studiegebied
                             leerweg soortleerjaar soort_programma stem_categorie fase_buso opleidingsvorm_buso type_buitengewoon
@@ -51,17 +59,26 @@ module Onderwijs
       result.reject { |_, v| v.nil? || v == [] }
     end
 
-    # Compact catalogue of a level's class groups keyed by code (cached 24 h).
-    def catalog(client, level)
-      Cache.fetch("catalog:#{level}") do
+    # Class group lookup for enrolment rows: the catalogue of the given school year
+    # (groups that existed then), completed with the current catalogue. Cached 24 h.
+    def catalog_lookup(client, level, year = nil)
+      current = catalog(client, level)
+      return current if year.nil?
+
+      historic = catalog(client, level, year)
+      historic.empty? ? current : current.merge(historic)
+    end
+
+    def catalog(client, level, year = nil)
+      Cache.fetch("catalog:#{level}:#{year || 'current'}") do
         page = 1
         result = {}
         loop do
-          data = client.get("#{OFFER_PATHS.fetch(level)}/administratievegroep", { size: CATALOG_PAGE_SIZE, page: page })
-          Array(data["content"]).each do |r|
-            result[r["administratievegroep_code"]] = catalog_entry(r)
-          end
-          break if data.dig("meta", "last") != false || Array(data["content"]).empty?
+          data = client.get("#{OFFER_PATHS.fetch(level)}/administratievegroep",
+                            { size: CATALOG_PAGE_SIZE, page: page, filter_schooljaar: year }, allow_not_found: true) || {}
+          content = Array(data["content"])
+          content.each { |r| result[r["administratievegroep_code"]] = catalog_entry(r) }
+          break if content.empty? || data.dig("meta", "last") != false
 
           page += 1
         end
@@ -79,23 +96,21 @@ module Onderwijs
         onderwijsvorm: r.dig("administratievegroep_onderwijsvorm", "code"),
         finaliteit: description(r["administratievegroep_finaliteit"]),
         studierichting: description(r["administratievegroep_studierichting"]),
-        domein: description(r["administratievegroep_domein"]),
         buitengewoon: r["administratievegroep_buitengewoon"],
-        opleidingsvorm_buso: description(r["administratievegroep_opleidingsvorm_buso"])
+        opleidingsvorm_buso: description(r["administratievegroep_opleidingsvorm_buso"]),
+        fase_buso: description(r["administratievegroep_fase_buso"])
       }.compact.freeze
     end
 
-    OTHER_LABEL = "Overig (afgebouwde of onbekende klasgroepen)".freeze
-
-    # Grade bucket for an enrolment row: [sort_key, label]. Class groups that no
-    # longer exist in the catalogue share one "other" bucket.
-    def grade_for(level, entry, _fallback_name = nil)
-      return [[9, 0], OTHER_LABEL] unless entry
-
+    # Grade bucket for an enrolment row: [sort_key, label]. Unknown SO/BaO class
+    # groups share one "other" bucket; DKO falls back to the group name.
+    def grade_for(level, entry, fallback_name = nil)
       case level
-      when "bao" then bao_grade(entry)
-      when "so" then so_grade(entry)
-      else [[1, entry[:leerjaar].to_i, entry[:name].to_s], entry[:name]]
+      when "bao" then entry ? bao_grade(entry) : [[9, 0], OTHER_LABEL]
+      when "so" then entry ? so_grade(entry) : [[9, 0], OTHER_LABEL]
+      else
+        name = entry&.dig(:name) || fallback_name || OTHER_LABEL
+        [[1, entry&.dig(:leerjaar).to_i, name.to_s], name]
       end
     end
 
@@ -112,13 +127,28 @@ module Onderwijs
 
     def so_grade(entry)
       year = entry[:leerjaar].to_i
-      if entry[:opleidingsvorm_buso] && !year.positive?
-        [[3, 0, entry[:opleidingsvorm_buso]], "BuSO #{entry[:opleidingsvorm_buso]}"]
-      elsif year.positive?
-        prefix = entry[:buitengewoon] ? "BuSO " : ""
-        [[entry[:buitengewoon] ? 2 : 1, year], "#{prefix}#{ordinal(year)} leerjaar"]
+      case entry[:hoofdstructuur]
+      when "312" then [[5, 0], "Deeltijds beroepssecundair onderwijs (DBSO)"]
+      when "315" then [[6, 0], "Leertijd (Syntra)"]
+      when "321" then buso_grade(entry, year)
       else
-        [[4, 0, entry[:name].to_s], entry[:graad] ? "#{entry[:graad]} - #{entry[:name]}" : entry[:name]]
+        if year.positive? && %w[1 2 3].include?(entry[:graad_code])
+          [[1, year], "#{ordinal(year)} leerjaar"]
+        else
+          label = entry[:graad] || entry[:name]
+          [[4, 0, label.to_s], label]
+        end
+      end
+    end
+
+    def buso_grade(entry, year)
+      form = BUSO_FORMS[entry[:opleidingsvorm_buso]] || entry[:opleidingsvorm_buso] || "overige"
+      if form == "OV4" && year.positive?
+        [[2, year], "BuSO OV4 #{ordinal(year)} leerjaar"]
+      elsif form == "OV3" && entry[:fase_buso]
+        [[3, 3, entry[:fase_buso]], "BuSO OV3 #{entry[:fase_buso].downcase}"]
+      else
+        [[3, form == "OV4" ? 4 : form.to_s[-1].to_i, form.to_s], "BuSO #{form}"]
       end
     end
 
@@ -139,7 +169,7 @@ module Onderwijs
       rows = []
       page = 1
       loop do
-        data = client.get(path, params.merge(size: BULK_PAGE_SIZE, page: page))
+        data = client.get(path, params.merge(size: BULK_PAGE_SIZE, page: page), allow_not_found: true) || {}
         content = Array(data["content"])
         total = data.dig("meta", "total_elements").to_i
         raise Error.new("Selection too large (#{total} rows, max #{max}). Use fewer schools or school years.", code: "INVALID_PARAMS") if total > max

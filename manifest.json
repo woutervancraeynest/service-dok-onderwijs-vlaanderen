@@ -8,7 +8,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "Part of the institution name, e.g. 'Sint-Jozef'."
+            "description": "Part of the institution's (short) name, e.g. 'Sint-Jozef'."
           },
           "municipality": {
             "type": "string",
@@ -16,7 +16,7 @@
           },
           "include_merged_municipalities": {
             "type": "boolean",
-            "description": "Also match the deelgemeenten of a merged municipality."
+            "description": "Also match deelgemeenten of a merged municipality. Default true when municipality is given."
           },
           "province": {
             "type": "string",
@@ -78,12 +78,30 @@
             },
             "description": "Hoofdstructuur codes (list_codes list=hoofdstructuur), e.g. '111' gewoon kleuter, '211' gewoon lager, '311' gewoon voltijds secundair."
           },
+          "umbrellas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "katholiek",
+                "go",
+                "ovsg",
+                "pov",
+                "oko",
+                "steiner",
+                "fopem",
+                "ipco",
+                "voop"
+              ]
+            },
+            "description": "Umbrella organisations by name: katholiek (Katholiek Onderwijs Vlaanderen), go (GO!), ovsg (city/municipal schools), pov (provincial), oko (small providers), steiner, fopem (methodescholen), ipco (protestant), voop."
+          },
           "umbrella_numbers": {
             "type": "array",
             "items": {
               "type": "integer"
             },
-            "description": "Institution numbers of umbrella organisations (koepels), e.g. 61581 Katholiek Onderwijs Vlaanderen, 111311 GO!."
+            "description": "Institution numbers of umbrella organisations (koepels); usually easier via umbrellas. All koepels: search_schools types=['700']."
           },
           "board_numbers": {
             "type": "array",
@@ -179,7 +197,7 @@
     },
     {
       "name": "export_schools",
-      "description": "Export institutions as a flat table (columns + rows) for syncing to a CRM or other system: number, names, level, type, address, network, umbrella, board, school community, email, phones, website, directors, main structure, last change date and GPS. Same filters as search_schools. Page through all results with offset=next_offset; for incremental syncs pass changed_since.",
+      "description": "Export institutions as a flat table (columns + rows) for syncing to a CRM or other system: number, names, level, type, address, network, umbrella, board, school community, email, phones, website, directors, main structure, last change date and GPS. Same filters as search_schools. Page through all results with offset=next_offset (an empty page with next_offset null ends the export); for incremental syncs pass changed_since.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -222,12 +240,56 @@
             "type": "string",
             "description": "Municipality name."
           },
+          "include_merged_municipalities": {
+            "type": "boolean",
+            "description": "Also match deelgemeenten of a merged municipality. Default true when municipality is given."
+          },
           "postcodes": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Exact postcodes."
+          },
+          "name": {
+            "type": "string",
+            "description": "Part of the institution's (short) name, e.g. 'Sint-Jozef'."
+          },
+          "street": {
+            "type": "string",
+            "description": "Street name."
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Institution type codes (list_codes list=instellingstype), e.g. '112' basisschool."
+          },
+          "main_structures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hoofdstructuur codes."
+          },
+          "umbrellas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "katholiek",
+                "go",
+                "ovsg",
+                "pov",
+                "oko",
+                "steiner",
+                "fopem",
+                "ipco",
+                "voop"
+              ]
+            },
+            "description": "Umbrella organisations by name: katholiek (Katholiek Onderwijs Vlaanderen), go (GO!), ovsg (city/municipal schools), pov (provincial), oko (small providers), steiner, fopem (methodescholen), ipco (protestant), voop."
           },
           "umbrella_numbers": {
             "type": "array",
@@ -250,13 +312,6 @@
             },
             "description": "Scholengemeenschap institution numbers."
           },
-          "main_structures": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Hoofdstructuur codes."
-          },
           "special_needs": {
             "type": "boolean",
             "description": "Buitengewoon (true) or gewoon (false) onderwijs."
@@ -264,6 +319,14 @@
           "changed_since": {
             "type": "string",
             "description": "Only institutions changed since this date (YYYY-MM-DD)."
+          },
+          "include_future": {
+            "type": "boolean",
+            "description": "Also include institutions starting in the near future."
+          },
+          "situation_date": {
+            "type": "string",
+            "description": "Show the data as valid on this date (YYYY-MM-DD). Default today."
           },
           "limit": {
             "type": "integer",
@@ -322,7 +385,7 @@
           },
           "include_merged_municipalities": {
             "type": "boolean",
-            "description": "Also match deelgemeenten."
+            "description": "Also match deelgemeenten of a merged municipality. Default true when municipality is given."
           },
           "province": {
             "type": "string",
@@ -500,7 +563,7 @@
     },
     {
       "name": "school_pupils_by_grade",
-      "description": "Pupil numbers per grade (leerjaar) for 1-25 schools, compared with the previous school year: kleuteronderwijs and 1ste-6de leerjaar in basisonderwijs, 1ste-7de leerjaar in secundair onderwijs, plus per study programme (graad, leerjaar, onderwijsvorm, studierichting) in SO. Official counts of 1 February. Use it to estimate print runs and market potential per school.",
+      "description": "Pupil numbers per grade for 1-25 schools, compared with the previous school year: kleuteronderwijs and 1ste-6de leerjaar in basisonderwijs; 1ste-7de leerjaar in secundair onderwijs with BuSO (OV1-OV4), DBSO, Syntra, HBO5 and OKAN as separate lines, plus per study programme (graad, leerjaar, onderwijsvorm, studierichting). Official counts of 1 February; by default each level's latest available school year. Use it to estimate print runs and market potential per school.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -666,7 +729,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Leerjaar codes, e.g. [1,2]."
+            "description": "SO/DKO leerjaar codes, e.g. ['3'] (SO 3 = 1ste leerjaar 2de graad)."
           },
           "onderwijsvorm": {
             "type": "array",
@@ -680,7 +743,7 @@
             "items": {
               "type": "string"
             },
-            "description": "SO: DO, DU, AR."
+            "description": "SO: DO doorstroom, DU dubbele, A arbeidsmarkt, E 1ste graad, 7E 7de jaar."
           },
           "domein": {
             "type": "array",
@@ -708,7 +771,7 @@
             "items": {
               "type": "string"
             },
-            "description": "e.g. 111, 211 (bao), 311 (so)."
+            "description": "BaO/SO only, e.g. 111, 211 (bao), 311, 321 (so)."
           },
           "niveau": {
             "type": "array",
@@ -785,7 +848,7 @@
             "items": {
               "type": "string"
             },
-            "description": "DKO vak codes."
+            "description": "DKO only: vak codes."
           },
           "buitengewoon": {
             "type": "boolean",
@@ -1170,7 +1233,7 @@
           },
           "filters": {
             "type": "object",
-            "description": "Other filters from get_goal_filters, e.g. {\"so_gr3_finaliteit\": [\"Doorstroomfinaliteit\"]}. Arrays for several values."
+            "description": "Other filters from get_goal_filters, e.g. {\"so_gr3_finaliteit\": \"Finaliteit doorstroom\"}; also {\"structuuronderdeel_groep_nummer\": \"G-0135\"} for a study programme from search_study_programmes. Arrays for several values."
           },
           "query": {
             "type": "string",
@@ -1229,6 +1292,51 @@
           "framework": {
             "type": "string",
             "description": "Framework code, e.g. 'LO_V1_0', 'SO_2DE_GRAAD_V2_1'."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "kleuter",
+              "lager",
+              "buitengewoon_kleuter",
+              "buitengewoon_lager",
+              "so_1ste_graad",
+              "so_2de_graad",
+              "so_3de_graad",
+              "so_7de_jaar",
+              "buso_ov4_1ste_graad",
+              "buso_ov4_2de_graad",
+              "buso_ov4_3de_graad"
+            ],
+            "description": "Or a minimum-goal level (as in search_minimumdoelen)."
+          },
+          "leerjaar": {
+            "type": "string",
+            "description": "e.g. '4de leerjaar' or '6de leerjaar' (lager)."
+          },
+          "vakdiscipline": {
+            "type": "string",
+            "description": "BaO subject, e.g. 'Wiskunde', 'Nederlands', 'Frans', 'Wetenschap en techniek'."
+          },
+          "vlaamse_sleutelcompetentie": {
+            "type": "string",
+            "description": "SO key competence, e.g. 'Nederlands', 'Andere talen', 'Wiskunde – natuurwetenschappen – technologie – STEM'."
+          },
+          "wetenschapsdomein": {
+            "type": "string",
+            "description": "SO 2de/3de graad science domain."
+          },
+          "studierichting": {
+            "type": "string",
+            "description": "SO 2de/3de graad study programme (one value)."
+          },
+          "stroom": {
+            "type": "string",
+            "description": "SO 1ste graad: 'A-stroom' or 'B-stroom'."
+          },
+          "onderwijsdoel_type": {
+            "type": "string",
+            "description": "e.g. 'Eindtermen', 'Specifieke eindtermen', 'Te bereiken minimumdoelen op populatieniveau'."
           },
           "filters": {
             "type": "object",
@@ -1336,7 +1444,7 @@
           },
           "filters": {
             "type": "object",
-            "description": "Other filters from get_goal_filters."
+            "description": "Other filters from get_goal_filters, incl. structuuronderdeel_groep_nummer."
           },
           "text": {
             "type": "string",
@@ -1345,7 +1453,17 @@
               "short",
               "full"
             ],
-            "description": "Goal text per code. Default short (none above 300 goals)."
+            "description": "Goal text per code: none, short (120 chars, max 1000 goals) or full (max 200 goals). Default short, or none above 300 goals."
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "Geldig",
+              "Niet meer geldig",
+              "Nog niet geldig",
+              "Onbekend"
+            ],
+            "description": "Validity status."
           }
         }
       },
@@ -1387,30 +1505,26 @@
             "description": "Text in the title, e.g. Latijn."
           },
           "graad": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "1",
-                "2",
-                "3"
-              ]
-            },
-            "description": "Graad."
+            "type": "string",
+            "enum": [
+              "1",
+              "2",
+              "3"
+            ],
+            "description": "Graad (one value)."
           },
           "finaliteit": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "DO doorstroom, DU dubbele, A arbeidsmarkt."
+            "type": "string",
+            "enum": [
+              "DO",
+              "DU",
+              "A"
+            ],
+            "description": "DO doorstroom, DU dubbele, A arbeidsmarkt (one value)."
           },
           "basisoptiecombinatie": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "1ste graad, e.g. BOC-0002."
+            "type": "string",
+            "description": "1ste graad basisoptiecombinatie, e.g. BOC-0002."
           },
           "situation_date": {
             "type": "string",
@@ -1574,33 +1688,27 @@
             "type": "string",
             "description": "Code, e.g. OT-00458."
           },
-          "main_types": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "BUSO_OV3",
-                "DUAAL",
-                "VOLWASSENENONDERWIJS"
-              ]
-            },
-            "description": "Main type."
+          "main_type": {
+            "type": "string",
+            "enum": [
+              "BUSO_OV3",
+              "DUAAL",
+              "VOLWASSENENONDERWIJS"
+            ],
+            "description": "Main type (one value)."
           },
-          "subtypes": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "BUSO_OV3_OPLEIDINGSFASE",
-                "BUSO_OV3_KWALIFICATIEFASE",
-                "BUSO_OV3_INTEGRATIEFASE",
-                "DUAAL_BUSO_OV3",
-                "VO_BEROEPSOPLEIDING",
-                "VO_OPLEIDING_ZONDER_BK",
-                "BASISEDUCATIE"
-              ]
-            },
-            "description": "Subtype."
+          "subtype": {
+            "type": "string",
+            "enum": [
+              "BUSO_OV3_OPLEIDINGSFASE",
+              "BUSO_OV3_KWALIFICATIEFASE",
+              "BUSO_OV3_INTEGRATIEFASE",
+              "DUAAL_BUSO_OV3",
+              "VO_BEROEPSOPLEIDING",
+              "VO_OPLEIDING_ZONDER_BK",
+              "BASISEDUCATIE"
+            ],
+            "description": "Subtype (one value)."
           },
           "changed_since": {
             "type": "string",

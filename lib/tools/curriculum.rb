@@ -5,18 +5,19 @@ module Tools
   class SearchStudyProgrammes < Base
     def call
       paging = paging(default_limit: 20, max_limit: 100)
-      data = client.get("#{Onderwijs::Curriculum::STRUCTUUR_PATH}/structuuronderdeelgroep", {
-                          zoek_titel: param("query"),
-                          filter_graad: enum_list_param("graad", %w[1 2 3]),
-                          filter_finaliteit: list_param("finaliteit"),
-                          filter_basisoptiecombinatie: list_param("basisoptiecombinatie"),
-                          filter_situatiedatum: date_param("situation_date"),
-                          zoek_gewijzigd_sinds: date_param("changed_since"),
-                          pagenr: paging[:page], size: paging[:limit]
-                        })
-      groups = Array(data["structuuronderdeel_groepen"]).map { |g| Onderwijs::Curriculum.programme_group(g) }
+      filters = {
+        zoek_titel: param("query"),
+        filter_graad: enum_param("graad", %w[1 2 3]),
+        filter_finaliteit: enum_param("finaliteit", %w[DO DU A]),
+        filter_basisoptiecombinatie: param("basisoptiecombinatie")&.to_s&.upcase,
+        filter_situatiedatum: date_param("situation_date"),
+        zoek_gewijzigd_sinds: date_param("changed_since")
+      }
+      records, total = list_page("#{Onderwijs::Curriculum::STRUCTUUR_PATH}/structuuronderdeelgroep", filters, paging,
+                                 items_key: "structuuronderdeel_groepen", page_key: :pagenr)
+      groups = records.map { |g| Onderwijs::Curriculum.programme_group(g) }
 
-      page_info(paging, data.dig("meta", "total_elements").to_i, groups.size).merge(groups: groups)
+      page_info(paging, total, groups.size).merge(groups: groups)
     end
   end
 
@@ -28,7 +29,8 @@ module Tools
 
       {
         programme: Onderwijs::Curriculum.programme(record),
-        hint: "Goals: search_goals or search_minimumdoelen with filters {\"structuuronderdeel_groep_nummer\": group_number}. " \
+        hint: "Goals: search_minimumdoelen (level so_2de_graad / so_3de_graad matching the graad) with " \
+              "filters {\"structuuronderdeel_groep_nummer\": \"#{record.dig('structuuronderdeel_groep', 'structuuronderdeel_groep_nummer')}\"}. " \
               "Curriculum text: get_curriculum_dossier with a detail_number."
       }
     end
@@ -103,14 +105,15 @@ module Tools
       raise InvalidParams, "version looks like BK-0001-1 or BK-0001" unless version.match?(/\ABK-\d{4}(-\d+)?\z/)
 
       detail = enum_param("detail", %w[compact full], default: "compact")
-      version = latest_version(version) unless version.match?(/-\d+-\d+\z/)
       partial = param("partial_qualification")&.to_s&.upcase
-      path = "#{Onderwijs::Curriculum::BK_PATH}/beroepskwalificatie/#{version}"
-      if partial
-        raise InvalidParams, "partial_qualification looks like BK-0038-3-DBK-01" unless partial.match?(/\ABK-\d{4}-\d+-[A-Z]+-\d+\z/)
-
-        path += "/deelkwalificatie/#{partial}"
+      if partial && !partial.match?(/\ABK-\d{4}-\d+-[A-Z]+-\d+\z/)
+        raise InvalidParams, "partial_qualification looks like BK-0038-3-DBK-01"
       end
+
+      version = partial ? partial[/\ABK-\d{4}-\d+/] : version
+      version = latest_version(version) unless version.match?(/\ABK-\d{4}-\d+\z/)
+      path = "#{Onderwijs::Curriculum::BK_PATH}/beroepskwalificatie/#{version}"
+      path += "/deelkwalificatie/#{partial}" if partial
 
       data = client.get(path, {}, allow_not_found: true)
       record = data.is_a?(Hash) ? data["deelkwalificatie"] || data["beroepskwalificatie"] || data : nil
@@ -130,21 +133,24 @@ module Tools
   end
 
   class SearchTrainingPaths < Base
+    MAIN_TYPES = %w[BUSO_OV3 DUAAL VOLWASSENENONDERWIJS].freeze
+    SUBTYPES = %w[BUSO_OV3_OPLEIDINGSFASE BUSO_OV3_KWALIFICATIEFASE BUSO_OV3_INTEGRATIEFASE DUAAL_BUSO_OV3
+                  VO_BEROEPSOPLEIDING VO_OPLEIDING_ZONDER_BK BASISEDUCATIE].freeze
+
     def call
       paging = paging(default_limit: 25, max_limit: 100)
-      data = client.get("#{Onderwijs::Curriculum::TRAJECT_PATH}/opleidingstraject", {
-                          filter_hoofdtype: enum_list_param("main_types", %w[BUSO_OV3 DUAAL VOLWASSENENONDERWIJS]),
-                          filter_subtype: enum_list_param("subtypes", %w[BUSO_OV3_OPLEIDINGSFASE BUSO_OV3_KWALIFICATIEFASE
-                                                                         BUSO_OV3_INTEGRATIEFASE DUAAL_BUSO_OV3 VO_BEROEPSOPLEIDING
-                                                                         VO_OPLEIDING_ZONDER_BK BASISEDUCATIE]),
-                          zoek_code: param("code"),
-                          zoek_naam: param("query"),
-                          gewijzigd_na_datum: date_param("changed_since"),
-                          pagenr: paging[:page], size: paging[:limit]
-                        })
-      paths = Array(data["content"]).map { |t| Onderwijs::Curriculum.training_path_summary(t) }
+      filters = {
+        filter_hoofdtype: enum_param("main_type", MAIN_TYPES),
+        filter_subtype: enum_param("subtype", SUBTYPES),
+        zoek_code: param("code"),
+        zoek_naam: param("query"),
+        gewijzigd_na_datum: date_param("changed_since")
+      }
+      records, total = list_page("#{Onderwijs::Curriculum::TRAJECT_PATH}/opleidingstraject", filters, paging,
+                                 items_key: "content", page_key: :pagenr)
+      paths = records.map { |t| Onderwijs::Curriculum.training_path_summary(t) }
 
-      page_info(paging, data.dig("meta", "total_elements").to_i, paths.size).merge(training_paths: paths)
+      page_info(paging, total, paths.size).merge(training_paths: paths)
     end
   end
 

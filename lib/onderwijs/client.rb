@@ -15,12 +15,17 @@ module Onderwijs
 
   # HTTP client for the Onderwijs Vlaanderen API gateway. The API key travels
   # in the x-api-key header; request URLs and raw responses are never logged.
+  #
+  # One client serves one tool call: it keeps the connection open between
+  # requests and enforces a total time budget below Dok's 30 s proxy timeout.
   class Client
     DEFAULT_BASE_URL = "https://onderwijs.api.vlaanderen.be".freeze
     OPEN_TIMEOUT = 5
     READ_TIMEOUT = 20
-    RETRY_STATUSES = [429, 502, 503, 504].freeze
+    TIME_BUDGET = 27
+    RETRY_STATUSES = [502, 503, 504].freeze
     RETRY_DELAY = 1
+    MIN_RETRY_BUDGET = 6
 
     def self.from_context(context)
       api_key = context.dig("configuration", "api_key").to_s.strip
@@ -34,9 +39,22 @@ module Onderwijs
       new(api_key: api_key)
     end
 
-    def initialize(api_key:, base_url: ENV.fetch("ONDERWIJS_API_URL", DEFAULT_BASE_URL))
+    def initialize(api_key:, base_url: ENV.fetch("ONDERWIJS_API_URL", DEFAULT_BASE_URL), time_budget: TIME_BUDGET)
       @api_key = api_key
       @base_url = base_url.chomp("/")
+      unless @base_url.start_with?("https://") || ENV["RACK_ENV"] == "test"
+        raise Error.new("ONDERWIJS_API_URL must use https", code: "NOT_CONFIGURED")
+      end
+
+      @deadline = monotonic + time_budget
+    end
+
+    def inspect
+      "#<#{self.class.name} base_url=#{@base_url}>"
+    end
+
+    def remaining
+      @deadline - monotonic
     end
 
     # Returns the parsed JSON body, or nil for a 404 when allow_not_found is true.
@@ -52,28 +70,58 @@ module Onderwijs
 
     private
 
+    def monotonic
+      Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    end
+
     def request(path, params)
       uri = URI("#{@base_url}#{path}")
       query = encode(params)
       uri.query = query unless query.empty?
 
       response = perform(uri)
-      return response unless RETRY_STATUSES.include?(response.code.to_i)
+      return response unless RETRY_STATUSES.include?(response.code.to_i) && remaining > MIN_RETRY_BUDGET
 
       sleep(RETRY_DELAY)
       perform(uri)
     rescue Net::OpenTimeout, Net::ReadTimeout, Net::WriteTimeout, Timeout::Error
+      reset_connection
       raise Error.new("The Onderwijs Vlaanderen API did not respond in time. Try a narrower query or a smaller limit.",
                       code: "TIMEOUT")
     rescue SocketError, SystemCallError, IOError, Net::HTTPBadResponse, OpenSSL::SSL::SSLError => e
+      reset_connection
       raise Error.new("Could not reach the Onderwijs Vlaanderen API (#{e.class}).", code: "UNREACHABLE")
     end
 
     def perform(uri)
-      Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https",
-                      open_timeout: OPEN_TIMEOUT, read_timeout: READ_TIMEOUT) do |http|
-        http.request(Net::HTTP::Get.new(uri, "x-api-key" => @api_key, "Accept" => "application/json"))
+      budget = remaining
+      if budget < 1
+        raise Error.new("This request needs more time than Dok allows. Narrow the selection (fewer schools, years or goals).",
+                        code: "TIMEOUT")
       end
+
+      http = connection(uri)
+      http.read_timeout = [READ_TIMEOUT, budget].min
+      http.request(Net::HTTP::Get.new(uri, "x-api-key" => @api_key, "Accept" => "application/json"))
+    end
+
+    def connection(uri)
+      return @http if @http&.started? && @http.address == uri.host && @http.port == uri.port
+
+      reset_connection
+      @http = Net::HTTP.new(uri.host, uri.port)
+      @http.use_ssl = uri.scheme == "https"
+      @http.open_timeout = [OPEN_TIMEOUT, remaining].min
+      @http.keep_alive_timeout = 10
+      @http.start
+    end
+
+    def reset_connection
+      @http&.finish if @http&.started?
+    rescue IOError
+      nil
+    ensure
+      @http = nil
     end
 
     def encode(params)

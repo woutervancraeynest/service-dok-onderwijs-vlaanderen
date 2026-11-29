@@ -14,6 +14,8 @@ module Onderwijs
     TRAJECT_PATH = "/kwalificaties-en-curriculum/trajecten/v1".freeze
     TEXT_LIMIT = 1500
     MAX_DOCX_BYTES = 10 * 1024 * 1024
+    MAX_XML_BYTES = 5 * 1024 * 1024
+    BK_PAGE_SIZE = 1000
 
     module_function
 
@@ -102,25 +104,54 @@ module Onderwijs
       )
     end
 
-    # Plain text of a base64-encoded .docx (word/document.xml paragraphs).
+    # Plain text of a base64-encoded .docx (paragraphs of word/document.xml), read
+    # with a streaming parser so large documents stay within the container's memory.
     def docx_text(base64)
-      bytes = Base64.decode64(base64.to_s)
-      raise Error.new("Curriculum document is too large", code: "INVALID_RESPONSE") if bytes.bytesize > MAX_DOCX_BYTES
+      encoded = base64.to_s
+      raise Error.new("Curriculum document is too large", code: "INVALID_RESPONSE") if encoded.bytesize * 3 / 4 > MAX_DOCX_BYTES
 
+      bytes = Base64.decode64(encoded)
       xml = nil
       Zip::File.open_buffer(StringIO.new(bytes)) do |zip|
         entry = zip.find_entry("word/document.xml")
         raise Error.new("Curriculum document has no text", code: "INVALID_RESPONSE") unless entry
-        raise Error.new("Curriculum document is too large", code: "INVALID_RESPONSE") if entry.size > MAX_DOCX_BYTES * 3
+        raise Error.new("Curriculum document is too large", code: "INVALID_RESPONSE") if entry.size > MAX_XML_BYTES
 
-        xml = entry.get_input_stream.read
+        xml = entry.get_input_stream.read(MAX_XML_BYTES + 1)
       end
-      doc = Nokogiri::XML(xml)
-      doc.remove_namespaces!
-      doc.xpath("//body//p").map do |p|
-        p.xpath(".//t|.//tab").map { |n| n.name == "tab" ? "\t" : n.text }.join
-      end.join("\n").gsub(/\n{3,}/, "\n\n").strip
+      raise Error.new("Curriculum document is too large", code: "INVALID_RESPONSE") if xml.to_s.bytesize > MAX_XML_BYTES
+
+      paragraphs_text(xml.to_s)
     rescue Zip::Error
+      raise Error.new("Curriculum document could not be read", code: "INVALID_RESPONSE")
+    end
+
+    def paragraphs_text(xml)
+      reader = Nokogiri::XML::Reader
+      paragraphs = []
+      current = +""
+      in_text = false
+      reader.from_memory(xml).each do |node|
+        case node.node_type
+        when reader::TYPE_ELEMENT
+          case node.local_name
+          when "t" then in_text = !node.self_closing?
+          when "tab" then current << "\t"
+          when "p" then paragraphs << "" if node.self_closing?
+          end
+        when reader::TYPE_END_ELEMENT
+          in_text = false if node.local_name == "t"
+          if node.local_name == "p"
+            paragraphs << current
+            current = +""
+          end
+        when reader::TYPE_TEXT, reader::TYPE_SIGNIFICANT_WHITESPACE
+          current << node.value.to_s if in_text
+        end
+      end
+      paragraphs << current unless current.empty?
+      paragraphs.join("\n").gsub(/\n{3,}/, "\n\n").strip
+    rescue Nokogiri::XML::SyntaxError
       raise Error.new("Curriculum document could not be read", code: "INVALID_RESPONSE")
     end
 
@@ -129,8 +160,17 @@ module Onderwijs
     # Compact index of all professional qualifications (the API has no text search).
     def qualification_index(client)
       Cache.fetch("bk_index") do
-        data = client.get("#{BK_PATH}/beroepskwalificatie", { size: 1000, pagenr: 1 })
-        Array(data["gegevens"]).map { |q| index_entry(q) }.freeze
+        entries = []
+        page = 1
+        loop do
+          data = client.get("#{BK_PATH}/beroepskwalificatie", { size: BK_PAGE_SIZE, pagenr: page }, allow_not_found: true) || {}
+          items = Array(data["gegevens"])
+          entries.concat(items.map { |q| index_entry(q) })
+          break if items.empty? || data.dig("meta", "last") != false
+
+          page += 1
+        end
+        entries.freeze
       end
     end
 

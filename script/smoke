@@ -1,0 +1,58 @@
+#!/usr/bin/env ruby
+# Live smoke test: calls every tool against production with the key from .env.test
+# and reports status, duration and response size. Usage: script/smoke
+require "json"
+require_relative "../app"
+
+env_file = File.join(__dir__, "..", ".env.test")
+key = File.exist?(env_file) && File.read(env_file)[/^ONDERWIJS_API_KEY=(.+)$/, 1]&.strip
+abort "Set ONDERWIJS_API_KEY in .env.test" if key.nil? || key.empty?
+
+CASES = [
+  ["search_schools", { "municipality" => "Brugge", "levels" => ["BAO"], "umbrellas" => ["katholiek"], "detail" => "contact", "limit" => 3 }],
+  ["search_schools", { "name" => "tovertuin", "limit" => 5, "offset" => 100 }],
+  ["get_school", { "number" => 976, "include" => %w[locations pupils offer] }],
+  ["export_schools", { "levels" => ["SO"], "province" => "West-Vlaanderen", "limit" => 250, "offset" => 250 }],
+  ["search_school_locations", { "institution_numbers" => [38_182] }],
+  ["get_school_location", { "institution_number" => 976, "location_number" => 1 }],
+  ["list_codes", { "list" => "instellingstype", "query" => "koepel" }],
+  ["school_pupils_by_grade", { "institution_numbers" => [976, 38_182, 27_681] }],
+  ["school_pupils_by_grade", { "institution_numbers" => [976], "school_year" => 2030 }, "INVALID_PARAMS"],
+  ["get_enrolment_counts", { "level" => "so", "institution_numbers" => [38_182], "limit" => 5 }],
+  ["search_class_groups", { "level" => "so", "query" => "Latijn", "leerjaar" => ["3"], "limit" => 5 }],
+  ["list_school_offer", { "level" => "so", "institution_numbers" => [38_182], "limit" => 5 }],
+  ["search_adult_education_offer", { "kind" => "opleiding", "query" => "Nederlands", "limit" => 3 }],
+  ["list_school_years", { "level" => "bao" }],
+  ["list_goal_frameworks", {}],
+  ["get_goal_filters", { "level" => "so_2de_graad" }],
+  ["search_minimumdoelen", { "level" => "lager", "leerjaar" => "6de leerjaar", "vakdiscipline" => "Wiskunde", "limit" => 3 }],
+  ["search_minimumdoelen", { "level" => "so_2de_graad", "filters" => { "structuuronderdeel_groep_nummer" => "G-0135" }, "limit" => 3 }],
+  ["search_minimumdoelen", { "level" => "lager", "limit" => 10, "offset" => 10_000 }],
+  ["search_goals", { "framework" => "LO_V1_0", "limit" => 2 }],
+  ["get_goal_set_outline", { "level" => "lager", "leerjaar" => "4de leerjaar", "vakdiscipline" => "Nederlands" }],
+  ["get_goal_starting_points", { "id" => 6637 }],
+  ["search_study_programmes", { "query" => "Latijn", "graad" => "2" }],
+  ["search_study_programmes", { "query" => "xqzxqz" }],
+  ["get_study_programme", { "number" => 151 }],
+  ["get_curriculum_dossier", { "detail_number" => "ADV-1818" }],
+  ["search_professional_qualifications", { "query" => "kapper", "limit" => 3 }],
+  ["get_professional_qualification", { "version" => "BK-0038", "detail" => "full" }],
+  ["get_professional_qualification", { "version" => "BK-0038-3", "partial_qualification" => "BK-0038-3-DBK-01" }],
+  ["search_training_paths", { "main_type" => "VOLWASSENENONDERWIJS", "query" => "zorg", "limit" => 2 }],
+  ["get_training_path", { "id" => 1838 }]
+].freeze
+
+failures = 0
+CASES.each do |tool, params, expected_code|
+  started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  result = DokService::TOOLS.fetch(tool).call(params: params, context: { "configuration" => { "api_key" => key } })
+  ms = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000).round
+  json = JSON.generate(result)
+  ok = expected_code ? result[:code] == expected_code : !result[:error]
+  ok &&= !json.include?(key)
+  failures += 1 unless ok
+  summary = result[:error] ? "#{result[:code]}: #{result[:error][0, 90]}" : json[0, 90]
+  puts format("%-4s %-36s %6dms %8dB  %s", ok ? "ok" : "FAIL", tool, ms, json.bytesize, summary)
+end
+puts failures.zero? ? "\nAll #{CASES.size} cases passed" : "\n#{failures} of #{CASES.size} cases failed"
+exit(failures.zero? ? 0 : 1)

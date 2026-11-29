@@ -48,16 +48,16 @@ class DokService < Sinatra::Base
     tool_name = data["tool"]
     handler = TOOLS[tool_name]
 
-    return { error: "Unknown tool: #{tool_name}" }.to_json unless handler
+    return { error: "Unknown tool: #{tool_name.to_s[0, 100]}", code: "UNKNOWN_TOOL" }.to_json unless handler
 
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     result = handler.call(params: data.fetch("params", {}), context: data.fetch("context", {}))
     elapsed = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000).round
     $stdout.puts "[CALL] #{tool_name} project=#{data.dig('context', 'project_id')} #{elapsed}ms#{" error=#{result[:code]}" if result[:error]}" unless settings.test?
     result.to_json
-  rescue JSON::ParserError => e
+  rescue JSON::ParserError
     status 400
-    { error: "Invalid JSON: #{e.message}" }.to_json
+    { error: "Invalid JSON request body", code: "INVALID_REQUEST" }.to_json
   rescue StandardError => e
     $stderr.puts "[ERROR] #{tool_name}: #{e.class}: #{e.message}"
     $stderr.puts e.backtrace.first(5).join("\n")

@@ -49,11 +49,11 @@ RSpec.describe Onderwijs::Client do
     expect(client.get(path).size).to eq(4)
   end
 
-  it "reports a persistent 429 as RATE_LIMITED" do
+  it "reports 429 as RATE_LIMITED without retrying" do
     stub_api(path, status: 429, body: "")
 
     expect { client.get(path) }.to raise_error(Onderwijs::Error) { |e| expect(e.code).to eq("RATE_LIMITED") }
-    expect(WebMock).to have_requested(:get, "#{SpecHelpers::BASE}#{path}").twice
+    expect(WebMock).to have_requested(:get, "#{SpecHelpers::BASE}#{path}").once
   end
 
   it "maps timeouts to TIMEOUT" do

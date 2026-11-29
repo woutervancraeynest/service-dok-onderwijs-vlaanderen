@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.rspec
+spec/
+docs/
+script/
+tmp/
+*.md

@@ -51,6 +51,7 @@ bundle install
 bundle exec rspec
 cp .env.test.example .env.test   # add ONDERWIJS_API_KEY (never commit it)
 script/live_call search_schools '{"name":"Sint-Jozef","detail":"contact","limit":3}'
+script/smoke                      # live check of all tools before a release
 ```
 
 Docker:

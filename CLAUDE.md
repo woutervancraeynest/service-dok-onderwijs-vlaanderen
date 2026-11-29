@@ -15,7 +15,13 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
   (offset must be a multiple of limit because the API pages by page number).
 - Validate parameters before calling the API and return `INVALID_PARAMS` without a network call.
   Goal filter values are validated against the framework's allowed values (filters API).
-- Keep read timeouts below Dok's 30 s proxy timeout. Full-text goal search (`zoek`) takes ~8 s.
+- One `Onderwijs::Client` per tool call: it reuses one connection and enforces a 27 s budget (Dok's proxy times
+  out at 30 s). Multi-request tools must stay well inside it. Full-text goal search (`zoek`) takes ~8 s.
+- List endpoints go through `Base#list_page`: empty results (404 on some APIs) and pages past the end become an
+  empty page with the real total. Never let "no results" surface as an error.
+- Every tool checks the key first (`Base.requires_key?`), also when it answers from the cache.
+- Filters the API accepts as a single value (`filter_graad`, `filter_hoofdtype`, …) must be single-value
+  parameters: the API silently ignores comma lists there.
 - `manifest.json` and `DokService::TOOLS` must list the same tools; level/code-list enums in the manifest
   must equal the constants in code (enforced by `spec/app_spec.rb`). Manifest < 100 KB.
 
@@ -38,6 +44,12 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
 - `/onderwijsdoelen/filters/{code}` gives the fixed parameters (`vaste_filters`) and allowed filter values per
   framework; see `Onderwijs::Frameworks`.
 
+- Verified quirks (Nov 2026): instellingsgegevens lists answer 200 with an empty list, structuuronderdeelgroep and
+  onderwijsdoel answer 404 when empty; a page past the end gives 400 "…maximumwaarde: page". BaO class groups have no
+  leerjaar filter, DKO no hoofdstructuur filter. Koepels have short names ("Kat.Ond.Vla."); see `SchoolFilters::UMBRELLAS`.
+  SO catalogue: hoofdstructuur 311 regular, 312 DBSO, 315 Syntra, 321 BuSO (OV3 has fase_buso and no graad);
+  graad HBO/OKAN/Andere have no leerjaar.
+
 ## Architecture
 
 - `app.rb` — Sinatra endpoint dispatching tool calls.
@@ -52,10 +64,12 @@ template in `dok/docker/service-template` and the conventions of `service-dok-me
 - `docs/specs/` — OpenAPI specs of all 16 catalogue APIs (reference for later phases).
 - `spec/fixtures/` — real API responses (public data, no keys).
 - `script/live_call` — call a tool against production with the key from `.env.test`.
+- `script/smoke` — live smoke test of all tools (31 scenarios); run before tagging a release.
 
 ## Verification
 
 ```bash
 bundle exec rspec
+script/smoke
 script/live_call search_minimumdoelen '{"level":"lager","vakdiscipline":"Wiskunde","limit":2}'
 ```

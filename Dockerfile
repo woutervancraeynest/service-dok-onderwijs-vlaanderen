@@ -7,10 +7,14 @@ RUN apt-get update -qq && \
 WORKDIR /app
 
 COPY Gemfile Gemfile.lock ./
-RUN bundle install --without development test --jobs 4 && \
+RUN bundle config set --local without "development test" && \
+    bundle install --jobs 4 && \
     rm -rf /usr/local/bundle/cache
 
 COPY . .
+
+RUN useradd --system --uid 1001 app && chown -R app /app
+USER app
 
 EXPOSE 8080
 
