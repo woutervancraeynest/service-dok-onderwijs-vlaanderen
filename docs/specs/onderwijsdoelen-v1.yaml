@@ -1,0 +1,1388 @@
+swagger: '2.0'
+info:
+  title: Onderwijsdoelen van het Vlaamse onderwijs
+  description: Met deze onderwijsdoelen-api kan je raadplegen welke onderwijsdoelen geldig zijn binnen het leerplichtonderwijs, het volwassenenonderwijs, het deeltijds kunstonderwijs en in de lerarenopleiding. Een onderwijsdoel is een overkoepelend begrip waarmee wordt verwezen naar basiscompetenties, eindtermen, eindtermen basisgeletterdheid, ontwikkelingsdoelen, cesuurdoelen, specifieke eindtermen en uitbreidingsdoelen. Elk onderwijsdoel beschrijft wat je minimaal moet verwerven om je persoonlijk te ontwikkelen, aan de maatschappij deel te nemen of door te stromen naar hoger onderwijs.
+  contact:
+    name: AHOVOKS
+  license:
+    name: Modellicentie Gratis Hergebruik
+    url: https://overheid.vlaanderen.be/sites/default/files/documenten/ict-egov/licenties/hergebruik/modellicentie_gratis_hergebruik_v1_0.html
+  version: '1.0'
+host: onderwijs.api.vlaanderen.be
+basePath: /onderwijsdoelen
+schemes:
+  - https
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: apiKey
+    name: x-api-key
+    in: header
+  ApiKeyAuthQueryParam:
+    type: apiKey
+    name: apikey
+    in: query
+security:
+  - ApiKeyAuthHeader: []
+  - ApiKeyAuthQueryParam: []
+produces:
+  - application/json
+parameters:
+  paginanr:
+    name: paginanr
+    in: query
+    description: Paginanummer voor paginatie
+    default: 1
+    type: number
+    required: false
+  rijen_per_pagina:
+    name: rijen_per_pagina
+    in: query
+    description: Rijen per pagina van de paginatie
+    default: 20
+    type: number
+    required: false
+  zoek:
+    name: zoek
+    in: query
+    description: Zoeken in alle tekst
+    type: string
+    required: false
+  onderwijsniveau:
+    name: onderwijsniveau
+    in: query
+    description: Parameter die het onderwijsniveau aangeeft.
+    type: string
+    required: false
+    enum:
+      - Basisonderwijs
+      - Secundair onderwijs
+      - Volwassenenonderwijs
+      - Deeltijds kunstonderwijs
+      - Hoger onderwijs
+    x-example: Secundair onderwijs
+  bo_onderwijs_subniveau:
+    name: bo_onderwijs_subniveau
+    in: query
+    description: Basisonderwijs subniveau. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Basisonderwijs</i>
+    type: string
+    required: false
+    enum:
+      - Kleuteronderwijs
+      - Lager Onderwijs
+  vwo_onderwijs_subniveau:
+    name: vwo_onderwijs_subniveau
+    in: query
+    description: Volwassenenonderwijs subniveau. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Volwassenenonderwijs</i>
+    type: string
+    required: false
+    enum:
+      - Basiseducatie
+      - Secundair Volwassenenonderwijs
+  ho_onderwijs_subniveau:
+    name: ho_onderwijs_subniveau
+    in: query
+    description: Hoger onderwijs subniveau. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Hoger onderwijs</i>
+    type: string
+    required: false
+    enum:
+      - Lerarenopleiding
+  onderwijssoort:
+    name: onderwijssoort
+    in: query
+    description: Parameter die altijd gebruikt moet worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> om aan te geven of het over buitengewoon onderwijs gaat of niet.
+    type: string
+    required: false
+    enum:
+      - Secundair
+      - Buitengewoon Secundair
+    x-example: Secundair
+  leerjaar:
+    name: leerjaar
+    in: query
+    description: Voor het lager onderwijs zijn er nieuwe minimumdoelen (<b>versie:</b> <i>2.0</i>) bepaald voor het 4de leerjaar en het 6de leerjaar. Deze parameter kan dus gebruikt worden in combinatie met <b>onderwijsniveau:</b> <i>Basisonderwijs</i> en <b>bo_onderwijs_subniveau:</b> <i>Lager Onderwijs</i> en <b>versie:</b> <i>2.0</i>. Voor het secundair onderwijs zijn er gemoderniseerde onderwijsdoelen (<b>versie:</b> <i>2.1</i>) bepaald voor de <i>3de graad - 3de leerjaar</i>. Deze parameter kan dus gebruikt worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair of Buitengewoon Secundair</i> en <b>so_graad:</b> <i>3de graad - 3de leerjaar</i> en vanaf <b>versie:</b> <i>2.1</i>
+    type: string
+    required: false
+    enum:
+      - 3de leerjaar
+      - 4de leerjaar
+      - 6de leerjaar
+    x-example: 3de leerjaar
+  versie:
+    name: versie
+    in: query
+    description: Refereert naar het onderscheid tussen de gemoderniseerde onderwijsdoelen (vanaf <b>versie:</b> <i>2.0</i>) en de aflopende onderwijsdoelen (<b>versie:</b> <i>1.0</i>) in het secundair onderwijs en het basisonderwijs.
+    type: string
+    required: false
+    enum:
+      - '1.0'
+      - '2.0'
+      - '2.1'
+    x-example: '2.0'
+  onderwijsdoel_type:
+    name: onderwijsdoel_type
+    in: query
+    description: Het type onderwijsdoel verschilt naargelang het statuut. Sommige onderwijsdoeltypes zijn enkel van toepassing binnen een bepaald onderwijsniveau.
+    type: string
+    required: false
+    enum:
+      - Ontwikkelingsdoelen
+      - Eindtermen
+      - Eindtermen basisgeletterdheid
+      - Uitbreidingsdoelen
+      - Cesuurdoelen
+      - Specifieke eindtermen
+      - Basiscompetenties
+  indeling:
+    name: indeling
+    in: query
+    description: Geeft de indeling van de onderwijsdoelen aan in het basisonderwijs (leergebieden), het niet-gemoderniseerd secundair onderwijs (versie 1.0) (vakken), het deeltijds kunstonderwijs (domeinen) en in de basiseducatie (leergebieden).
+    type: string
+    required: false
+    enum:
+      - Aardrijkskunde
+      - Alfabetisering Nederlands Tweede Taal
+      - Alle leergebieden
+      - Artistieke Opvoeding
+      - Beeldende en Audiovisuele Kunsten
+      - Burgerzin
+      - Communicatie En Taal
+      - Communicatie En Taal (Nederlands En Vlaamse Gebarentaal)
+      - Communicatie en taal:Nederlands
+      - Communicatie en taal:Vlaamse gebarentaal
+      - Context 1 Lichamelijke gezondheid en veiligheid
+      - Context 2 Mentale gezondheid
+      - Context 3 Sociorelationele ontwikkeling
+      - Context 4 Omgeving en duurzame ontwikkeling
+      - Context 5 Politiek-juridische samenleving
+      - Context 6 Socio-economische samenleving
+      - Context 7 Socio culturele samenleving
+      - Cultuur
+      - Dans
+      - Economie
+      - Frans
+      - Geschiedenis
+      - Gezondheidseducatie
+      - Globaal Voor Het So
+      - Grieks/Latijn
+      - Humane Wetenschappen
+      - Ict
+      - Initiatie
+      - Leerkracht Lager onderwijs
+      - Leerkracht Secundair onderwijs
+      - Leraar
+      - Leraar Kleuteronderwijs
+      - Leren Leren
+      - Lichamelijke Opvoeding
+      - Maatschappelijke Vorming Of Geschiedenis En Aardrijkskunde
+      - Maatschappij
+      - Maatschappijorientatie
+      - Mens en maatschappij
+      - Milieueducatie
+      - Moderne Talen
+      - Moderne Vreemde Talen Duits
+      - Moderne Vreemde Talen Frans-Engels
+      - Moderne vreemde talen Frans of Engels
+      - Motorische En Lichamelijke Ontwikkeling
+      - Muziek
+      - Muzische Vorming
+      - Natuurwetenschappen
+      - Natuurwetenschappen of fysica en/of chemie en/of biologie
+      - Nederlands
+      - Nederlands Tweede Taal
+      - Organisatie En Samenwerking
+      - Project Algemene Vakken
+      - Rekenvaardigheden
+      - Sociaal-Emotionele Educatie
+      - Sociaal-Emotionele Ontwikkeling
+      - Sociale Vaardigheden
+      - Sport
+      - Sportwetenschappen
+      - Stam
+      - Taalvaardigheid
+      - Talen
+      - Techniek
+      - Technisch-Technologische Vorming
+      - Topsport
+      - Vrijetijdsvaardigheden
+      - Wereldorientatie
+      - Wereldoriëntatie:dovencultuur
+      - Wetenschappen
+      - Wetenschappen en techniek
+      - Wiskunde
+      - Wiskunde:Functioneel Rekenen
+      - Wiskundige Initiatie
+      - Woordkunst-Drama
+  geldig:
+    name: geldig
+    in: query
+    description: Geldigheid van de onderwijsdoelen.
+    type: string
+    required: false
+    enum:
+      - Geldig
+      - Niet meer geldig
+      - Nog niet geldig
+      - Onbekend
+  opleidingsvorm:
+    name: opleidingsvorm
+    in: query
+    description: Verwijst naar de 4 opleidingsvormen in het buitengewoon secundair onderwijs. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Buitengewoon Secundair</i>.
+    type: string
+    required: false
+    enum:
+      - Opleidingsvorm 1
+      - Opleidingsvorm 2
+      - Opleidingsvorm 3
+      - Opleidingsvorm 4
+  so_graad:
+    name: so_graad
+    in: query
+    description: Het secundair onderwijs bestaat uit drie graden die telkens bestaan uit twee leerjaren. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i>.
+    type: string
+    required: false
+    enum:
+      - 1ste graad
+      - 2de graad
+      - 3de graad
+      - 3de graad - 3de leerjaar
+    x-example: 3de graad
+  buso_graad:
+    name: buso_graad
+    in: query
+    description: Het buitengewoon secundair onderwijs OV4 bestaat uit drie graden die telkens bestaan uit twee leerjaren. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Buitengewoon Secundair</i>.
+    type: string
+    required: false
+    enum:
+      - 1ste graad
+      - 2de graad
+      - 3de graad
+      - 3de graad - 3de leerjaar
+  so_gr3_lj3_onderwijsvorm:
+    name: so_gr3_lj3_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>, <b>onderwijssoort:</b> <i>Secundair</i> en <b>so_graad:</b> <i>3de graad - 3de leerjaar</i>.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  so_gr3_onderwijsvorm:
+    name: so_gr3_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>, <b>onderwijssoort:</b> <i>Secundair</i> en <b>so_graad:</b> <i>3de graad</i>.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+    x-example: aso
+  so_gr2_onderwijsvorm:
+    name: so_gr2_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>, <b>onderwijssoort:</b> <i>Secundair</i> en <b>so_graad:</b> <i>2de graad</i>.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  buso_gr3_lj3_onderwijsvorm:
+    name: buso_gr3_lj3_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>,<b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en <b>buso_graad:</b> <i>3de graad - 3de leerjaar</i>. Enkel in opleidingsvorm 4.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  buso_gr3_onderwijsvorm:
+    name: buso_gr3_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>,<b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en <b>buso_graad:</b> <i>3de graad</i>. Enkel in opleidingsvorm 4.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  buso_gr2_onderwijsvorm:
+    name: buso_gr2_onderwijsvorm
+    in: query
+    description: Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i>,<b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en <b>buso_graad:</b> <i>2de graad</i>. Enkel in opleidingsvorm 4.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  stroom:
+    name: stroom
+    in: query
+    description: Indeling van de 1ste graad in het gewoon secundair onderwijs. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> en <b>so_graad:</b> <i>1ste graad</i>.
+    type: string
+    required: false
+    enum:
+      - A-stroom
+      - B-stroom
+  buso_stroom:
+    name: buso_stroom
+    in: query
+    description: Indeling van de 1ste graad in het buitengewoon secundair onderwijs OV4. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en <b>opleidingsvorm:</b> <i>Opleidingsvorm 4</i> en <b>buso_graad:</b> <i>1ste graad</i>.
+    type: string
+    required: false
+    enum:
+      - A-stroom
+      - B-stroom
+  attitudinaal:
+    name: attitudinaal
+    in: query
+    description: Doelen die een wenselijke houding omschrijven en enkel na te streven zijn.
+    enum:
+      - Ja
+      - Nee
+    type: string
+    required: false
+  so_gr3_finaliteit:
+    name: so_gr3_finaliteit
+    in: query
+    description: In het gemoderniseerd secundair onderwijs zijn de onderwijsdoelen van de 3de graad geformuleerd per finaliteit. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> en vanaf <b>versie:</b> <i>2.0</i> en met <b>so_graad:</b> <i>3de graad</i>.
+    type: string
+    required: false
+    enum:
+      - Dubbele finaliteit
+      - Finaliteit arbeidsmarkt
+      - Finaliteit doorstroom
+  so_gr2_finaliteit:
+    name: so_gr2_finaliteit
+    in: query
+    description: In het gemoderniseerd secundair onderwijs zijn de onderwijsdoelen van de 2de graad geformuleerd per finaliteit. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> en vanaf <b>versie:</b> <i>2.0</i> en met <b>so_graad:</b> <i>2de graad</i>.
+    type: string
+    required: false
+    enum:
+      - Dubbele finaliteit
+      - Finaliteit arbeidsmarkt
+      - Finaliteit doorstroom
+  buso_gr3_finaliteit:
+    name: buso_gr3_finaliteit
+    in: query
+    description: In het gemoderniseerd buitengewoon secundair onderwijs OV4 zijn de onderwijsdoelen van de 3de graad geformuleerd per finaliteit. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en vanaf <b>versie:</b> <i>2.0</i> en met <b>buso_graad:</b> <i>3de graad</i>.
+    type: string
+    required: false
+    enum:
+      - Dubbele finaliteit
+      - Finaliteit arbeidsmarkt
+      - Finaliteit doorstroom
+  buso_gr2_finaliteit:
+    name: buso_gr2_finaliteit
+    in: query
+    description: In het gemoderniseerd buitengewoon secundair onderwijs OV4 zijn de onderwijsdoelen van de 2de graad geformuleerd per finaliteit. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Buitengewoon Secundair</i> en vanaf <b>versie:</b> <i>2.0</i> en met <b>buso_graad:</b> <i>2de graad</i>.
+    type: string
+    required: false
+    enum:
+      - Dubbele finaliteit
+      - Finaliteit arbeidsmarkt
+      - Finaliteit doorstroom
+  vlaamse_sleutelcompetentie:
+    name: vlaamse_sleutelcompetentie
+    in: query
+    description: In het gemoderniseerd onderwijs (vanaf <b>versie:</b> <i>2.0</i>) zijn de eindtermen van de basisvorming niet gekoppeld aan vakken maar aan sleutelcompetenties. Parameter die enkel gebruikt kan worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> of <i>Buitengewoon Secundair</i> en vanaf <b>versie:</b> <i>2.0</i>.
+    type: string
+    required: false
+    enum:
+      - Andere talen
+      - Burgerschap
+      - Cultureel bewustzijn
+      - Digitale competenties
+      - Duurzaamheid
+      - Economische en financiële competenties
+      - Historisch bewustzijn
+      - Juridische competenties
+      - Leercompetenties
+      - Lichamelijke en geestelijke gezondheid
+      - Nederlands
+      - Ondernemingszin
+      - Ruimtelijk bewustzijn
+      - Sociaal-relationele competenties
+      - Wiskunde – natuurwetenschappen – technologie – STEM
+      - Zelfbewustzijn
+  wetenschapsdomein:
+    name: wetenschapsdomein
+    in: query
+    description: Domeinen binnen de wetenschap die inhoudelijk samenhangende inhouden afbakenen. Ze vormen het structurerende kader voor de cesuurdoelen (2de graad) en specifieke eindtermen (3de graad) in het gemoderniseerd onderwijs (vanaf <b>versie:</b> <i>2.0</i>). Parameter die enkel gebruikt kan worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> of <i>Buitengewoon Secundair</i> en vanaf <b>versie:</b> <i>2.0</i>.
+    type: string
+    required: false
+    enum:
+      - Aardwetenschappen
+      - Algemene doorstroomcompetenties
+      - Bewegingswetenschappen
+      - Biologie
+      - Chemie
+      - Economie
+      - Filosofie
+      - Fysica
+      - Gedragswetenschappen
+      - Informaticawetenschappen
+      - Klassieke talen
+      - Kunst en cultuur
+      - Moderne talen
+      - STEM
+      - Sociale wetenschappen
+      - Wiskunde
+  studierichting:
+    name: studierichting
+    in: query
+    description: Parameter die enkel gebruikt kan worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>onderwijssoort:</b> <i>Secundair</i> of <i>Buitengewoon Secundair</i> en vanaf <b>versie:</b> <i>2.0</i>
+    type: string
+    required: false
+  structuuronderdeel_groep_nummer:
+    name: structuuronderdeel_groep_nummer
+    in: query
+    description: Een structuuronderdeel is een gemeenschappelijk begrip voor basisopties en studierichtingen in het secundair onderwijs. Omdat sommige structuuronderdelen heel analoog zijn (bv. <i>autotechniek</i> en <i>autotechniek duaal</i>:Er zijn verschillen tussen deze structuuronderdelen, maar de doelen van deze structuuronderdelen zijn gelijk) worden deze gegroepeerd in groepen. Het structuuronderdeel_groep_nummer geeft uniek aan over welke structuuronderdeel_groep er gesproken wordt.
+    type: string
+    required: false
+  vakdiscipline:
+    name: vakdiscipline
+    in: query
+    description: Deze parameter vormt het structurerende kader voor de nieuwe minimumdoelen in basisonderwijs (versie 2.0). Parameter die enkel gebruikt kan worden in combinatie met <b>onderwijsniveau:</b> <i>Basisonderwijs</i> en <b>bo_onderwijs_subniveau:</b> <i>Kleuteronderwijs</i> of <i>Lager Onderwijs</i> en <b>versie:</b> <i>2.0</i>.
+    type: string
+    required: false
+    enum:
+      - Aardrijkskunde
+      - Attitudes
+      - Frans
+      - Geschiedenis
+      - ICT
+      - Lichamelijke opvoeding
+      - Muzische vorming
+      - Nederlands
+      - Wetenschap en Techniek
+      - Wiskunde
+  vakoverschrijdend:
+    name: vakoverschrijdend
+    in: query
+    description: Vakoverschrijdende eindtermen gelden in de jaren en graden die nog niet gemoderniseerd zijn in het secundair onderwijs en buitengewoon secundair onderwijs. Parameter die enkel gebruikt kan worden in combinatie met <b>onderwijsniveau:</b> <i>Secundair onderwijs</i> en <b>versie:</b> <i>1.0</i>
+    type: string
+    required: false
+    enum:
+      - Ja
+      - Nee
+  leergebiedoverschrijdend:
+    name: leergebiedoverschrijdend
+    in: query
+    description: Doelen in het gewoon en buitengewoon kleuteronderwijs en lager onderwijs die niet ingedeeld zijn in leergebieden.
+    type: string
+    required: false
+    enum:
+      - Ja
+      - Nee
+  blo_onderwijstype:
+    name: blo_onderwijstype
+    in: query
+    description: Buitengewoon lager onderwijs onderwijstype. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Basisonderwijs</i> en <b>bo_onderwijs_subniveau:</b> <i>Lager Onderwijs</i>.
+    type: string
+    required: false
+    enum:
+      - Basisaanbod
+      - Type 2
+      - Type 3
+      - Type 7
+  bko_onderwijstype:
+    name: bko_onderwijstype
+    in: query
+    description: Buitengewoon kleuteronderwijs onderwijstype. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Basisonderwijs</i> en <b>bo_onderwijs_subniveau:</b> <i>Kleuteronderwijs</i>.
+    type: string
+    required: false
+    enum:
+      - Type 2
+      - Type 3
+      - Type 7
+  vwo_so_graad:
+    name: vwo_so_graad
+    in: query
+    description: Volwassenenonderwijs secundair onderwijs graad. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Volwassenenonderwijs</i> en <b>vwo_onderwijs_subniveau:</b> <i>Secundair Volwassenenonderwijs</i>.
+    type: string
+    required: false
+    enum:
+      - 2de graad
+      - 3de graad
+  vwo_so_gr3_onderwijsvorm:
+    name: vwo_so_gr3_onderwijsvorm
+    in: query
+    description: Secundair volwassenenonderwijs 3de graad onderwijsvorm. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Volwassenenonderwijs</i> en <b>vwo_onderwijs_subniveau:</b> <i>Secundair Volwassenenonderwijs</i> en <b>vwo_so_graad:</b> <i>3de graad</i>.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  vwo_so_gr2_onderwijsvorm:
+    name: vwo_so_gr2_onderwijsvorm
+    in: query
+    description: Secundair volwassenenonderwijs 2de graad onderwijsvorm. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Volwassenenonderwijs</i> en <b>vwo_onderwijs_subniveau:</b> <i>Secundair Volwassenenonderwijs</i> en <b>vwo_so_graad:</b> <i>2de graad</i>.
+    type: string
+    required: false
+    enum:
+      - aso
+      - bso
+      - kso
+      - tso
+  aav:
+    name: aav
+    in: query
+    description: Algemene aanvullende vorming die nodig is om een diploma secundair onderwijs te halen via het volwassenenonderwijs. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Volwassenenonderwijs</i>
+    type: string
+    required: false
+    enum:
+      - Aanvullende Algemene Vorming Minimum
+      - Aanvullende Algemene Vorming Verbreding
+  dko_graad:
+    name: dko_graad
+    in: query
+    description: Het deeltijds kunstonderwijs bestaat uit 4 graden. Parameter die gebruikt wordt in combinatie met <b>onderwijsniveau:</b> <i>Deeltijds Kunstonderwijs</i>
+    type: string
+    required: false
+    enum:
+      - 1ste graad
+      - 2de graad
+      - 3de graad
+      - 4de graad
+  uitgangspunt_id:
+    name: uitgangspunt_id
+    in: path
+    type: number
+    required: true
+    description: Dit is de unieke id van een uitgangspunt.
+paths:
+  /onderwijsdoel:
+    get:
+      summary: Haalt onderwijsdoelen op adhv de gekozen parameters
+      tags:
+        - zoekresultaat
+      parameters:
+        - $ref: '#/parameters/paginanr'
+        - $ref: '#/parameters/rijen_per_pagina'
+        - $ref: '#/parameters/zoek'
+        - $ref: '#/parameters/versie'
+        - $ref: '#/parameters/geldig'
+        - $ref: '#/parameters/onderwijsniveau'
+        - $ref: '#/parameters/onderwijssoort'
+        - $ref: '#/parameters/so_graad'
+        - $ref: '#/parameters/stroom'
+        - $ref: '#/parameters/so_gr2_onderwijsvorm'
+        - $ref: '#/parameters/so_gr3_onderwijsvorm'
+        - $ref: '#/parameters/so_gr3_lj3_onderwijsvorm'
+        - $ref: '#/parameters/so_gr2_finaliteit'
+        - $ref: '#/parameters/so_gr3_finaliteit'
+        - $ref: '#/parameters/opleidingsvorm'
+        - $ref: '#/parameters/buso_graad'
+        - $ref: '#/parameters/buso_stroom'
+        - $ref: '#/parameters/buso_gr2_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr3_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr3_lj3_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr2_finaliteit'
+        - $ref: '#/parameters/buso_gr3_finaliteit'
+        - $ref: '#/parameters/bo_onderwijs_subniveau'
+        - $ref: '#/parameters/blo_onderwijstype'
+        - $ref: '#/parameters/bko_onderwijstype'
+        - $ref: '#/parameters/vwo_onderwijs_subniveau'
+        - $ref: '#/parameters/vwo_so_graad'
+        - $ref: '#/parameters/vwo_so_gr2_onderwijsvorm'
+        - $ref: '#/parameters/vwo_so_gr3_onderwijsvorm'
+        - $ref: '#/parameters/aav'
+        - $ref: '#/parameters/dko_graad'
+        - $ref: '#/parameters/ho_onderwijs_subniveau'
+        - $ref: '#/parameters/vlaamse_sleutelcompetentie'
+        - $ref: '#/parameters/wetenschapsdomein'
+        - $ref: '#/parameters/studierichting'
+        - $ref: '#/parameters/structuuronderdeel_groep_nummer'
+        - $ref: '#/parameters/vakdiscipline'
+        - $ref: '#/parameters/vakoverschrijdend'
+        - $ref: '#/parameters/indeling'
+        - $ref: '#/parameters/leergebiedoverschrijdend'
+        - $ref: '#/parameters/onderwijsdoel_type'
+        - $ref: '#/parameters/attitudinaal'
+        - $ref: '#/parameters/leerjaar'
+      responses:
+        '200':
+          description: gegevens
+          schema:
+            type: object
+            properties:
+              '@context':
+                type: array
+                items:
+                  $ref: '#/definitions/context.base.object'
+              gegevens:
+                type: object
+                properties:
+                  '@type':
+                    type: string
+                    example: hydra:Collection
+                    enum:
+                      - hydra:Collection
+                  laatste_verversdatum:
+                    type: string
+                    example: '2021-09-23T08:43:31Z'
+                  member:
+                    type: array
+                    items:
+                      $ref: '#/definitions/onderwijsdoel.object'
+                  totalItems:
+                    type: integer
+                    description: Aantal member objecten
+                  paginatie:
+                    $ref: '#/definitions/paginatie.object'
+              parameters:
+                $ref: '#/definitions/parameters.object'
+            required:
+              - gegevens
+              - totalItems
+        '400':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '404':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '503':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+  /onderwijsdoel/xls:
+    get:
+      summary: Download van onderwijsdoelen in excel vorm op adhv de gekozen parameters
+      produces:
+        - application/vnd.ms-excel
+      tags:
+        - zoekresultaat
+      parameters:
+        - $ref: '#/parameters/paginanr'
+        - $ref: '#/parameters/rijen_per_pagina'
+        - $ref: '#/parameters/zoek'
+        - $ref: '#/parameters/versie'
+        - $ref: '#/parameters/geldig'
+        - $ref: '#/parameters/onderwijsniveau'
+        - $ref: '#/parameters/onderwijssoort'
+        - $ref: '#/parameters/so_graad'
+        - $ref: '#/parameters/stroom'
+        - $ref: '#/parameters/so_gr2_onderwijsvorm'
+        - $ref: '#/parameters/so_gr3_onderwijsvorm'
+        - $ref: '#/parameters/so_gr3_lj3_onderwijsvorm'
+        - $ref: '#/parameters/so_gr2_finaliteit'
+        - $ref: '#/parameters/so_gr3_finaliteit'
+        - $ref: '#/parameters/opleidingsvorm'
+        - $ref: '#/parameters/buso_graad'
+        - $ref: '#/parameters/buso_stroom'
+        - $ref: '#/parameters/buso_gr2_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr3_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr3_lj3_onderwijsvorm'
+        - $ref: '#/parameters/buso_gr2_finaliteit'
+        - $ref: '#/parameters/buso_gr3_finaliteit'
+        - $ref: '#/parameters/bo_onderwijs_subniveau'
+        - $ref: '#/parameters/blo_onderwijstype'
+        - $ref: '#/parameters/bko_onderwijstype'
+        - $ref: '#/parameters/vwo_onderwijs_subniveau'
+        - $ref: '#/parameters/vwo_so_graad'
+        - $ref: '#/parameters/vwo_so_gr2_onderwijsvorm'
+        - $ref: '#/parameters/vwo_so_gr3_onderwijsvorm'
+        - $ref: '#/parameters/aav'
+        - $ref: '#/parameters/dko_graad'
+        - $ref: '#/parameters/ho_onderwijs_subniveau'
+        - $ref: '#/parameters/vlaamse_sleutelcompetentie'
+        - $ref: '#/parameters/wetenschapsdomein'
+        - $ref: '#/parameters/studierichting'
+        - $ref: '#/parameters/structuuronderdeel_groep_nummer'
+        - $ref: '#/parameters/vakdiscipline'
+        - $ref: '#/parameters/vakoverschrijdend'
+        - $ref: '#/parameters/indeling'
+        - $ref: '#/parameters/leergebiedoverschrijdend'
+        - $ref: '#/parameters/onderwijsdoel_type'
+        - $ref: '#/parameters/attitudinaal'
+        - $ref: '#/parameters/leerjaar'
+      responses:
+        '200':
+          description: Success
+          schema:
+            type: file
+            description: excel bestand met onderwijsdoelen
+        '400':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '404':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '503':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+  /uitgangspunten/{uitgangspunt_id}:
+    get:
+      summary: Haalt het type en de tekst op van een uitgangspunt adhv de uitgangspunt_id
+      tags:
+        - zoekresultaat
+      parameters:
+        - $ref: '#/parameters/uitgangspunt_id'
+      responses:
+        '200':
+          description: gegevens
+          schema:
+            type: object
+            properties:
+              '@context':
+                type: array
+                items:
+                  $ref: '#/definitions/context.base.object'
+              gegevens:
+                type: object
+                properties:
+                  '@type':
+                    type: string
+                    example: hydra:Collection
+                    enum:
+                      - hydra:Collection
+                  member:
+                    type: array
+                    items:
+                      $ref: '#/definitions/uitgangspunt.object'
+                  totalItems:
+                    type: integer
+                    description: Aantal member objecten
+                  paginatie:
+                    $ref: '#/definitions/paginatie.object'
+              parameters:
+                $ref: '#/definitions/parameters.object'
+            required:
+              - gegevens
+              - totalItems
+        '400':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '404':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+        '503':
+          description: fout
+          schema:
+            type: object
+            description: Er is een fout opgetreden
+            properties:
+              error_code:
+                type: string
+              error_message:
+                type: string
+            required:
+              - error_code
+              - error_message
+definitions:
+  onderwijsniveau:
+    type: string
+    description: Parameter die het onderwijsniveau aangeeft.
+    example: Secundair onderwijs
+    enum:
+      - Basisonderwijs
+      - Secundair onderwijs
+      - Volwassenenonderwijs
+      - Deeltijds kunstonderwijs
+      - Hoger onderwijs
+  onderwijs_subniveau:
+    type: string
+    example: Kleuteronderwijs
+    enum:
+      - Kleuteronderwijs
+      - Lager onderwijs
+      - Buitengewoon Kleuteronderwijs
+      - Buitengewoon Lager Onderwijs
+      - Basiseducatie
+      - Secundair Volwassenenonderwijs
+  onderwijssoort:
+    type: string
+    description: Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs om aan te geven of het over buitengewoon onderwijs gaat of niet.
+    example: Buitengewoon Secundair
+    enum:
+      - Buitengewoon Secundair
+      - Secundair
+  opleidingsvorm:
+    type: string
+    description: Parameter die gebruikt wordt in combinatie `onderwijsniveau` Secundair onderwijs > `onderwijssoort`:Buitengewoon Secundair.
+    example: Opleidingsvorm 1,Opleidingsvorm 2,Opleidingsvorm 3
+    enum:
+      - Opleidingsvorm 1
+      - Opleidingsvorm 2
+      - Opleidingsvorm 3
+      - Opleidingsvorm 4
+  graad:
+    type: string
+    example: 1ste graad
+    enum:
+      - 1ste graad
+      - 2de graad
+      - 3de graad
+      - 3de graad - 3de leerjaar
+  finaliteit:
+    type: string
+    example: Dubbele finaliteit
+    enum:
+      - Dubbele finaliteit
+      - Finaliteit doorstroom
+      - Finaliteit arbeidsmarkt
+  onderwijsdoel.object:
+    type: object
+    description: hoofdquery voor het ophalen van onderwijsdoelen
+    properties:
+      '@id':
+        type: integer
+        description: Unieke nummer (ID) van het onderwijsdoel
+        example: 123456
+      '@type':
+        type: integer
+        description: Unieke nummer (ID) van het onderwijsdoel
+        example: onderwijsdoelen:onderwijsdoel.jsonld
+        enum:
+          - onderwijsdoelen:onderwijsdoel.jsonld
+      code:
+        type: string
+        description: Nummer/code die gebruikt wordt voor het onderwijsdoel
+        example: 10.1.1
+      omschrijving:
+        type: string
+        description: De omschrijving van het onderwijsdoel
+        example: <p>De leerlingen onderzoeken complexe interacties in en met het systeem aarde.</p>
+      referentiekader:
+        type: string
+      attitude:
+        type: integer
+        description: Attitudinaal? 1 = Ja, 0 = Nee
+        example: 0
+        enum:
+          - 0
+          - 1
+      transversaal:
+        type: string
+        example: 0
+        enum:
+          - Transversaal
+          - Specifieke Inhoud
+      optioneel:
+        type: boolean
+        description: Optionele doelen zijn enkel van toepassing in het 7 de leerjaar (3de graad 3 de leerjaar). De school selecteert uit alle optionele doelen minstens één doel.
+      voetnoot:
+        type: string
+        description: Eindtermen die identiek zijn in de 2de en 3de graad bevatten een voetnoot waarin het verschil tussen beide wordt aangegeven wat de context en/of de ontwikkeling van de leerlingen betreft.
+        example: Rekening houdend met de ontwikkeling van leerlingen en de context waarin het minimumdoel aan bod komt.
+      memorie:
+        type: string
+        description: Toelichtende/begeleidende tekst (bij het decreet) waarin ook extra informatie wordt opgenomen om bepaalde eindtermen te concretiseren en te verduidelijken. Die informatie kan de gebruiker van de eindterm verder op weg helpen.
+        example: Rollen in sport en spel zoals de beoefenaar, de coach, de scheidsrechter.
+      tekstkenmerken:
+        type: string
+        example: <p>Met inbegrip van kenmerken beluisterde en gelezen teksten</p><ul><li>Eenvoudig...
+      context:
+        type: string
+        example: '* Voorbeelden van het systeem aarde'
+      vaardigheden:
+        type: string
+      procedurele_kennis:
+        type: string
+        example: '- Systeemdenken\r\n- Gebruiken van geografische hulpbronnen en terreinte...'
+      conceptuele_kennis:
+        type: string
+        example: '- Systeem aarde:atmosfeer, hydrosfeer, cryosfeer, lithosfeer, biosfeer en de...'
+      metacognitieve_kennis:
+        type: string
+        example: '- Eigen gedachten en gevoelens'
+      geheugenkennis:
+        type: string
+      inzichtelijke_kennis:
+        type: string
+      affectieve_dimensie:
+        type: string
+        example: Reageren op opvattingen, gedrag, gebeurtenissen, informatie, taken, stratege...
+      cognitieve_dimensie:
+        type: string
+        example: beheersingsniveau analyseren
+      psychomotorische_dimensie:
+        type: string
+        example: Een vaardigheid uitvoeren na instructie of uit het geheugen:de meest ...
+      feitenkennis:
+        type: string
+        example: '- Atmosfeer, hydrosfeer, cryosfeer, lithosfeer, biosfeer\r\n- Positieve en negatiev...'
+      onderwijsdoel_type:
+        type: string
+        description: Het type onderwijsdoel
+        example: Specifieke eindtermen
+        enum:
+          - Basiscompetenties
+          - Cesuurdoelen
+          - Eindtermen
+          - Eindtermen basisgeletterdheid
+          - Ontwikkelingsdoelen
+          - Specifieke eindtermen
+          - Uitbreidingsdoelen
+      geldigheid:
+        $ref: '#/definitions/geldigheid.object'
+      onderwijsdoelenset:
+        $ref: '#/definitions/onderwijsdoelenset.object'
+      onderwijsdoel_pretekst:
+        type: string
+        example: <p>Cursisten nemen verschillende rollen op zich die aan algemene...
+      onderwijsdoel_bijlage:
+        type: string
+        example: Voor het realiseren van bovenstaande eindtermen gelden volgende begripsom...
+      titels:
+        $ref: '#/definitions/titels.object'
+    required:
+      - code
+      - omschrijving
+      - attitude
+      - geldigheid
+      - onderwijsdoelenset
+      - onderwijsdoel_type
+      - onderwijsdoel_pretekst
+      - onderwijsdoel_bijlage
+      - titels
+      - onderwijsstructuur
+  geldigheid.object:
+    type: object
+    description: geldigheid
+    properties:
+      type:
+        type: string
+      geldig_van_dt:
+        type: string
+      geldig_tot_dt:
+        type: string
+      publicatie_dt:
+        type: string
+    required:
+      - type
+      - publicatie_dt
+  onderwijsdoelenset.object:
+    type: object
+    description: onderwijsdoelenset
+    properties:
+      onderwijsdoelenset_id:
+        type: number
+        description: De ID van de doelset combinatie
+      onderwijsdoelenset:
+        type: string
+        description: De omschrijving van de doelset combinatie
+        example: Secundair onderwijs 3de graad -Aardwetenschappen - Specifieke eindtermen
+      korte_naam:
+        type: string
+        description: De verkorte naam van een onderwijsdoelenset.
+      heeft_uitgangspunten:
+        type: boolean
+        description: Heeft de onderwijsdoelenset uitgangspunten? 'true' = Ja, 'false' = nee
+        example: false
+        enum:
+          - true
+          - false
+      uitgangspunten:
+        type: string
+        description: toelichting bij de onderwijsdoelen per leergebied/vak /context/sleutelcompetentie/wetenschapsdomein
+      versie:
+        type: string
+        description: Versie van de onderwijsdoelen, 1.0 zijn de oude eindtermen, 2.0 zijn de nieuwe eindtermen.
+        example: '2.0'
+        enum:
+          - '1.0'
+          - '2.0'
+          - '2.1'
+      set_tekst:
+        type: string
+        description: De tekst die bij een onderwijsdoelenset hoort
+        example: <p>De eindtermen onder de sleutelcompetenties &lsquo;Leercompetenties met inbeg...</p>
+      aanvullend_bijkomend:
+        type: string
+        example: Aanvullende
+        enum:
+          - Aanvullende
+          - Bijkomende
+      vlaamse_sleutelcompetentie:
+        $ref: '#/definitions/vlaamse_sleutelcompetentie.object'
+      wetenschapsdomein:
+        $ref: '#/definitions/wetenschapsdomein.object'
+      vakdiscipline:
+        $ref: '#/definitions/vakdiscipline.object'
+      onderwijsstructuur:
+        $ref: '#/definitions/onderwijsstructuur.object'
+      indeling_onderwijsdoelen:
+        $ref: '#/definitions/indeling_onderwijsdoelen.object'
+      indeling_opleidingsprofiel:
+        type: string
+        example: Nederlands Doorstroom
+    required:
+      - onderwijsdoelenset
+      - heeft_uitgangspunten
+      - heeft_algemene_uitgangspunten
+      - versie
+      - aanvullend_bijkomend
+  vlaamse_sleutelcompetentie.object:
+    type: object
+    properties:
+      korte_naam:
+        type: string
+        description: De korte naam van een vlaamse sleutelcompetentie
+        example: Burgerschap
+      naam:
+        type: string
+        description: De volledige naam van een vlaamse sleutelcompetentie
+        example: Burgerschapscompetenties met inbegrip van competenties inzake samenleven
+      nr:
+        type: string
+        description: De nummer/code van een vlaamse sleutelcompetentie
+        example: '7'
+  wetenschapsdomein.object:
+    type: object
+    properties:
+      korte_naam:
+        type: string
+        description: De korte naam van een wetenschapsdomein
+        example: Aardwetenschappen
+      naam:
+        type: string
+        description: De volledige naam van een wetenschapsdomein
+        example: Aardwetenschappen
+      nr:
+        type: string
+        description: De nummer/code van een wetenschapsdomein
+        example: wd10
+  vakdiscipline.object:
+    type: object
+    properties:
+      korte_naam:
+        type: string
+        description: De korte naam van een vakdiscipline
+        example: Nederlands
+      naam:
+        type: string
+        description: De volledige naam van een vakdiscipline
+        example: Nederlands
+      nr:
+        type: string
+        description: De nummer/code van een vakdiscipline
+        example: d9
+  onderwijsstructuur.object:
+    type: object
+    description: Een onderwijsstructuur uit het onderwijsaanbod
+    properties:
+      onderwijsniveau:
+        $ref: '#/definitions/onderwijsniveau'
+      onderwijssoort:
+        $ref: '#/definitions/onderwijssoort'
+      onderwijs_subniveau:
+        $ref: '#/definitions/onderwijs_subniveau'
+      graad:
+        $ref: '#/definitions/graad'
+      leerjaar:
+        type: string
+        example: 3de leerjaar
+        enum:
+          - 3de leerjaar
+      stroom:
+        type: string
+        example: A-stroom
+        enum:
+          - A-stroom
+          - B-stroom
+      finaliteit:
+        $ref: '#/definitions/finaliteit'
+      onderwijsvorm:
+        type: string
+        description: Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs.
+        example: aso
+        enum:
+          - aso
+          - bso
+          - tso
+          - kso
+      onderwijsvormen:
+        type: array
+        items:
+          $ref: '#/definitions/onderwijsvorm.object'
+      onderwijstype:
+        type: string
+        example: Type 2
+        enum:
+          - Type 2
+          - Type 7
+          - Basisaanbod
+      opleidingsvorm:
+        $ref: '#/definitions/opleidingsvorm'
+      algemene_vorming:
+        type: string
+        example: Aanvullende Algemene Vorming Verbreding
+        enum:
+          - Aanvullende Algemene Vorming Minimum
+          - Aanvullende Algemene Vorming Verbreding
+      heeft_algemene_uitgangspunten:
+        type: boolean
+        example: false
+        enum:
+          - true
+          - false
+      algemene_uitgangspunten:
+        type: string
+        description: Algemene toelichting bij de onderwijsdoelen
+    required:
+      - omschrijving
+  onderwijsvorm.object:
+    type: object
+    properties:
+      waarde:
+        type: string
+        example: aso
+        enum:
+          - aso
+          - bso
+          - tso
+          - kso
+  titel.object:
+    type: object
+    description: titel
+    properties:
+      titel:
+        type: string
+      nr:
+        type: string
+      pretekst:
+        type: string
+      bijlage:
+        type: string
+      ordeningskader:
+        $ref: '#/definitions/ordeningskader.object'
+    required:
+      - titel
+      - nr
+  indeling_onderwijsdoelen.object:
+    type: object
+    properties:
+      type:
+        type: string
+        example: Vakoverschrijdende
+        enum:
+          - Vak
+          - Vakoverschrijdende
+          - Leergebied
+          - Leergebiedoverschrijdende
+          - Domein
+          - Domeinoverschrijdende
+          - Pool
+          - Opleiding
+      waarde:
+        type: string
+        example: Leren Leren
+  titels.object:
+    type: object
+    description: titels
+    properties:
+      '1':
+        $ref: '#/definitions/titel.object'
+      '2':
+        $ref: '#/definitions/titel.object'
+      '3':
+        $ref: '#/definitions/titel.object'
+      '4':
+        $ref: '#/definitions/titel.object'
+    required:
+      - '1'
+  ordeningskader.object:
+    type: object
+    properties:
+      type:
+        type: string
+        description: het ordeningskader type
+        example: wetenschapsdomein_onderdeel
+        enum:
+          - bouwsteen
+          - wetenschapsdomein_onderdeel
+      nummer:
+        type: string
+        description: Het nummer bij ordeningskader van het type wetenschapsdomein onderdeel
+        example: wdo1.2
+      versie:
+        type: string
+        description: Versie bij het onderningskader van het type wetenschapsdomein onderdeel
+        example: '2.1'
+      studierichtingen:
+        type: array
+        items:
+          $ref: '#/definitions/studierichting.object'
+  studierichting.object:
+    type: object
+    properties:
+      waarde:
+        type: string
+        example: Wetenschappen-Wiskunde
+      structuuronderdeel_groep_nummer:
+        type: string
+        example: G-0001
+  context.base.object:
+    type: object
+    properties:
+      onderwijsdoelen:
+        type: string
+        description: base url
+  uitgangspunt.object:
+    type: object
+    properties:
+      type:
+        type: string
+        enum:
+          - Uitgangspunten
+          - Algemene uitgangspunten
+        example: Uitgangspunten
+      inhoud:
+        type: string
+  paginatie.object:
+    type: object
+    properties:
+      '@id':
+        type: string
+        description: Huidig opgevraagde API url
+      '@type':
+        type: string
+        enum:
+          - PartialCollectionView
+      first:
+        type: string
+        description: Eerste pagina van de opgevraagde API url
+      previous:
+        type: string
+        description: Vorige pagina van de opgevraagde API url
+      last:
+        type: string
+        description: Laatste pagina van de opgevraagde API url
+      next:
+        type: string
+        description: Laatste pagina van de opgevraagde API url
+  parameters.object:
+    type: object
+    properties:
+      '@type':
+        type: string
+        example: hydra:IriTemplate
+        enum:
+          - hydra:IriTemplate
+      template:
+        type: string
+        description: hydra template url
+      variableRepresentiation:
+        type: string
+        example: BasicRepresentation
+        enum:
+          - BasicRepresentation
+      mapping:
+        type: array
+        items:
+          $ref: '#/definitions/parameter.mapping.object'
+  parameter.mapping.object:
+    type: object
+    properties:
+      '@type':
+        type: string
+        example: hydra:IriTemplateMapping
+        enum:
+          - hydra:IriTemplateMapping
+      variable:
+        type: string
+        example: paginanr
+        enum:
+          - paginanr
+          - rijen_per_pagina
+      property:
+        type: string
+        example: xsd:integer
+      required:
+        type: boolean
+        example: false
+        enum:
+          - true
+          - false

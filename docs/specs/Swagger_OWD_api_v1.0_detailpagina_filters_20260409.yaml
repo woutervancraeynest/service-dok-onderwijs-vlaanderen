@@ -1,0 +1,473 @@
+
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Onderwijsdoelen - Detail pagina",
+        "description": "Voor elke onderwijsstructuur zijn andere filters van toepassing. Die sets van filters kan je opvragen in de detail-api.<br>Je kan de resultaten-api het best aanspreken via de detail_pagina api om gemakkelijker op onderwijsniveau de gewenste onderwijsdoelen op te halen.",
+        "contact": {
+            "name": "AHOVOKS",
+            "url": "https://onderwijs.vlaanderen.be/nl/agentschap-voor-hoger-onderwijs-volwassenenonderwijs-kwalificaties-en-studietoelagen-ahovoks",
+            "email": "ahovoks@vlaanderen.be"
+        },
+        "license": {
+            "name": "Vlaamse Overheid Modellicentie Gratis Hergebruik - v1.0",
+            "url": "https://overheid.vlaanderen.be/sites/default/files/documenten/ict-egov/licenties/hergebruik/modellicentie_gratis_hergebruik_v1_0.html"
+        },
+        "version": "v1"
+    },
+    "host": "onderwijs.api.vlaanderen.be",
+    "basePath": "/onderwijsdoelen",
+    "schemes": [
+        "https"
+    ],
+    "securityDefinitions": {
+        "x-api-key": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "x-api-key"
+        }
+    },
+    "security": [
+        {
+            "x-api-key": []
+        }
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "parameters": {
+        "code": {
+            "name": "code",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "Dit is een unieke code die een detailpagina op de website krijgt.<br>Deze code bestaat uit een afkorting van een onderwijsstructuur + indien noodzakelijk een versie",
+            "enum": [
+                "KO",
+                "BKO",
+                "LO",
+                "BLO",
+                "SO_1STE_GRAAD_V1_0",
+                "SO_1STE_GRAAD_V2_0",
+                "SO_2DE_GRAAD_V1_0",
+                "SO_2DE_GRAAD_V2_0",
+                "SO_2DE_GRAAD_V2_1",
+                "SO_3DE_GRAAD_V1_0",
+                "SO_3DE_GRAAD_3DE_LEERJAAR_BSO_V1_0",
+                "SO_3DE_GRAAD_V2_0",
+                "SO_3DE_GRAAD_V2_1",
+                "BSO_OV_1_3",
+                "BSO_OV1",
+                "BSO_OV2",
+                "BSO_OV3",
+                "BSO_1STE_GRAAD_OV4_V1_0",
+                "BSO_1STE_GRAAD_OV4_V2_0",
+                "BSO_2DE_GRAAD_OV4_V1_0",
+                "BSO_2DE_GRAAD_OV4_V2_0",
+                "BSO_2DE_GRAAD_OV4_V2_1",
+                "BSO_3DE_GRAAD_OV4_V1_0",
+                "BSO_3DE_GRAAD_OV4_V2_0",
+                "BSO_3DE_GRAAD_3DE_LEERJAAR_BSO_OV4_V1_0",
+                "BSO_3DE_GRAAD_OV4_V2_1",
+                "BASIS_EDU",
+                "SO_VWO",
+                "DKO_3DE_GRAAD",
+                "DKO_4DE_GRAAD",
+                "DKO_2DE_GRAAD",
+                "DKO_1STE_GRAAD",
+                "LERAREN_OPL",
+                "SO_1STE_GRAAD_V2_1",
+                "BSO_1STE_GRAAD_OV4_V2_1",
+                "SO_3DE_GRAAD_3DE_LEERJAAR_BSO_V2_1",
+                "BSO_3DE_GRAAD_3DE_LEERJAAR_BSO_OV4_V2_1",
+                "DKO_1STE_GRAAD_V1_0",
+                "DKO_2DE_GRAAD_V1_0",
+                "DKO_3DE_GRAAD_V1_0",
+                "DKO_4DE_GRAAD_V2_0",
+                "DKO_4DE_GRAAD_V2_1",
+                "SO_3DE_GRAAD_3DE_LEERJAAR_V2_1",
+                "BSO_3DE_GRAAD_3DE_LEERJAAR_OV4_V2_1",
+                "OKAN_V1_0",
+                "KO_V2_0",
+                "LO_V2_0",
+                "KO_V1_0",
+                "LO_V1_0",
+                "BKO_V2_0",
+                "BLO_V2_0",
+                "BKO_V1_0",
+                "BLO_V1_0",
+                "BLO_BASISAANBOD_TYPE2_3_EN_7_V1_0",
+                "BLO_TYPE1_EN_8_V1_0"
+            ]
+        }
+    },
+    "paths": {
+        "/filters/{code}": {
+            "get": {
+                "summary": "Geeft de filters door die nodig zijn per onderwijsstructuur in detail pagina.",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/code"
+                    }
+                ],
+                "tags": [
+                    "onderwijsdoelen"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                              "gegevens": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "titel": {
+                                      "type": "string",
+                                      "example":"Secundair onderwijs - 2de graad - na modernisering (tot 31/8/24)"
+                                    },
+                                    "bijkomende_info": {
+                                      "type": "object",
+                                      "properties": {
+                                        "titel": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "object",
+                                            "properties": {
+                                               "code": {
+                                                 "type": "string",
+                                                 "example": "SUCCESS"
+                                               },
+                                               "omschrijving": {
+                                                 "type": "string",
+                                                 "example": "Success"
+                                               }
+                                            }
+                                        },
+                                        "bericht": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "bericht"
+                                      ]
+                                    },
+                                    "vaste_filters": {
+                                        "$ref": "#/definitions/vaste_filter.object"
+                                    },
+                                    "filters": {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/filter.object"
+                                        }
+
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No data found",
+                        "schema": {
+                            "type": "object"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "onderwijsniveau": {
+            "type": "string",
+            "description": "Parameter die het onderwijsniveau aangeeft.",
+            "example": "Secundair onderwijs",
+            "enum": [
+                "Basisonderwijs",
+                "Secundair onderwijs",
+                "Volwassenenonderwijs",
+                "Deeltijds kunstonderwijs",
+                "Hoger onderwijs"
+            ]
+        },
+        "bo_onderwijs_subniveau": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Basisonderwijs.",
+            "example": "Kleuteronderwijs",
+            "enum": [
+                "Kleuteronderwijs",
+                "Lager onderwijs",
+                "Buitengewoon Kleuteronderwijs",
+                "Buitengewoon Lager Onderwijs"
+            ]
+        },
+        "vwo_onderwijs_subniveau": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Volwassenenonderwijs.",
+            "example": "Secundair Volwassenonderwijs",
+            "enum": [
+                "Basiseducatie",
+                "Secundair Volwassenonderwijs"
+            ]
+        },
+        "ho_onderwijs_subniveau": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Hoger onderwijs, op dit moment enkel Lerarenopleiding.",
+            "example": "Lerarenopleiding"
+        },
+        "onderwijssoort": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs om aan te geven of het over buitengewoon onderwijs gaat of niet.",
+            "example": "Buitengewoon Secundair",
+            "enum": [
+                "Buitengewoon Secundair",
+                "Secundair"
+            ]
+        },
+        "opleidingsvorm": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie `onderwijsniveau` Secundair onderwijs > `onderwijssoort`: Buitengewoon Secundair.",
+            "example": "Opleidingsvorm 1,Opleidingsvorm 2,Opleidingsvorm 3",
+            "enum": [
+                "Opleidingsvorm 1",
+                "Opleidingsvorm 2",
+                "Opleidingsvorm 3",
+                "Opleidingsvorm 4"
+            ]
+        },
+        "so_graad": {
+            "type": "string",
+            "example": "1ste graad",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs.",
+            "enum": [
+                "1ste graad",
+                "2de graad",
+                "3de graad",
+                "3de graad - 3de leerjaar"
+            ]
+        },
+        "so_gr3_lj3_onderwijsvorm": {
+            "type": "string",
+            "example": "bso",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs. > `onderwijssoort` Secundair > `so_graad` 3de graad - 3de leerjaar.",
+            "enum": [
+                "bso"
+            ]
+        },
+        "dko_graad": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Deeltijds kunstonderwijs.",
+            "example": "1ste graad",
+            "enum": [
+                "1ste graad",
+                "2de graad",
+                "3de graad",
+                "4de graad"
+            ]
+        },
+        "onderwijsvorm": {
+            "type": "string",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs.",
+            "example": "aso",
+            "enum": [
+                "aso",
+                "bso",
+                "tso",
+                "kso"
+            ]
+        },
+        "finaliteit": {
+            "type": "string",
+            "example": "Dubbele finaliteit",
+            "description": "Parameter die gebruikt wordt in combinatie met `onderwijsniveau` Secundair onderwijs.",
+            "enum": [
+                "Dubbele finaliteit",
+                "Finaliteit doorstroom",
+                "Finaliteit arbeidsmarkt"
+            ]
+        },
+        "vaste_filter.object": {
+            "type": "object",
+            "description": "Vaste filters zijn de filters die op de detailpagina zeker moeten 'aan' staan.<br>Ze dienen altijd overgenomen te worden bij het uitvoeren van een zoekactie op de detailpagina.",
+            "properties": {
+                "onderwijsniveau": {
+                    "$ref": "#/definitions/onderwijsniveau"
+                },
+                "bo_onderwijs_subniveau": {
+                    "$ref": "#/definitions/bo_onderwijs_subniveau"
+                },
+                "vwo_onderwijs_subniveau": {
+                    "$ref": "#/definitions/vwo_onderwijs_subniveau"
+                },
+                "ho_onderwijs_subniveau": {
+                    "$ref": "#/definitions/ho_onderwijs_subniveau"
+                },
+                "onderwijssoort": {
+                    "$ref": "#/definitions/onderwijssoort"
+                },
+                "opleidingsvorm": {
+                    "$ref": "#/definitions/opleidingsvorm"
+                },
+                "so_graad": {
+                    "$ref": "#/definitions/so_graad"
+                },
+                "so_gr3_lj3_onderwijsvorm": {
+                    "$ref": "#/definitions/so_gr3_lj3_onderwijsvorm"
+                },
+                "versie": {
+                    "type": "string",
+                    "description": "Versie van de onderwijsdoelen, 1.0 zijn de oude eindtermen, 2.0 zijn de nieuwe eindtermen.",
+                    "example": "2.0",
+                    "enum": [
+                        "1.0",
+                        "2.0"
+                    ]
+                },
+                "indeling": {
+                    "type": "string",
+                    "description": "Enkel voor OKAN wordt deze extra vaste filter gezet",
+                    "example": "Nederlands voor nieuwkomers"
+                }
+            },
+            "required": [
+                "onderwijsniveau",
+                "versie"
+            ]
+        },
+        "filter.object": {
+            "type": "object",
+            "properties": {
+                "volgorde": {
+                    "type": "number",
+                    "example": 1
+                },
+                "aantal_kolommen": {
+                    "type": "number",
+                    "description": "Over hoeveel kolommen dienen de waardes van deze filter verdeelt te worden.",
+                    "example": 1
+                },
+                "titel": {
+                    "type": "string",
+                    "example": "Vakken",
+                    "description": "De naam van de filter die de bezoeker van de website te zien krijgt."
+                },
+                "tooltip": {
+                    "type": "string",
+                    "example": "Sommige ontwikkelingsdoelen zijn niet gebonden aan één vak maar vakoverschrijdend. Het is aan de scholen om ze toe te wijzen aan vakken of projectmatig aan te reiken.",
+                    "description": "Tooltip die gebruikt kan worden om meer informatie te tonen per filter."
+                },
+                "opengeklapt": {
+                    "type": "boolean",
+                    "example": true,
+                    "description": "Moet de filter standaard opgeklapt worden ( = true ) of niet ( = false )."
+                },
+                "maximum_selectie": {
+                    "type": "integer",
+                    "example": 1,
+                    "description": "Geeft aan hoeveel waardes er maximum geselecteerd mogen worden."
+                },
+                "parameter": {
+                    "type": "string",
+                    "example": "indeling",
+                    "description": "De parameter(naam) die gebruikt wordt in de API voor de zoek naar onderwijsdoelen."
+                },
+                "waardes": {
+                    "type": "array",
+                    "description": "De waardes die bij een filter horen.",
+                    "items": {
+                        "$ref": "#/definitions/filterwaarde.object"
+                    }
+                }
+            },
+            "required": [
+                "volgorde",
+                "titel",
+                "opengeklapt",
+                "parameter"
+            ]
+        },
+        "filterwaarde.object": {
+            "type": "object",
+            "properties": {
+                "waarde": {
+                    "type": "string",
+                    "example": "Wiskunde"
+                },
+                "structuuronderdeel_groep_nummer": {
+                    "type": "string",
+                    "example": "G-0001"
+                },
+                "condities": {
+                    "type": "array",
+                    "description": "De condities bepalen bij welke filter combinatie de waarde mag getoond worden.",
+                    "items": {
+                        "$ref": "#/definitions/filterwaarde.conditie.object"
+                    }
+                }
+            },
+            "required": [
+                "waarde"
+            ]
+        },
+        "filterwaarde.conditie.object": {
+            "type": "object",
+            "properties": {
+                "onderwijsniveau": {
+                    "$ref": "#/definitions/onderwijsniveau"
+                },
+                "bo_onderwijs_subniveau": {
+                    "$ref": "#/definitions/bo_onderwijs_subniveau"
+                },
+                "vwo_onderwijs_subniveau": {
+                    "$ref": "#/definitions/vwo_onderwijs_subniveau"
+                },
+                "ho_onderwijs_subniveau": {
+                    "$ref": "#/definitions/ho_onderwijs_subniveau"
+                },
+                "opleidingsvorm": {
+                    "$ref": "#/definitions/opleidingsvorm"
+                },
+                "stroom": {
+                    "type": "string",
+                    "example": "A-stroom"
+                },
+                "so_gr2_onderwijsvorm": {
+                    "$ref": "#/definitions/onderwijsvorm"
+                },
+                "so_gr3_onderwijsvorm": {
+                    "$ref": "#/definitions/onderwijsvorm"
+                },
+                "so_gr2_finaliteit": {
+                    "$ref": "#/definitions/finaliteit"
+                },
+                "so_gr3_finaliteit": {
+                    "$ref": "#/definitions/finaliteit"
+                },
+                "onderwijstype": {
+                    "type": "string",
+                    "example": "Type 1"
+                },
+                "so_graad": {
+                    "$ref": "#/definitions/so_graad"
+                },
+                "dko_graad": {
+                    "$ref": "#/definitions/dko_graad"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1 @@
+{"uitzonderingen":[{"identificatie":"30002","diagnose":"Attribuut ongeldig (formaat): filter_instelling_niveau","type":"FOUT","annotaties":[{"naam":"veld","waarde":"filter_instelling_niveau"},{"naam":"veldwaarde","waarde":"XYZ"},{"naam":"veldtype","waarde":"list"}]}]}

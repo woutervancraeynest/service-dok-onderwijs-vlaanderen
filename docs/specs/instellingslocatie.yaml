@@ -1,0 +1,630 @@
+---
+swagger: "2.0"
+info:
+  description: "Met deze Instellingslocaties API kan je informatie opvragen over de\
+    \ locaties waar onderwijsinstellingen, CLB’s en internaten actief zijn. <br ><br\
+    \ > Een <b>instellingslocatie</b>  is een locatie die personeelsleden gedeeltelijk\
+    \ of volledig gebruiken voor onderwijsactiviteiten. Zo’n instellingslocatie omvat\
+    \ alle gebouwde of ongebouwde onroerende goederen op eenzelfde kadastraal perceel\
+    \ of op aaneensluitende percelen. <br ><br >Een instellingslocatie is ofwel een\
+    \ <b>vestiging</b> ofwel een <b>lesplaats</b> (enkel VWO). Elke vestiging heeft\
+    \ een vestigingsnummer dat uniek is binnen de instelling. Elke lesplaats heeft\
+    \ een lesplaatscode die uniek is binnen de vestigingsplaats."
+  version: "1.8.0"
+  title: "Instellingslocatie API"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik"
+externalDocs:
+  description: "Lees meer over de Instellingsgegevens API's"
+  url: "https://onderwijs-vlaanderen-portaalov.apigee.io/api-documentatie/instellingsgegevens"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/instellingslocatie/v1"
+tags:
+- name: "Instellingslocaties"
+  description: "Operaties om informatie over instellingslocaties op te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /instellingslocatie:
+    get:
+      tags:
+      - "Instellingslocaties"
+      summary: "Instellingslocaties"
+      description: "Raadpleeg een lijst met instellingslocaties, rekening houdend\
+        \ met zoektermen en filters."
+      parameters:
+      - name: "filter_administratievegroep_code"
+        in: "query"
+        description: "Filteren op instellingslocaties waar de administratieve groep\
+          \ ingericht wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instelling_niveau"
+        in: "query"
+        description: "Filteren op het niveau van de instelling."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "BAO"
+          - "DKO"
+          - "HO"
+          - "CLB"
+          - "SO"
+          - "VWO"
+          - "ANDERE"
+          - "INTERNAAT"
+          - "SB"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op nummer van de instelling"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_gemeente"
+        in: "query"
+        description: "Filteren op gemeentenaam van de instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_hoofdstructuur"
+        in: "query"
+        description: "Filteren op de hoofdstructuur die ingericht wordt op de instellingslocatie."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "111"
+          - "121"
+          - "211"
+          - "221"
+          - "311"
+          - "312"
+          - "313"
+          - "314"
+          - "315"
+          - "316"
+          - "317"
+          - "321"
+          - "411"
+          - "416"
+          - "417"
+          - "511"
+          - "618"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_lesplaatscode"
+        in: "query"
+        description: "Filteren op de lesplaatscode van de instellingslocatie (enkel\
+          \ VWO)"
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_postcode"
+        in: "query"
+        description: "Filteren op postcode van de instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+          minimum: 1000
+          maximum: 9999
+          exclusiveMinimum: false
+          exclusiveMaximum: false
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_soort"
+        in: "query"
+        description: "Filteren op de soort instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "VESTIGING"
+          - "VESTIGING_VWO"
+          - "LESPLAATS"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestgingsnummer van de instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op instellingslocaties waar de opleiding ingericht\
+          \ wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleidingsvariant_code"
+        in: "query"
+        description: "Filteren op instellingslocaties waar de opleidingsvariant ingericht\
+          \ wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_situatiedatum"
+        in: "query"
+        description: "Datum waarop de getoonde gegevens van toepassing zijn."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2024-09-01"
+      - name: "filter_vak_code"
+        in: "query"
+        description: "Filteren op instellingslocaties waar het vak ingericht wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_inclusief_fusiegemeente"
+        in: "query"
+        description: "Bij het zoeken op gemeentenaam of postcode ook alle bijhorende\
+          \ fusiegemeenten (naam of postcode) mee betrekken."
+        required: false
+        type: "boolean"
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken op instellingen ook alle instellingslocaties\
+          \ in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op naam van de instelling"
+        required: false
+        type: "string"
+      - name: "zoek_instellingslocatie_gebied"
+        in: "query"
+        description: "Filteren op het gebied van de instellingslocatie"
+        required: false
+        type: "string"
+      - name: "zoek_instellingslocatie_gemeente"
+        in: "query"
+        description: "Zoeken op gemeentenaam van de instellingslocatie"
+        required: false
+        type: "string"
+      - name: "zoek_instellingslocatie_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op instellingen enkel instellingen tonen die\
+          \ sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-04-20"
+      - name: "zoek_instellingslocatie_provincie"
+        in: "query"
+        description: "Filteren op provincie van de instellingslocatie"
+        required: false
+        type: "string"
+      - name: "zoek_instellingslocatie_straatnaam"
+        in: "query"
+        description: "Zoeken op straatnaam van de instellingslocatie."
+        required: false
+        type: "string"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstInstellingslocaties"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /instellingslocatie/{instellingsnummer}/{vestigingsnr}:
+    get:
+      tags:
+      - "Instellingslocaties"
+      summary: "Vestiging"
+      description: "Raadpleeg de detailgegegevens van één vestiging op basis van instellingsnummer\
+        \ en vestigingsnummer."
+      parameters:
+      - name: "instellingsnummer"
+        in: "path"
+        description: "Sleutel om de instelling uniek te identificeren"
+        required: true
+        type: "integer"
+        minimum: 1
+        exclusiveMinimum: false
+        format: "int32"
+        x-example: 123456
+      - name: "vestigingsnr"
+        in: "path"
+        description: "Sleutel om de vestiging uniek te identificeren"
+        required: true
+        type: "integer"
+        minimum: 1
+        exclusiveMinimum: false
+        format: "int32"
+      - name: "filter_situatiedatum"
+        in: "query"
+        description: "Datum waarop de getoonde gegevens van toepassing zijn."
+        required: false
+        type: "string"
+        format: "date"
+        allowEmptyValue: false
+        x-example: "2024-09-01"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Instellingslocatie"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /instellingslocatie/{instellingsnummer}/{vestigingsnr}/{lesplaatscode}:
+    get:
+      tags:
+      - "Instellingslocaties"
+      summary: "Lesplaats"
+      description: "Raadpleeg de detailgegegevens van één lesplaats op basis van instellingsnummer,\
+        \ vestigingsnummer en lesplaatscode."
+      parameters:
+      - name: "instellingsnummer"
+        in: "path"
+        description: "Sleutel om de instelling uniek te identificeren"
+        required: true
+        type: "integer"
+        minimum: 1
+        exclusiveMinimum: false
+        format: "int32"
+        x-example: 123456
+      - name: "vestigingsnr"
+        in: "path"
+        description: "Sleutel om de vestiging uniek te identificeren"
+        required: true
+        type: "integer"
+        minimum: 1
+        exclusiveMinimum: false
+        format: "int32"
+      - name: "lesplaatscode"
+        in: "path"
+        description: "Sleutel om de lesplaats uniek te identificeren"
+        required: true
+        type: "string"
+      - name: "filter_situatiedatum"
+        in: "query"
+        description: "Datum waarop de getoonde gegevens van toepassing zijn."
+        required: false
+        type: "string"
+        format: "date"
+        allowEmptyValue: false
+        x-example: "2024-09-01"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Instellingslocatie"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  Instellingslocatie:
+    type: "object"
+    required:
+    - "instelling_nummer"
+    - "instellingslocatie_vestigingsnummer"
+    - "instelling_naam"
+    - "instelling_niveau"
+    - "instellingslocatie_soort"
+    - "situatiedatum"
+    - "instellingslocatie_datum_laatste_wijziging"
+    properties:
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 32888
+        description: "Nummer van de instelling"
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 382
+        description: "Intern volgnummer van de vestiging"
+      instellingslocatie_lesplaatscode:
+        type: "string"
+        example: "4019"
+        description: "Intern volgnummer van de lesplaats (enkel VWO)"
+      instelling_naam:
+        type: "string"
+        example: "CVO CLT"
+        description: "Naam van de instelling"
+      instelling_niveau:
+        description: "Niveau van de instelling"
+        $ref: "#/definitions/CodeOmschrijving"
+      instellingslocatie_vestigingsnummer_extern:
+        type: "integer"
+        format: "int32"
+        example: 382
+        description: "Extern volgnummer van de vestiging"
+      instellingslocatie_naam:
+        type: "string"
+        example: "CLT - Dekenstraat"
+        description: "Naam van de instellingslocatie"
+      instellingslocatie_begindatum:
+        type: "string"
+        format: "date"
+        example: "1998-09-01"
+        description: "Datum waarop de instellingslocatie opgericht is."
+      instellingslocatie_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum waarop de instellingslocatie opgeheven is."
+      instellingslocatie_soort:
+        description: "Soort instellingslocatie"
+        $ref: "#/definitions/CodeOmschrijving"
+      instellingslocatie_tijdelijke_vestiging:
+        description: "Aanduiding of de vestgingsplaats al dan niet een tijdelijke\
+          \ vestiging is."
+        format: "boolean"
+        example: false
+      instellingslocatie_gebied:
+        type: "string"
+        example: "Leuven"
+        description: "Gebied waarin de instellingslocatie gelegen is."
+      situatiedatum:
+        type: "string"
+        format: "date"
+        example: "2024-09-01"
+        description: "Datum waarop de getoonde gegevens van toepassing zijn."
+      instellingslocatie_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de instellingslocatie voor het\
+          \ laatst gewijzigd werden."
+      instellingslocatie_hoofdstructuur:
+        type: "array"
+        description: "Hoofdstructuren die ingericht worden op de instellingslocatie"
+        items:
+          $ref: "#/definitions/CodeOmschrijving"
+      instellingslocatie_kbo_vestigingseenheidsnummer:
+        type: "string"
+        example: "2152680616"
+        description: "Specificeert de vestigingseenheidsnummer van de instellingslocatie.\
+          \ Het vestigingseenheidsnummer is van toepassing voor elke instellingslocatie\
+          \ behalve die van VWO."
+      instellingslocatie_pedagogische_methode:
+        description: "Pedagogische methode die een vestiging basis- of secundair onderwijs\
+          \ toepast."
+        $ref: "#/definitions/CodeOmschrijving"
+      instellingslocatie_inschrijfplaats:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of men kan inschrijven in deze lesplaats (enkel VWO)"
+      instellingslocatie_lesplaatstype:
+        description: "Typering van de lesplaats (enkel VWO)."
+        $ref: "#/definitions/CodeOmschrijving"
+      instellingslocatie_straatnaam:
+        type: "string"
+        example: "Dekenstraat"
+        description: "Straatnaam van de instellingslocatie"
+      instellingslocatie_huisnummer:
+        type: "string"
+        example: "4"
+        description: "Huisnummer van de instellingslocatie"
+      instellingslocatie_busnummer:
+        type: "string"
+        example: "4014"
+        description: "Busnummer van de instellingslocatie"
+      instellingslocatie_postcode:
+        type: "string"
+        example: "3000"
+        description: "Postcode van de instellingslocatie"
+      instellingslocatie_gemeente:
+        type: "string"
+        example: "LEUVEN"
+        description: "Gemeente van de instellingslocatie"
+      instellingslocatie_provincie:
+        type: "string"
+        example: "Vlaams-Brabant"
+        description: "Provincie van de instellingslocatie"
+      instellingslocatie_crab_code:
+        type: "string"
+        example: "34743"
+        description: "Crabcode van de straat waar de instellingslocatie gelegen is."
+      instellingslocatie_gemeente_nis:
+        type: "string"
+        example: "24062"
+        description: "Niscode van de fusiegemeente waar de instellingslocatie gelegen\
+          \ is."
+      best_address_id:
+        type: "string"
+        example: "1628534"
+        description: "Unieke ID van het adres in Best Address"
+      gps_breedtegraad:
+        type: "number"
+        example: 50.93919
+        description: "GPS-breedtegraad van het adres van de instelling"
+      gps_lengtegraad:
+        type: "number"
+        example: 3.46531
+        description: "GPS-lengtegraad van het adres van de instelling"
+      lambert72_x_coordinaat:
+        type: "number"
+        example: 86500.76
+        description: "Lambert 72 X-coördinaat van het adres van de instelling"
+      lambert72_y_coordinaat:
+        type: "number"
+        example: 181374.3
+        description: "Lambert 72 Y-coördinaat van het adres van de instelling"
+      instellingslocatie_telefoonnummers:
+        type: "array"
+        items:
+          type: "string"
+          example: "09 999 99 99"
+        maxItems: 2
+        description: "Telefoonnumer(s)van de instellingslocatie"
+    title: "Instellingslocatie"
+  LijstInstellingslocaties:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Instellingslocatie"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst instellingslocaties"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      timestamp:
+        type: "string"
+        format: "datetime"
+        description: "Tijdstip waarop de gegevens laatst geactualiseerd werden."
+    title: "MetaContent"
+  Links:
+    type: "array"
+    items:
+      type: "string"
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

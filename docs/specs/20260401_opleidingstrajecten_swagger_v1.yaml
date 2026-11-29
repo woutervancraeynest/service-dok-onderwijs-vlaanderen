@@ -1,0 +1,1841 @@
+
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Opleidingstrajecten API",
+    "description": "Met deze opleidingstrajecten api kan je informatie opvragen over de inhoud en structuur van opleidingstrajecten. Een traject beschrijft de inhoud (de over te brengen competenties om te functioneren in de maatschappij en op de arbeidsmarkt) en de voorwaarden (bv. toelatingsvoorwaarden) waaraan een opleiding moet voldoen. In de overzichts api kun je de volledige lijst raadplegen van alle erkende opleidingstrajecten. In de detail api kun je een erkend opleidingstraject in detail opvragen.",
+    "contact": {
+      "name": "Liezel Pauwels",
+      "email": "liezel.pauwels@ond.vlaanderen.be"
+    },
+    "license": {
+      "name": "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,",
+      "url": "https://overheid.vlaanderen.be/modellicentie-gratis-hergebruik"
+    }
+  },
+  "host": "onderwijs.api.vlaanderen.be",
+  "basePath": "/kwalificaties-en-curriculum/trajecten/v1",
+  "tags": [
+    {
+      "name": "Opleidingstrajecten"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuthHeader": {
+      "type": "apiKey",
+      "name": "x-api-key",
+      "in": "header"
+    },
+    "ApiKeyAuthQueryParam": {
+      "type": "apiKey",
+      "name": "apikey",
+      "in": "query"
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuthHeader": []
+    },
+    {
+      "ApiKeyAuthQueryParam": []
+    }
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/opleidingstraject": {
+      "get": {
+        "tags": [
+          "Opleidingstrajecten"
+        ],
+        "summary": "Lijst met opleidingstrajecten.",
+        "description": "Raadpleeg een lijst met opleidingstrajecten rekening houdend met zoektermen en filters.",
+        "operationId": "findOpleidingstrajectenUsingGET",
+        "parameters": [
+          {
+            "name": "filter_hoofdtype",
+            "in": "query",
+            "description": "Er zijn opleidingstrajecten voor het volwassenenonderwijs (opleidingsprofielen), duaal leren (standaardtrajecten), BUSO OV3 (opleidingsprofielen en standaardtrajecten).",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "BUSO_OV3",
+              "DUAAL",
+              "VOLWASSENENONDERWIJS"
+            ]
+          },
+          {
+            "name": "filter_subtype",
+            "in": "query",
+            "description": "Binnen elk onderwijsniveau zijn afhankelijk van het subtype verschillende trajecten beschikbaar.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "BUSO_OV3_OPLEIDINGSFASE",
+              "BUSO_OV3_KWALIFICATIEFASE",
+              "BUSO_OV3_INTEGRATIEFASE",
+              "DUAAL_BUSO_OV3",
+              "VO_BEROEPSOPLEIDING",
+              "VO_OPLEIDING_ZONDER_BK",
+              "BASISEDUCATIE"
+            ]
+          },
+          {
+            "name": "zoek_code",
+            "in": "query",
+            "description": "Gebruik de code van een Opleidingstraject om een Opleidingstraject op te zoeken. Gebruik van deze zoekmethode geeft geen of één Opleidingstraject in de response body.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "zoek_naam",
+            "in": "query",
+            "description": "Met de String die hier in 'zoek_naam' wordt meegegeven gaat het systeem Opleidingstrajecten selecteren o.b.v. zijn voorkomen in de naam van Opleidingstrajecten.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "gewijzigd_na_datum",
+            "in": "query",
+            "description": "Bij deze parameter verwacht het systeem een datum van het formaat “jjjj-mm-dd” als filter. Het systeem geeft dan enkel de Opleidingstrajecten door die op of na deze datum nog werden gewijzigd.",
+            "required": false,
+            "type": "string",
+            "format": "yyyy-mm-dd"
+          },
+          {
+            "name": "extra_info",
+            "in": "query",
+            "description": "Dit is een boolean parameter. Indien deze opgenomen is met de waarde “true”, geeft het systeem per Opleidingstraject in de response body ook het object ‘extra_info’ mee.",
+            "required": false,
+            "type": "boolean",
+            "enum": [
+              true,
+              false
+            ]
+          },
+          {
+            "name": "pagenr",
+            "in": "query",
+            "description": "De pagina uit de resultatenlijst die de gebruiker opvraagt.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Het max. aantal Opleidingstrajecten die het systeem met één pagina request moet doorgeven.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OpleidingstrajectenList"
+            }
+          },
+          "400": {
+            "description": "Ongeldige request",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            }
+          },
+          "500": {
+            "description": "Er is een fout opgetreden."
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/opleidingstraject/{ot_versie_id}": {
+      "get": {
+        "tags": [
+          "Opleidingstrajecten"
+        ],
+        "summary": "Detailfiche van de versie een opleidingstraject.",
+        "description": "Raadpleeg de detailgegevens van één opleidingstraject op basis van een identificatie nummer en versie.",
+        "operationId": "findOpleidingstrajectUsingGET",
+        "parameters": [
+          {
+            "name": "ot_versie_id",
+            "in": "path",
+            "description": "Id van de versie van het Opleidingstraject waarvan de detail gegevens gevraagd worden",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "exclusiveMinimum": false,
+            "format": "int32",
+            "x-example": 123456
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OpleidingstrajectDetail"
+            }
+          },
+          "400": {
+            "description": "Ongeldige request",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            }
+          },
+          "404": {
+            "description": "Er zijn geen gegevens gevonden."
+          },
+          "500": {
+            "description": "Er is een fout opgetreden."
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "definitions": {
+    "OpleidingstrajectenList": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OpleidingstrajectOverzicht"
+          }
+        },
+        "meta": {
+          "$ref": "#/definitions/MetaContent"
+        }
+      },
+      "title": "OpleidingstrajectenList"
+    },
+    "OpleidingstrajectOverzicht": {
+      "title": "OpleidingstrajectOverzicht",
+      "type": "object",
+      "properties": {
+        "ot_versie_id": {
+          "type": "integer",
+          "example": 123456,
+          "description": "Identificatie om een versie van het opleidingsprofiel uniek te identificeren."
+        },
+        "ot_davinci_id": {
+          "type": "string",
+          "example": 1067,
+          "description": "De DAVINCI-code voor deze versie van het opleidingsprofiel."
+        },
+        "ot_code": {
+          "type": "string",
+          "example": "OT-00059",
+          "description": "Unieke code in de trajectendatabank van het opleidingsprofiel."
+        },
+        "ot_naam": {
+          "type": "string",
+          "example": "Autotechnieken",
+          "description": "Naam van het opleidingsprofiel."
+        },
+        "ot_versie": {
+          "type": "string",
+          "example": 1,
+          "description": "Versienummer van het opleidingsprofiel."
+        },
+        "ot_start": {
+          "type": "string",
+          "example": "2023-03-01T00:00:00.000Z",
+          "description": "Begindatum waarop de versie van het opleidingsprofiel van kracht wordt en de opleiding georganiseerd mag worden door de centra."
+        },
+        "ot_einde": {
+          "type": "string",
+          "example": "2024-09-01T00:00:00.000Z",
+          "description": "Einddatum waarna de versie van het opleidingsprofiel opgeheven wordt."
+        },
+        "ot_studiegebied": {
+          "type": "string",
+          "example": "Text",
+          "description": "Thematische indeling van de opleidingen binnen het huidige secundair onderwijs en volwassenenonderwijs."
+        },
+        "ot_graad": {
+          "type": "string",
+          "example": "Text",
+          "description": "Graad van de opleiding."
+        },
+        "ot_categorie_vwo": {
+          "type": "string",
+          "example": "Text",
+          "description": "Verwijst naar de categorie van de opleiding in het volwassenenonderwijs: algemene vorming, aanvullende algemene vorming, beroepsgerichte opleiding, algemene opleiding, geletterdheidsmodules. "
+        },
+        "ot_is_diplomagericht": {
+          "type": "string",
+          "example": false,
+          "description": "Geeft aan of de opleiding in combinatie met een opleiding Algemene Aanvullende Vorming (AAV) kan leiden tot een diploma secundair onderwijs."
+        },
+        "hoofdtype": {
+          "description": "Opleidingstraject hoofdtype",
+          "properties": {
+            "code": {
+              "type": "string",
+              "example": "VOLWASSENENONDERWIJS",
+              "description": "Code van het hoofdtype."
+            },
+            "inhoud": {
+              "type": "string",
+              "example": "Volwassenenonderwijs",
+              "description": "Naam van het hoofdtype."
+            }
+          }
+        },
+        "subtype": {
+          "description": "Opleidingstraject subtype",
+          "properties": {
+            "code": {
+              "type": "string",
+              "example": "BASISEDUCATIE",
+              "description": "Code van het type opleiding: basiseducatie, beroepsopleiding, beroepsopleiding op basis van oudere BK-versie, opleiding zonder BK als referentiekader"
+            },
+            "inhoud": {
+              "type": "string",
+              "example": "Basiseducatie",
+              "description": "Naam van het type opleiding: basiseducatie, beroepsopleiding, beroepsopleiding op basis van oudere BK-versie, opleiding zonder BK als referentiekader"
+            }
+          }
+        },
+        "referentiekaders": {
+          "type":"array",
+          "description": "Collectie van referentiekaders aan basis van het opleidingstraject.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "beroepskwalificatie": {
+                "type": "object",
+                "properties": {
+                  "code-versie": {
+                  "type": "string",
+                  "example": "BK-0364-2",
+                  "description": "Concatenatie van de code en de versie van de beroepskwalificatie."
+                },
+                "naam": {
+                  "type": "string",
+                  "example": "Monteur installatietechnieken",
+                  "description": "Titel van de beroepskwalificatie"
+                },
+                "erkenningsdatum": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2023-03-01 00:00",
+                  "description": "Datum waarop de beroepskwalificatie werd erkend."
+                },
+                "inschalingsniveau": {
+                  "type": "integer",
+                  "example": 3,
+                  "description": "In de Vlaamse kwalificatiestructuur zijn kwalificaties ondergebracht op 8 niveaus. Dat bevordert de transparantie en uitwisselbaarheid van kwalificaties in het opleidingslandschap, op de arbeidsmarkt en internationaal."
+                },
+                "bk_url": {
+                  "type": "string",
+                  "example": "https://app.akov.be/pls/pakov/f?p=VLAAMSE_KWALIFICATIESTRUCTUUR:BEROEPSKWALIFICATIE::::1020:P1020_BK_DOSSIER_ID,P1020_HEEFT_DEELKWALIFICATIES:5121,JA",
+                  "description": "Url waarmee de beroepskwalificatie op de VKS-website geraadpleegd kan  worden"
+                }
+              }
+            },
+            "deelkwalificatie": {
+              "type": "object",
+              "properties": {
+                "code-versie": {
+                  "type": "string",
+                  "example": "BK-0364-2-DBK-01"
+                },
+                "naam": {
+                  "type": "string",
+                  "example": "Monteur centrale verwarmingsinstallaties"
+                },
+                "parent_bk": {
+                  "type": "object",
+                  "properties": {
+                    "code-versie": {
+                      "type": "string",
+                      "example": "BK-0364-2"
+                    },
+                    "naam": {
+                      "type": "string",
+                      "example": "Monteur installatietechnieken"
+                    },
+                    "erkenningsdatum": {
+                      "type": "string",
+                      "format": "date",
+                      "example": "2023-03-01 00:00"
+                    },
+                    "inschalingsniveau": {
+                      "type": "string",
+                      "example": 3
+                    }
+                  }
+                }
+              }
+             },
+             "non-bk_ref_kader": {
+               "type": "string",
+               "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen"
+             }
+           }
+          }
+        },
+        "extra_info": {
+          "description": "Extra info betreffende het opleidingstraject",
+          "properties": {
+            "ot_wijzigingsdatum": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2022-09-05T11:04:57.000Z",
+              "description": "Datum waarop het opleidingstraject voor het laatste gewijzigd werd"
+            },
+            "ot_inhoudelijke_code": {
+              "type": "string",
+              "example": "BO AU 412",
+              "description": "Inhoudelijke code voor het opleidingsprofiel, gelinkt aan het studiegebied."
+            },
+            "ot_omschrijving": {
+              "type": "string",
+              "example": "In de opleiding Monteur installatietechnieken leert men de leidingen, kanalen, toestellen en toebehoren aan de hand van plannen en instructies monteren en plaatsen teneinde een sanitaire, centrale verwarmings- of ventilatie-installatie voor een residentieel of niet-residentieel gebouw klaar te maken voor het in dienst stellen.",
+              "description": "Omschrijving van het opleidingstraject"
+            },
+            "ot_studieduur_info": {
+              "type": "string",
+              "example": "800 lestijden",
+              "description": "Extra info ivm de studieduur"
+            },
+            "duaal_mogelijk": {
+              "type": "boolean",
+              "description": "Geeft aan of de opleiding ook duaal georganiseerd kan worden in het volwassenenonderwijs.",
+              "example": true
+            },
+            "modules": {
+              "type": "object",
+              "properties": {
+                "naam": {
+                  "type": "string",
+                  "example": "Basisprincipes voor de huishoud- en zorgberoepen",
+                  "description": "Naam van de module"
+                },
+                "davinci_id": {
+                  "type": "string",
+                  "example": "70002360",
+                  "description": "De DAVINCI-code voor deze module in het opleidingsprofiel."
+                },
+                "inhoudelijke_code": {
+                  "type": "string",
+                  "example": "M HH C003",
+                  "description": "Inhoudelijke code voor modules in opleidingsprofielen."
+                },
+                "leerinhoud": {
+                  "type": "string",
+                  "example": "In deze module leert de cursist de basisprincipes inzake veilig, hygiënisch, ergonomisch en milieubewust werken.",
+                  "description": "De leerinhoud van een module."
+                },
+                "lestijden": {
+                  "type": "integer",
+                  "example": 20,
+                  "description": "het aantal lestijden van een module"
+                },
+                "lestijden_info": {
+                  "type": "string",
+                  "example": "60 lestijden",
+                  "description": "De beschrijving van de lestijden van een module."
+                },
+                "instapvereisten": {
+                  "type": "string",
+                  "example": "De cursist heeft de basiscompetenties bereikt van de vier modules BE NT2 Breakthrough",
+                  "description": "Instapvereisten van toepassing bij opleidingen volwassenenonderwijs."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "OpleidingstrajectDetail": {
+      "type": "object",
+      "properties": {
+        "ot_versie_id": {
+          "type": "integer",
+          "example": 1838,
+          "description": "Identificatie om een versie van het opleidingstraject uniek te identificeren"
+        },
+        "ot_code": {
+          "type": "string",
+          "example": "OT-00458",
+          "description": "De Unieke code in de trajectendatabank van het opleidingsprofiel."
+        },
+        "ot_versie": {
+          "type": "string",
+          "example": 1,
+          "description": "Versienummer van het opleidingstraject."
+        },
+        "ot_naam": {
+          "type": "string",
+          "example": "Huishoudhulp zorg",
+          "description": "Naam van het opleidingsprofiel."
+        },
+        "ot_omschrijving": {
+          "type": "string",
+          "example": "In de opleiding Huishoudhulp zorg Volwassenenonderwijs leert men zorgen voor het dagelijks onderhoud en de schoonmaak van de woning van de cliënt, met oog voor de zorgnood van die cliënt, voor teneinde een aangename leefomgeving te behouden en/of te herstellen zodat de cliënt thuis kan blijven wonen.",
+          "description": "Uitgebreide beschrijving van het opleidingsprofiel."
+        },
+        "ot_davinci_code": {
+          "type": "string",
+          "example": 1067,
+          "description": "De DAVINCI-code voor deze versie van het opleidingsprofiel."
+        },
+        "ot_inhoudelijke_code": {
+          "type": "string",
+          "example": "BO AU 412",
+          "description": "Inhoudelijke code voor het opleidingsprofiel, gelinkt aan het studiegebied."
+        },
+        "ot_start": {
+          "type": "string",
+          "example": "2023-03-01T00:00:00.000Z",
+          "description": "Begindatum waarop de versie van het opleidingsprofiel van kracht wordt en de opleiding georganiseerd mag worden door de centra."
+        },
+        "ot_einde": {
+          "type": "string",
+          "example": "2024-09-01T00:00:00.000Z",
+          "description": "Einddatum waarna de versie van het opleidingsprofiel opgeheven wordt."
+        },
+        "ot_studieduur_info": {
+          "type": "string",
+          "example": "800 lestijden",
+          "description": "Het totaal aantal lestijden van een opleiding, zonder die van de optionele modules"
+        },
+        "ot_is_diplomagericht": {
+          "type": "string",
+          "example": false,
+          "description": "Geeft aan of de opleiding in combinatie met een opleiding Algemene Aanvullende Vorming (AAV) kan leiden tot een diploma secundair onderwijs."
+        },
+        "ot_isced_niveau": {
+          "type": "string",
+          "example": 3,
+          "description": "ISCED is een Europese classificatie van opleidingen."
+        },
+        "ot_studiegebied": {
+          "type": "string",
+          "example": "Mechanica-elektriciteit",
+          "description": "Thematische indeling van de opleidingen binnen het huidige secundair onderwijs en volwassenenonderwijs."
+        },
+        "ot_graad": {
+          "type": "string",
+          "example": "Text",
+          "description": "Graad van de opleiding."
+        },
+        "ot_domein": {
+          "type": "string",
+          "example": "Afwerking bouw",
+          "description": "Thematische indeling van de opleidingen binnen secundair onderwijs (geleidelijke uitrol sinds 1 september 2019). Niet van toepassing voor het volwassenenonderwijs."
+        },
+        "ot_categorie_vwo": {
+          "type": "string",
+          "example": "Text",
+          "description": "Verwijst naar de categorie van de opleiding in het volwassenenonderwijs: algemene vorming, aanvullende algemene vorming, beroepsgerichte opleiding, algemene opleiding, geletterdheidsmodules. "
+        },
+        "ot_docs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bestandsnaam": {
+                "type": "string",
+                "example": "Bestandsnaam van de opleiding, inclusief extensie."
+              },
+              "grootte_kb": {
+                "type": "integer",
+                "example": 4096,
+                "description": "Grootte van het bestand."
+              },
+              "mime_type": {
+                "type": "string",
+                "example": "application/pdf",
+                "description": "mime type van het bestand-> application/msword application/pdf en application/zip zijn mogelijk"
+              },
+              "bvr_erkend": {
+                "type": "boolean",
+                "description": "Geeft aan of het document erkend werd door een besluit van de Vlaamse Regering.",
+                "example": true
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "object",
+                    "properties": {
+                      "href": {
+                        "type": "string",
+                        "example": "https://onderwijs.api.vlaanderen.be/kwalificaties-en-curriculum/trajecten/v1/document/1782",
+                        "description": "API-request waarmee het bestand opgehaald kan worden."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hoofdtype": {
+          "description": "Opleidingstraject hoofdtype",
+          "properties": {
+            "code": {
+              "type": "string",
+              "example": "VOLWASSENENONDERWIJS",
+              "description": "Code van het hoofdtype: VOLWASSENENONDERWIJS."
+            },
+            "naam": {
+              "type": "string",
+              "example": "Volwassenenonderwijs",
+              "description": "Naam van het hoofdtype: volwassenenonderwijs."
+            }
+          }
+        },
+        "subtype": {
+          "description": "Opleidingstraject subtype",
+          "properties": {
+            "code": {
+              "type": "string",
+              "example": "VO_BEROEPSOPLEIDING",
+              "description": "De code van het type opleiding: basiseducatie, beroepsopleiding, beroepsopleiding op basis van oudere BK-versie, opleiding zonder BK als referentiekader."
+            },
+            "naam": {
+              "type": "string",
+              "example": "Beroepsopleiding",
+              "description": "De beschrijving van het type opleiding: basiseducatie, beroepsopleiding, beroepsopleiding op basis van oudere BK-versie, opleiding zonder BK als referentiekader."
+            }
+          }
+        },
+        "referentiekaders": {
+          "type": "array",
+          "description": "Lijst van referentiekaders aan basis van het opleidingstraject",
+          "items": {
+            "$ref": "#/definitions/Referentiekader"
+          }
+        },
+        "toelatingsvoorwaarden": {
+          "type": "array",
+          "description": "Collectie waarin de diverse soorten toelatingsvoorwaarden van verschillende types Opleidingstrajecten zijn samengebracht",
+          "items": {
+            "$ref": "#/definitions/Toelatingsvoorwaarden"
+          }
+        },
+        "samenhang": {
+          "type": "array",
+          "description": "De onderlinge relatie tussen verwante beroepskwalificaties/opleidingsprofielen. Van toepassing in het Volwassenenonderwijs.",
+          "items": {
+            "$ref": "#/definitions/Samenhang"
+          }
+        },
+        "duaal_mogelijk": {
+          "type": "boolean",
+          "description": "Geeft aan of de opleiding ook duaal georganiseerd kan worden in het volwassenenonderwijs.",
+          "example": true
+        },
+        "duaal_vanaf": {
+          "type": "string",
+          "description": "Datum vanaf wanneer het opleidingsprofiel duaal georganiseerd mag worden. Die datum kan afwijken van ot_start.",
+          "example": "2023-03-07T00:00:00.000Z"
+        },
+        "duaal_vwo": {
+          "type": "array",
+          "description": "Toelichting over de modaliteiten om de opleiding duaal te organiseren.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tekstdeel1": {
+                "type": "string",
+                "example": "De werkplekcomponent in de opleiding Huishoudhulp zorg omvat minstens 50% van het totaal aantal lestijden van de opleiding op de reële werkplek."
+              },
+              "tekstdeel2": {
+                "type": "string",
+                "example": "Gezien de verschillende mogelijke contexten binnen de opleiding persoonsbegeleider dient de cursist zijn opleidingstraject te vervullen op een werkplek die bijzondere jeugdzorg aanbiedt en ouderenzorg aanbiedt."
+              },
+              "tekstdeel3": {
+                "type": "string",
+                "example": "Gezien de verschillende lastoestellen binnen deze opleiding Pijplasser dient de cursist zijn opleidingstraject te vervullen met behulp van een halfautomaat PA."
+              },
+              "tekstdeel4": {
+                "type": "string",
+                "example": "In het kader van de werkplekcomponent moet er voorafgaandelijk een gezondheidsbeoordeling plaatsvinden indien de welzijnswetgeving dit vereist."
+              }
+            }
+          }
+        },
+        "ot_competenties": {
+          "type": "array",
+          "description": "Alle competenties die deel uitmaken van het Opleidingstraject. Deze collectie is enkel van toepassing bij opleidingstrajecten BuSO OV3 en duaal BuSO OV3.",
+          "items": {
+            "$ref": "#/definitions/ot_competenties"
+          }
+        },
+        "ot_kenniselementen": {
+          "type": "array",
+          "description": "Collectie van kennis die men moet verwerven om te slagen in het opleidingstraject. Deze collectie is enkel van toepassing bij opleidingstrajecten BuSO OV3 en duaal BuSO OV3 en maakt hier geen deel uit van de competenties",
+          "items": {
+            "$ref": "#/definitions/ot_kenniselementen"
+          }
+        },
+        "ot_generieke_competenties": {
+          "type": "array",
+          "description": "Alle generieke competenties die deel uitmaken van het opleidingsprofiel. Deze collectie kan enkel van toepassing zijn bij opleidingstrajecten van het Volwassenenonderwijs.",
+          "items": {
+            "$ref": "#/definitions/ot_generieke_competenties"
+          }
+        },
+        "module_diagram_jpg": {
+          "type": "string",
+          "example": null,
+          "description": "Base64 stream van de afbeelding (jpg) van het module diagram"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "naam": {
+                "type": "string",
+                "example": "Diagnose vervanging en herstelling personenwagens en lichte bedrijfsvoertuigen"
+              },
+              "davinci_id": {
+                "type": "string",
+                "example": 80001111,
+                "description": "De DAVINCI-code voor deze module in het opleidingsprofiel."
+              },
+              "inhoudelijke_code": {
+                "type": "string",
+                "example": 1,
+                "description": "Inhoudelijke code voor modules in opleidingsprofielen."
+              },
+              "lestijden": {
+                "type": "integer",
+                "example": 10,
+                "description": "het aantal lestijden van een module"
+              },
+              "lestijden_verkort": {
+                "type": "integer",
+                "example": 1,
+                "description": "Geeft aan of de module verkort aangeboden mag worden in functie van specifieke doelgroepen zonder dat de inhoud aangepast wordt."
+              },
+              "lestijden_verlengd": {
+                "type": "integer",
+                "example": 11,
+                "description": "Geeft aan of de module verlengd aangeboden mag worden in functie van specifieke doelgroepen zonder dat de inhoud aangepast wordt."
+              },
+              "lestijden_info": {
+                "type": "string",
+                "example": "60 lestijden waarvan 20 breakthrough",
+                "description": "De beschrijving van de lestijden van een module."
+              },
+              "instapvereisten": {
+                "type": "string",
+                "example": "De cursist dient de competenties te hebben verworven van de opleiding AT R 2",
+                "description": "Instapvereisten van toepassing bij opleidingen volwassenenonderwijs."
+              },
+              "leerinhoud": {
+                "type": "string",
+                "example": "tekst",
+                "description": "Leerinhoud."
+              },
+              "extra_kennis": {
+                "type": "string",
+                "example": "tekst",
+                "description": "In sommige opleidingsprofielen voegt men aan de module een lijst van kenniselementen toe die niet rechtstreeks gekoppeld zijn aan een competentie."
+              },
+              "beheersingsniveau": {
+                "type": "integer",
+                "format": "int32",
+                "example": 2,
+                "description": "in het duaal secundair onderwijs kan voor sommige modules een beheersingsniveau bepaald zijn."
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1
+              },
+              "competenties": {
+                "type": "array",
+                "description": "opsomming van competenties per module",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "competentie_code": {
+                      "type": "string",
+                      "example": "otc1234567",
+                      "description": "Unieke code in de trajectendatabank van de competentie."
+                    },
+                    "naam": {
+                      "type": "string",
+                      "example": "Voert eenvoudige en complexe herstellingen en vervangingen uit...",
+                      "description": "De gecontextualiseerde naam van de competentie binnen de module."
+                    },
+                    "beheersingsniveau": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 2,
+                      "description": "In het duaal secundair onderwijs kan oor een competentie een beheersingsniveau bepaald worden."
+                    },
+                    "toon_nr": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 1,
+                      "description": "Volgnummer voor weergave van de competentie"
+                    },
+                    "vaardigheden": {
+                      "type": "array",
+                      "description": "Te verwerven vaardigheden voor deze competentie.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "inhoud": {
+                            "type": "string",
+                            "example": "Gebruikt meet-en diagnoseapparatuur",
+                            "description": "Formulering van de vaardigheid"
+                          }
+                        }
+                      }
+                    },
+                    "basiskennis": {
+                      "type": "array",
+                      "description": "Te integreren basiskennis voor deze competentie.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "inhoud": {
+                            "type": "string",
+                            "example": "Basiskennis van hydraulica",
+                            "description": "Formulering van de basiskennis"
+                          }
+                        }
+                      }
+                    },
+                    "kennis": {
+                      "type": "array",
+                      "description": "Te integreren kennis voor deze competentie.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "inhoud": {
+                            "type": "string",
+                            "example": "Kennis van remsysteemtechnologie",
+                            "description": "Formulering van de kennis"
+                          }
+                        }
+                      }
+                    },
+                    "grondige_kennis": {
+                      "type": "array",
+                      "description": "Te integreren grondige kennis voor deze competentie.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "inhoud": {
+                            "type": "string",
+                            "example": "Grondige kennis van de ophanging van voertuigen",
+                            "description": "Formulering van de grondige kennis"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kenniselementen": {
+                "type": "object",
+                "properties": {
+                  "kennis_type": {
+                    "type": "string",
+                    "description": "In de opleidingstrajecten (duaal) BuSO OV3 typeert men elk kenniselement als algemeen of specifiek.",
+                    "example": "Specifieke kennis",
+                    "enum": [
+                      "Specifieke kennis"
+                    ]
+                  },
+                  "inhoud": {
+                    "type": "string",
+                    "description": "De inhoudelijke omschrijving van het kenniselement",
+                    "example": "Technische voorschriften en aanbevelingen in functie van de eigen werkzaamheden"
+                  },
+                  "toon_nr": {
+                    "type": "integer",
+                    "format": "int32",
+                    "example": 3,
+                    "description": "het volgnummer van elk kenniselement. Het bepaalt de volgorde van weergave wanneer men deze collectie kenniselementen oplijst in een document of op een website."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "werkplekcomponent": {
+          "type": "object",
+          "description": "Informatie over de invulling van de werkplekcomponent en de overeenkomst tussen leerling, school en onderneming. Momenteel enkel beschikbaar in deze api voor trajecten in het secundair onderwijs.",
+          "properties": {
+            "contract_code": {
+              "type": "string",
+              "example": "SOAO"
+            },
+            "contract_naam": {
+              "type": "string",
+              "example": "Stageovereenkomst Alternerende Opleiding"
+            },
+            "uren_per_week": {
+              "type": "string",
+              "example": 10
+            },
+            "inhoud": {
+              "type": "string",
+              "example": "Tekst"
+            },
+            "contexten": {
+              "type": "array",
+              "description": "Omschrijving van leeromgeving(en) die verplicht moet(en) aan bod komen tijdens de opleiding. Momenteel enkel beschikbaar in deze api voor trajecten in het secundair onderwijs.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "inhoud": {
+                    "type": "string",
+                    "example": "tekst"
+                  }
+                }
+              }
+            },
+            "noodzakelijke_attesten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "inhoud": {
+                    "type": "string",
+                    "example": "tekst"
+                  }
+                }
+              }
+            },
+            "vrijblijvende_attesten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "inhoud": {
+                    "type": "string",
+                    "example": "tekst"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "studiebekrachtiging_modulair": {
+          "type": "object",
+          "description": "Opsomming van alle mogelijke te behalen studiebewijzen/certificaten en de modules die hiervoor gevolgd moeten worden.",
+          "properties": {
+            "kwalificaties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "naam": {
+                    "type": "string",
+                    "example": "Beroepsgerichte vorming winkelmedewerker duaal / Beroepskwalificatie winkelmedewerker",
+                    "description": "Naam van het certificaat / de beroepskwalificatie"
+                  },
+                  "Beroepskwalificatie": {
+                    "type": "object",
+                    "properties": {
+                      "code-versie": {
+                        "type": "string",
+                        "example": "BK-0068-2"
+                      },
+                      "naam": {
+                        "type": "string",
+                        "example": "Winkelmedewerker"
+                      },
+                      "erkenningsdatum": {
+                        "type": "string",
+                        "example": "2020-02-07 00:00"
+                      },
+                      "inschalingsniveau": {
+                        "type": "string",
+                        "example": 3
+                      }
+                    }
+                  },
+                  "Deelkwalificatie": {
+                    "type": "object",
+                    "properties": {
+                      "code-versie": {
+                        "type": "string",
+                        "example": "BK-0068-2-DBK-01"
+                      },
+                      "naam": {
+                        "type": "string",
+                        "example": "Kasier"
+                      },
+                      "parent_bk": {
+                        "type": "object",
+                        "properties": {
+                          "code-versie": {
+                            "type": "string",
+                            "example": "BK-0068-2"
+                          },
+                          "naam": {
+                            "type": "string",
+                            "example": "Winkelmedewerker"
+                          },
+                          "erkenningsdatum": {
+                            "type": "string",
+                            "example": "2020-02-07 00:00"
+                          },
+                          "inschalingsniveau": {
+                            "type": "string",
+                            "example": 3
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "modules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "davinci_id": {
+                          "type": "string",
+                          "example": 1067
+                        },
+                        "naam": {
+                          "type": "string",
+                          "example": "Basisprincipes voor de huishoud- en zorgberoepen"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "aanloopstructuuronderdeel": {
+          "type": "object",
+          "description": "Is een structuuronderdeel binnen Secundair Onderwijs duaal als voorbereiding op instap in een duaal structuuronderdeel",
+          "properties": {
+            "astro_type": {
+              "type": "string",
+              "example": "tekst"
+            },
+            "astro_naam": {
+              "type": "string",
+              "example": "tekst"
+            },
+            "astro_is_nvt": {
+              "type": "string",
+              "example": false
+            },
+            "astro_beroepskwalificatie": {
+              "type": "object",
+              "properties": {
+                "code-versie": {
+                  "type": "string",
+                  "example": "BK-0179-2"
+                },
+                "naam": {
+                  "type": "string",
+                  "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen"
+                },
+                "inschalingsniveau": {
+                  "type": "string",
+                  "example": 3
+                }
+              }
+            },
+            "astro_deelkwalificaties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code-versie": {
+                    "type": "string",
+                    "example": "BK-0179-2-DBK-01"
+                  },
+                  "naam": {
+                    "type": "string",
+                    "example": "Monteur autobanden en velgen"
+                  },
+                  "parent_bk": {
+                    "type": "object",
+                    "properties": {
+                      "code-versie": {
+                        "type": "string",
+                        "example": "BK-0179-2"
+                      },
+                      "naam": {
+                        "type": "string",
+                        "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen"
+                      },
+                      "erkenningsdatum": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2023-03-01 00:00",
+                        "description": "Datum waarop de beroepskwalificatie werd erkend."
+                      },
+                      "inschalingsniveau": {
+                        "type": "integer",
+                        "example": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "astro_competenties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "naam": {
+                    "type": "string",
+                    "example": "Voert eenvoudige en complexe herstellingen en vervangingen uit..."
+                  },
+                  "toon_nr": {
+                    "type": "integer",
+                    "format": "int32",
+                    "example": 1
+                  },
+                  "vaardigheden": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "inhoud": {
+                          "type": "string",
+                          "example": "Gebruikt  meet-en diagnoseapparatuur"
+                        }
+                      }
+                    }
+                  },
+                  "basiskennis": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "inhoud": {
+                          "type": "string",
+                          "example": "Basiskennis van hydraulica"
+                        }
+                      }
+                    }
+                  },
+                  "kennis": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "inhoud": {
+                          "type": "string",
+                          "example": "Kennis van remsysteemtechnologie"
+                        }
+                      }
+                    }
+                  },
+                  "grondige_kennis": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "inhoud": {
+                          "type": "string",
+                          "example": "Grondige kennis van de ophanging van voertuigen"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "flexibele_instap": {
+          "type": "object",
+          "description": "toelating tot structuuronderdeel duaal van de derde graad van het Secundair Onderwijs via bewijs van beroeps- of deelkwalificatie of certificaat uit leren en werken",
+          "properties": {
+            "fi_scenario": {
+              "type": "string",
+              "example": "String"
+            },
+            "certificaten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "naam": {
+                    "type": "string",
+                    "example": "string"
+                  }
+                }
+              }
+            },
+            "fi_beroepskwalificaties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code-versie": {
+                    "type": "string",
+                    "example": "BK-0179-2"
+                  },
+                  "naam": {
+                    "type": "string",
+                    "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen"
+                  },
+                  "inschalingsniveau": {
+                    "type": "string",
+                    "example": "integer"
+                  }
+                }
+              }
+            },
+            "fi_deelkwalificaties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code-versie": {
+                    "type": "string",
+                    "example": "BK-0179-2-DBK-01"
+                  },
+                  "naam": {
+                    "type": "string",
+                    "example": "Monteur autobanden en velgen"
+                  },
+                  "parent_bk": {
+                    "type": "object",
+                    "properties": {
+                      "code-versie": {
+                        "type": "string",
+                        "example": "BK-0179-2"
+                      },
+                      "naam": {
+                        "type": "string",
+                        "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen"
+                      },
+                      "erkenningsdatum": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2023-03-01 00:00",
+                        "description": "Datum waarop de beroepskwalificatie werd erkend."
+                      },
+                      "inschalingsniveau": {
+                        "type": "integer",
+                        "example": 3
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "verwantschappen": {
+          "type": "array",
+          "description": "van toepassing bij duale opleidingstrajecten Secundair Onderwijs",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Monteur installatietechnieken niet-duaal"
+              }
+            }
+          }
+        },
+      "onderwijsdoelen": {
+          "type": "array",
+          "description": "van toepassing bij de trajecten secundair volwassenenonderwijs",
+          "items": {
+            "type": "object",
+            "properties": {
+              "titel": {
+                "type": "string",
+                "example": "eindtermen"
+              },
+              "website_url": {
+                "type": "string",
+                "example": "https://onderwijsdoelen.onderwijs-dev.vlaanderen.be/resultaten?redirect=SO_VWO&vwo_so_graad=2de graad&onderwijsdoel_type=Eindtermen"
+              }
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "string",
+              "example": "/opleidingstraject"
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "self": {
+              "type": "object",
+              "properties": {
+                "href": {
+                  "type": "string",
+                  "example": "https://onderwijs.api.vlaanderen.be/kwalificaties-en-curriculum/trajecten/v1/opleidingstraject/381"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Referentiekader": {
+      "type": "object",
+      "description": "De bronnen waarop de opleiding is gebaseerd (kwalificaties, gevalideerde Europese bronnen,…).",
+      "properties": {
+        "non-bk_ref_kader": {
+          "type": "string",
+          "example": "Polyvalent mecanicien personenwagens en lichte bedrijfsvoertuigen",
+          "description": "Verwijst naar een referentiekader dat geen beroepskwalificatie is."
+        },
+        "beroepskwalificatie": {
+          "type": "object",
+          "properties": {
+            "code-versie": {
+              "type": "string",
+              "example": "BK-0364-2",
+              "description": "Concatenatie van de code en de versie van de beroepskwalificatie."
+            },
+            "naam": {
+              "type": "string",
+              "example": "Monteur installatietechnieken",
+              "description": "Titel van de beroepskwalificatie"
+            },
+            "erkenningsdatum": {
+              "type": "string",
+              "format": "date",
+              "example": "2023-03-01 00:00",
+              "description": "Datum waarop de beroepskwalificatie werd erkend."
+            },
+            "inschalingsniveau": {
+              "type": "integer",
+              "example": 3,
+              "description": "In de Vlaamse kwalificatiestructuur zijn kwalificaties ondergebracht op 8 niveaus. Dat bevordert de transparantie en uitwisselbaarheid van kwalificaties in het opleidingslandschap, op de arbeidsmarkt en internationaal."
+            },
+            "bk_url": {
+              "type": "string",
+              "example": "https://overheid.vlaanderen.be",
+              "description": "Url waarmee de beroepskwalificatie op de VKS-website kan geraadpleegd worden"
+            }
+          }
+        },
+        "deelkwalificatie": {
+          "type": "object",
+          "properties": {
+            "code-versie": {
+              "type": "string",
+              "example": "BK-0364-2-DBK-01",
+              "description": "De code van de deelkwalificatie."
+            },
+            "naam": {
+              "type": "string",
+              "example": "Monteur centrale verwarmingsinstallaties",
+              "description": "De naam van de deelkwalificatie."
+            },
+            "parent_bk": {
+              "type": "object",
+              "properties": {
+                "code-versie": {
+                  "type": "string",
+                  "example": "BK-0364-2",
+                  "description": "De verwijzing naar de bijhorende beroepskwalificatie van deze deelkwalificaties. Concatenatie van de code en de versie van de beroepskwalificatie."
+                },
+                "naam": {
+                  "type": "string",
+                  "example": "Monteur installatietechnieken",
+                  "description": "De naam van de bijhorende beroepskwalificatie van deze deelkwalificaties."
+                },
+                "erkenningsdatum": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2023-03-01 00:00",
+                  "description": "De datum van erkenning van de bijhorende beroepskwalificatie van deze deelkwalificaties."
+                },
+                "inschalingsniveau": {
+                  "type": "string",
+                  "example": 3,
+                  "description": "Het inschalingsniveau van de bijhorende beroepskwalificatie van deze deelkwalificaties."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Toelatingsvoorwaarden": {
+      "description": "Collectie waarin de diverse soorten toelatingsvoorwaarden van verschillende types Opleidingstrajecten zijn samengebracht.",
+      "properties": {
+        "specifieke-bijzondere": {
+          "type": "array",
+          "description": "Van toepassing bij opleidingstrajecten Secundair Onderwijs",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Rijbewijs B"
+              }
+            }
+          }
+        },
+        "wettelijke_attesten": {
+          "type": "array",
+          "description": "Enkel van toepassing bij opleidingstrajecten Volwassenenonderwijs - beroepsopleiding",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Attest radioprotectie"
+              },
+              "regelgeving": {
+                "type": "string",
+                "example": "Koninklijk besluit van 20 juli 2001 houdende algemeen reglement op de bescherming van de bevolking, van de werknemers en het leefmilieu tegen het gevaar van de ioniserende stralingen"
+              }
+            }
+          }
+        },
+        "bijkomende_attesten": {
+          "type": "array",
+          "description": "Enkel van toepassing bij opleidingstrajecten Volwassenenonderwijs - beroepsopleiding",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "BA4/BA5-attest (behaald via werkgever)"
+              },
+              "regelgeving": {
+                "type": "string",
+                "example": null
+              }
+            }
+          }
+        },
+        "wettelijke_attesten_voor_bk": {
+          "type": "array",
+          "description": "Wettelijke attesten en voorwaarden om de beroepskwalificatie te behalen. Enkel van toepassing bij opleidingstrajecten Volwassenenonderwijs - beroepsopleiding.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Rijbewijs D"
+              },
+              "regelgeving": {
+                "type": "string",
+                "example": "KB van 23 maart 1998 betreffende het rijbewijs"
+              }
+            }
+          }
+        },
+        "wettelijke_attesten_na_bk": {
+          "type": "array",
+          "description": "Wettelijke attesten en voorwaarden na het behalen van de beroepskwalificatie. Enkel van toepassing bij opleidingstrajecten Volwassenenonderwijs - beroepsopleiding.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Basisopleiding slopen en verwijderen van asbest, met jaarlijkse bijscholing"
+              },
+              "regelgeving": {
+                "type": "string",
+                "example": "KB van 16 maart 2006 betreffende de bescherming van de werknemers tegen de risico's van blootstelling aan asbest"
+              }
+            }
+          }
+        },
+        "bijkomende_wettelijke_attesten": {
+          "type": "array",
+          "description": "Bijkomende wettelijke attesten en voorwaarden. Enkel van toepassing bij opleidingstrajecten Volwassenenonderwijs - beroepsopleiding.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Om de erkenning van vroedvrouw te behouden, moet de beroepsbeoefenaar permanente opleiding volgen"
+              },
+              "regelgeving": {
+                "type": "string",
+                "example": "Gecoördineerde wet van 10 mei 2015 betreffende de uitoefening van de gezondheidszorgberoepen  - hoofdstuk 5"
+              }
+            }
+          }
+        },
+        "instapvereiste": {
+          "type": "object",
+          "description": "Instapvereisten van toepassing bij opleidingen volwassenenonderwijs.",
+          "properties": {
+            "inhoud": {
+              "type": "string",
+              "example": "string"
+            }
+          }
+        }
+      }
+    },
+    "Samenhang": {
+      "type": "object",
+      "properties": {
+        "inhoud": {
+          "type": "string",
+          "example": "De opleiding Huishoudhulp zorg heeft inhoudelijk verwantschap met de opleiding Huishoudhulp dienstencheques (zelfde studiegebied), alsook met de opleidingen binnen het studiegebied Algemene personenzorg (Logistiek assistent in de zorg, Verzorgende en Zorgkundige). Drie modules zijn gemeenschappelijk voor de 5 opleidingen..."
+        },
+        "diagram_jpg": {
+          "type": "string",
+          "example": "stream van de afbeelding (jpg) van het samenhang diagram"
+        }
+      }
+    },
+    "ot_competenties": {
+      "type": "object",
+      "properties": {
+        "competentie_code": {
+          "type": "string",
+          "example": "otc1234567"
+        },
+        "naam": {
+          "type": "string",
+          "example": "Voert eenvoudige en complexe herstellingen en vervangingen uit..."
+        },
+        "beheersingsniveau": {
+          "type": "integer",
+          "format": "int32",
+          "example": 2
+        },
+        "toon_nr": {
+          "type": "integer",
+          "format": "int32",
+          "example": 1
+        },
+        "is_specifiek": {
+          "type": "string",
+          "example": true
+        },
+        "vaardigheden": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Gebruikt  meet-en diagnoseapparatuur"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1
+              }
+            }
+          }
+        },
+        "basiskennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Basiskennis van hydraulica"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1
+              }
+            }
+          }
+        },
+        "kennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Kennis van remsysteemtechnologie"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1
+              }
+            }
+          }
+        },
+        "grondige_kennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Grondige kennis van de ophanging van voertuigen"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "ot_kenniselementen": {
+      "type": "object",
+      "properties": {
+        "kennis_type": {
+          "type": "string",
+          "description": "In de opleidingstrajecten (duaal) BuSO OV3 typeert men elk kenniselement als algemeen of specifiek.",
+          "example": "specifieke kennis",
+          "enum": [
+            "algemene kennis",
+            "specifieke kennis"
+          ]
+        },
+        "inhoud": {
+          "type": "string",
+          "description": "De inhoudelijke omschrijving van het kenniselement",
+          "example": "Technische voorschriften en aanbevelingen in functie van de eigen werkzaamheden"
+        },
+        "toon_nr": {
+          "type": "integer",
+          "format": "int32",
+          "example": 3,
+          "description": "het volgnummer van elk kenniselement. Het bepaalt de volgorde van weergave wanneer men deze collectie kenniselementen oplijst in een document of op een website."
+        }
+      }
+    },
+    "ot_generieke_competenties": {
+      "type": "object",
+      "properties": {
+        "competentie_code": {
+          "type": "string",
+          "example": "otc1234567",
+          "description": "Unieke code in de trajectendatabank van de competentie."
+        },
+        "naam": {
+          "type": "string",
+          "example": "Voert eenvoudige en complexe herstellingen en vervangingen uit...",
+          "description": "De woordelijke omschrijving van de (specifieke en generieke) activiteit."
+        },
+        "toon_nr": {
+          "type": "integer",
+          "format": "int32",
+          "example": 1,
+          "description": "Volgnummer voor weergave van de competentie."
+        },
+        "vaardigheden": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Gebruikt  meet-en diagnoseapparatuur",
+                "description": "Beschrijving van de vaardigheid."
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1,
+                "description": "Volgnummer voor weergave van de vaardigheid"
+              }
+            }
+          }
+        },
+        "basiskennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Basiskennis van hydraulica",
+                "description": "De omschrijving van de verschillende elementen basiskennis die het OP bevat."
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1,
+                "description": "Volgnummer voor weergave van de basiskennis"
+              }
+            }
+          }
+        },
+        "kennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Kennis van remsysteemtechnologie",
+                "description": "Formulering van de kennis"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1,
+                "description": "Volgnummer voor weergave van de kennis"
+              }
+            }
+          }
+        },
+        "grondige_kennis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "inhoud": {
+                "type": "string",
+                "example": "Grondige kennis van de ophanging van voertuigen",
+                "description": "Formulering van de grondige kennis"
+              },
+              "toon_nr": {
+                "type": "integer",
+                "format": "int32",
+                "example": 1,
+                "description": "Volgnummer voor weergave van de grondige kennis"
+              }
+            }
+          }
+        }
+      }
+    },
+    "MetaContent": {
+      "type": "object",
+      "properties": {
+        "total_elements": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Dit is het totaal aantal resultaten dat de Opleidingstraject API GET request heeft gevonden die voldoen aan de filter parameters in de request.",
+          "example": 1
+        },
+        "total_pages": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Dit is het totaal aantal pagina’s waarin de resultaten kunnen worden opgevraagd.",
+          "example": 1
+        },
+        "pagenr": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Dit is het nummer van de huidige pagina van de resultaten in de response",
+          "example": 1
+        },
+        "number_of_elements": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Het aantal resultaten dat in deze pagina van de response is mee gegeven.",
+          "example": 1
+        },
+        "size": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Het aantal elementen dat in deze pagina van response resultaten kon worden meegegeven.",
+          "example": 20
+        },
+        "first": {
+          "type": "boolean",
+          "description": "Aanduiding of het eerste element op de huidige pagina staat. (true/false)",
+          "example": true
+        },
+        "last": {
+          "type": "boolean",
+          "description": "Aanduiding of het laatste element op de huidige pagina staat. (true/false)",
+          "example": true
+        }
+      },
+      "title": "MetaContent"
+    },
+    "ErrorAnnotatie": {
+      "type": "object",
+      "properties": {
+        "naam": {
+          "type": "string"
+        },
+        "waarde": {
+          "type": "string"
+        }
+      }
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "unieke identificator voor de error",
+          "example": 1
+        },
+        "code": {
+          "type": "string",
+          "description": "type error",
+          "example": "ONBEKENDE_WAARDE"
+        },
+        "bericht": {
+          "type": "string",
+          "description": "omschrijving van de error",
+          "example": "Attribuut ongeldig -> filter_hoofdtype"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorAnnotatie"
+          },
+          "example": [
+            {
+              "naam": "veld",
+              "waarde": "filter_hoofdtype"
+            },
+            {
+              "naam": "veldwaarde",
+              "waarde": "test"
+            },
+            {
+              "naam": "veldtype",
+              "waarde": "enum"
+            },
+            {
+              "naam": "toegelaten_waardes",
+              "waarde": "BUSO_OV3,DUAAL,LEREN_WERKEN,VOLWASSENENONDERWIJS"
+            }
+          ]
+        }
+      }
+    },
+    "ErrorList": {
+      "type": "object",
+      "properties": {
+        "foutmeldingen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorDetail"
+          }
+        }
+      }
+    }
+  }
+}

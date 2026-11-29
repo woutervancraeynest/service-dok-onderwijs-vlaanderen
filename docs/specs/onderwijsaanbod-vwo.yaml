@@ -1,0 +1,1899 @@
+---
+swagger: "2.0"
+info:
+  description: "Deze API is bedoeld voor wie informatie willen bekomen over het onderwijsaanbod\
+    \ in het Volwassenenonderwijs (VWO).  <br ><br >Het aanbod van het VWO bestaat\
+    \ uit drie onderverdelingen:  <ul>  <li>Basiseducatie (BE) biedt opleidingen aan\
+    \ voor volwassenen die de basisvaardigheden onvoldoende beheersen om volwaardig\
+    \ en zelfstandig te functioneren in de samenleving, in arbeidssituaties, of om\
+    \ een verdere opleiding te volgen. Deze opleidingen situeren zich op het niveau\
+    \ van basisonderwijs en eerste graad secundair onderwijs zoals Nederlands als\
+    \ tweede taal (NT2), opstap Frans en Engels, wiskunde, maatschappelijke oriëntatie\
+    \ en computerlessen. </li><li>Secundair volwassenenonderwijs (SVWO) biedt beroepsgerichte\
+    \ en algemene opleidingen aan voor volwassen. Opleidingen ASO3 uit het studiegebied\
+    \ Algemene vorming leiden tot het diploma secundair onderwijs. Andere opleidingen\
+    \ leiden tot een certificaat. Een hele reeks van deze opleidingen leiden in combinatie\
+    \ met het certificaat Aanvullende Algemene Vorming tot het diploma secundair onderwijs.\
+    \ </li><li>Erkennen van verworven competenties (EVC) maakt het mogelijk om competenties\
+    \ te laten herkennen en waarderen, waar ze ook verworven zijn (vrije tijd, werk\
+    \ …). Door succesvol een proef af te leggen kan iemand aantonen dat hij over de\
+    \ nodige competenties beschikt en verkrijgt hij een kwalificatie.</li></ul>"
+  version: "1.5.0"
+  title: "Onderwijsaanbod VWO"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/onderwijsaanbod_vwo/v1"
+tags:
+- name: "Opleiding"
+  description: "Opleidingen, opeleidingsvarianten en ingerichte opleidingsvarianten."
+- name: "Module"
+  description: "Modules, modulevarianten en ingerichte modulevarianten."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /opleiding:
+    get:
+      tags:
+      - "Opleiding"
+      summary: "Lijst met opleidingen VWO."
+      description: "Raadpleeg een lijst van opleidingen VWO, rekening houdend met\
+        \ optionele zoektermen en filters."
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op nummer van de instelling."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer van de instellingslocatie."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_code"
+        in: "query"
+        description: "Filteren op de module die tot het opleidingsprofiel van de opleiding\
+          \ behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_diplomagericht"
+        in: "query"
+        description: "Filteren op opleidingen die al dan niet diplomagericht zijn."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_opleiding_ingericht"
+        in: "query"
+        description: "Filteren op administratievegroepen die ingericht worden."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_opleiding_opleidingsgebied"
+        in: "query"
+        description: "Filteren op het opleidingsgebied van de opleiding."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_type"
+        in: "query"
+        description: "Filteren op het type van de opleiding."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "BE"
+          - "SVWO"
+          - "EX"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar administratieve groepen ook alle administratieve\
+          \ groepen in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op naam van de instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "zoek_opleiding_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op opleidingen enkel opleidingen tonen die sinds\
+          \ de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_opleiding_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van administratievegroep."
+        required: false
+        type: "string"
+        x-example: "Zweeds richtgraad 1"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstOpleidingen"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /opleiding/{opleidingscode}:
+    get:
+      tags:
+      - "Opleiding"
+      summary: "Detailfiche van een opleiding VWO."
+      description: "Raadpleeg detailgegevens van één opleiding volwassenenonderwijs\
+        \ op basis van een opleidingscode."
+      parameters:
+      - name: "opleidingscode"
+        in: "path"
+        description: "code van de opleiding"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 410
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Opleiding"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /opleidingsvariant:
+    get:
+      tags:
+      - "Opleiding"
+      summary: "Lijst met opleidingsvarianten VWO."
+      description: "Raadpleeg een lijst met opleidingsvarianten volwassenenonderwijs,\
+        \ rekening houdend met zoektermen en filters."
+      operationId: "findOpleidingsvariantUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_code"
+        in: "query"
+        description: "Filteren op de module die tot het opleidingsprofiel van de opleiding\
+          \ behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op opleiding waartoe de opleidingsvariant behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_diplomagericht"
+        in: "query"
+        description: "Filteren op opleidingen die al dan niet diplomagericht zijn."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_opleiding_opleidingsgebied"
+        in: "query"
+        description: "Filteren op het opleidingsgebied van de opleiding."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_type"
+        in: "query"
+        description: "Filteren op het type van de opleiding."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "BE"
+          - "SVWO"
+          - "EX"
+        collectionFormat: "csv"
+      - name: "filter_opleidingsvariant_ingericht"
+        in: "query"
+        description: "Filteren op opleidingsvarianten die ingericht worden."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_opleidingsvariant_inrichtbaar"
+        in: "query"
+        description: "Filteren op opleidingsvarianten die inrichtbaar zijn."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_opleidingsvariant_variant"
+        in: "query"
+        description: "Filteren op de variant die een opleidingsvariant is."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "VERKORT"
+          - "STANDAARD"
+          - "VERLENGD"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de opleidingsvarianten van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar opleidingsvarianten ook alle opleidingen\
+          \ in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op naam van de instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "zoek_opleidingsvariant_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op opleidingsvarianten enkel opleidingsvarianten\
+          \ tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_opleidingsvariant_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van opleidingsvariant."
+        required: false
+        type: "string"
+        x-example: "Zweeds richtgraad 1 verkort"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstOpleidingsvarianten"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /opleidingsvariant/{opleidingsvariantcode}:
+    get:
+      tags:
+      - "Opleiding"
+      summary: "Detailfiche van een opleidingsvariant VWO."
+      description: "Raadpleeg detailgegevens van één opleidingsvariant volwassenenonderwijs\
+        \ op basis van de opleidingsvariantcode."
+      operationId: "findOpleidingsvariantDetailUsingGET"
+      parameters:
+      - name: "opleidingsvariantcode"
+        in: "path"
+        description: "code van de opleidingsvariant"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 123456
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Opleidingsvariant"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /module:
+    get:
+      tags:
+      - "Module"
+      summary: "Lijst met modules VWO."
+      description: "Raadpleeg een lijst van modules volwassenenonderwijs, rekening\
+        \ houdend met optionele zoektermen en filters."
+      operationId: "findModuleUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_lesplaatscode"
+        in: "query"
+        description: "Filteren op lesplaatscode."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_ingericht"
+        in: "query"
+        description: "Filteren op modules die ingericht worden."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_module_studiebewijs"
+        in: "query"
+        description: "Filteren op het soort studiebewijs dat met de module behaald\
+          \ kan worden."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "ATTEST"
+          - "DEELATTEST"
+          - "DEELCERTIFICAAT"
+          - "INFORM_BEWIJS"
+        collectionFormat: "csv"
+      - name: "filter_module_type"
+        in: "query"
+        description: "Filteren op het soort module."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "GELETTERDHEID"
+          - "MAATWERK"
+          - "MINIMAAL"
+          - "OPEN"
+          - "PROEF"
+          - "STANDAARD"
+          - "UITBREIDING"
+          - "VERBREDING"
+          - "ZWEVEND"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op opleiding waarbinnen de module tot het opleidingsprofiel\
+          \ behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar modules ook alle modules in de nabije toekomst\
+          \ betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op de naam van een instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "zoek_module_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op modules enkel modules tonen die sinds de opgegeven\
+          \ datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_module_omschrijving"
+        in: "query"
+        description: "Zoeken op de omschrijving van de module."
+        required: false
+        type: "string"
+        x-example: "Zweeds Waystage B"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstModules"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /module/{modulecode}:
+    get:
+      tags:
+      - "Module"
+      summary: "Detailfiche van een module VWO."
+      description: "Raadpleeg detailgegevens van één module volwassenenonderwijs op\
+        \ basis van een modulecode."
+      operationId: "findModuleDetailUsingGET"
+      parameters:
+      - name: "modulecode"
+        in: "path"
+        description: "code van de module"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 1391
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Module"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /modulevariant:
+    get:
+      tags:
+      - "Module"
+      summary: "Lijst met modulevarianten VWO."
+      description: "Raadpleeg een lijst van modulevarianten volwassenenonderwijs,\
+        \ rekening houdend met optionele zoektermen en filters."
+      operationId: "findModuleVariantUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_lesplaatscode"
+        in: "query"
+        description: "Filteren op lesplaatscode."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_code"
+        in: "query"
+        description: "Filteren op module waartoe de modulevariant behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_studiebewijs"
+        in: "query"
+        description: "Filteren op het soort studiebewijs dat met de module behaald\
+          \ kan worden."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "ATTEST"
+          - "DEELATTEST"
+          - "DEELCERTIFICAAT"
+          - "INFORM_BEWIJS"
+        collectionFormat: "csv"
+      - name: "filter_module_type"
+        in: "query"
+        description: "Filteren op het soort module."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "GELETTERDHEID"
+          - "MAATWERK"
+          - "MINIMAAL"
+          - "OPEN"
+          - "PROEF"
+          - "STANDAARD"
+          - "UITBREIDING"
+          - "VERBREDING"
+          - "ZWEVEND"
+        collectionFormat: "csv"
+      - name: "filter_modulevariant_ingericht"
+        in: "query"
+        description: "Filteren op modulevarianten die ingericht worden."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_modulevariant_variant"
+        in: "query"
+        description: "Filteren op de variant die een modulevariant is."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "VERKORT"
+          - "STANDAARD"
+          - "VERLENGD"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op opleiding waarbinnen de module tot het opleidingsprofiel\
+          \ behoort."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar modulevarianten ook alle modulevarianten\
+          \ in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op de naam van een instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "zoek_module_omschrijving"
+        in: "query"
+        description: "Zoeken op de omschrijving van de module."
+        required: false
+        type: "string"
+        x-example: "Zweeds Waystage B"
+      - name: "zoek_modulevariant_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op modulevarianten enkel modulevarianten tonen\
+          \ die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstModulevarianten"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /modulevariant/{modulevariantcode}:
+    get:
+      tags:
+      - "Module"
+      summary: "Detailfiche van een modulevariant VWO."
+      description: "Raadpleeg detailgegevens van één modulevariant volwassenenonderwijs\
+        \ op basis van een modulevariantcode."
+      parameters:
+      - name: "modulevariantcode"
+        in: "path"
+        description: "code van de modulevariant"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 123456
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Modulevariant"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingerichtemodulevariant:
+    get:
+      tags:
+      - "Module"
+      summary: "Lijst met ingerichte modulevarianten."
+      description: "Raadpleeg een lijst ingerichte modulevarianten per schooljaar."
+      operationId: "findIngerichteModuleVariantUsingGET"
+      parameters:
+      - name: "filter_afgelast"
+        in: "query"
+        description: "Filteren op ingerichte modulevarianten die al dan niet afgelast\
+          \ zijn."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_afstandsonderwijs"
+        in: "query"
+        description: "Filteren op ingerichte modulevarianten die al dan niet via afstandsonderwijs\
+          \ worden gegeven."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_duaal"
+        in: "query"
+        description: "Filteren op ingerichte modulevarianten die al dan niet een werkplekcomponent\
+          \ hebben."
+        required: false
+        type: "boolean"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_lesplaatscode"
+        in: "query"
+        description: "Filteren op de lesplaatscode van de instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op het vestigingsnummer van de instellingslocatie"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_module_code"
+        in: "query"
+        description: "Filteren op de code van de module."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_modulevariant_code"
+        in: "query"
+        description: "Filteren op de code van de modulevariant "
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar waarin de modulevariant wordt ingericht.\
+          \ Indien er geen schooljaar gespecifieerd wordt, worden de ingerichte modulevarianten\
+          \ van het standaard schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op ingerichte modulevarianten enkel ingerichte\
+          \ modulevarianten tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichteModulevarianten"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingerichteopleidingsvariant:
+    get:
+      tags:
+      - "Opleiding"
+      summary: "Lijst met ingerichte opleidingsvarianten."
+      description: "Raadpleeg een lijst ingerichte opleidingsvarianten (IOV) per schooljaar.\
+        \ Wanneer er geen schooljaar gespecifieerd wordt, worden enkel de IOV's  van\
+        \ het standaard schooljaar getoond."
+      operationId: "findIngerichteOpleidingsvariantUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op het instellingsnummer van de instelling"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op het vestigingsnummer waar de opleidingsvariant ingericht\
+          \ wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op de code van de opleiding."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleidingsvariant_code"
+        in: "query"
+        description: "Filteren op de code van de opleidingsvariant die ingericht wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar waarin de opleidingsvariant wordt\
+          \ ingericht. Indien er geen schooljaar gespecifieerd wordt, worden de IOV's\
+          \ van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op ingerichte opleidingsvarianten enkel ingerichte\
+          \ opleidingsvarianten tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichteOpleidingsvarianten"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /maxschooljaar:
+    get:
+      tags:
+      - "Overige"
+      summary: "Het maximale schooljaar."
+      description: "Raadpleeg het maximale schooljaar waarvoor het onderwijsaanbod\
+        \ beschikbaar is. Ingericht onderwijsaanbod kan je maximaal tot en met het\
+        \ eerstvolgende schooljaar raadplegen. \nEen schooljaar loopt van 1 september\
+        \ tot en met 31 augustus. De waarde van het schooljaar is steeds het eerste\
+        \ kalenderjaar van dat schooljaar. Schooljaar 2021-2022 stellen we dus voor\
+        \ als 2021.\n"
+      operationId: "raadpleegMaxschooljaarUsingGET"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /opleidingsprofiel:
+    get:
+      tags:
+      - "Opleiding"
+      - "Module"
+      summary: "Raadpleeg een lijst van alle mogelijke combinaties van modulevarianten\
+        \ in opleidingsvarianten, gebaseerd op het opleidingsprofiel."
+      description: "Raadpleeg een lijst van alle mogelijke combinaties van modulevarianten\
+        \ in opleidingsvarianten."
+      parameters:
+      - name: "filter_modulevariant_code"
+        in: "query"
+        description: "Filteren op de code van de modulevariant"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleidingsvariant_code"
+        in: "query"
+        description: "Filteren op de code van de opleidingsvariant"
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar opleidingsprofiel ook alle opleidingsprofielen\
+          \ in de nabije toekomst betrekken"
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstOpleidingsprofiel"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /standaardschooljaar:
+    get:
+      tags:
+      - "Overige"
+      summary: "Het standaard schooljaar."
+      description: "Raadpleeg het standaard schooljaar waarvoor het onderwijsaanbod\
+        \ getoond wordt. \nTot en met 30 juni is het standaard schooljaar gelijk aan\
+        \ het huidige schooljaar. Vanaf 1 juli is het standaard schooljaar het eerstvolgende\
+        \ schooljaar. \nEen schooljaar loopt van 1 september tot en met 31 augustus.\
+        \ De waarde van het schooljaar is steeds het eerste kalenderjaar van dat schooljaar.\
+        \ Schooljaar 2021-2022 stellen we dus voor als 2021. \n"
+      operationId: "raadpleegStandaardschooljaarUsingGET"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  Opleiding:
+    type: "object"
+    properties:
+      opleiding_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-04-01"
+        description: "Datum vanaf wanneer de opleiding ingericht kan worden."
+      opleiding_beroepskwalificatie:
+        description: "Beroepskwalificatie die je verwerft wanneer je de opleiding\
+          \ voltooit."
+        $ref: "#/definitions/Beroepskwalificatie"
+      opleiding_code:
+        type: "integer"
+        format: "int32"
+        example: 410
+        description: "Code van de opleiding"
+      opleiding_code_inhoudelijk:
+        type: "string"
+        example: "AO TA 001 - Zwe"
+        description: "Inhoudelijke code van de opleiding."
+      opleiding_code_trajectendatabank:
+        type: "string"
+        description: "Code van de opleiding in de trajectendatabank"
+      opleiding_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de opleiding voor het laatst gewijzigd\
+          \ werden."
+      opleiding_diplomagericht:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of het voltooien van deze opleiding in combinatie\
+          \ met het voltooien van de opleiding Algemene Aanvullende Vorming (AAV)\
+          \ recht geeft op het diploma Secundair Onderwijs. Enkel bepaalde opleidingen\
+          \ van het SVWO zijn diplomagericht."
+      opleiding_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de opleiding ingericht kan worden."
+      opleiding_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de opleiding al dan niet ingericht wordt tijdens\
+          \ het schooljaar. Een opleiding is ingericht als minstens één opleidingsvariant\
+          \ van de opleiding ingericht wordt."
+      opleiding_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1"
+        description: "Omschrijving van de opleiding."
+      opleiding_opleidingsgebied:
+        description: "Een opleidingsgebied is een indeling van de opleidingen volgens\
+          \ gelijkaardige inhoud."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleiding_studiebewijs:
+        description: "Het studiebewijs dat een cursist behaalt wanneer die slaagt\
+          \ voor de opleiding."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleiding_type:
+        description: "Een opleidingstype is een indeling van de opleidingen VWO in\
+          \ SVWO, BE en EX."
+        $ref: "#/definitions/CodeOmschrijving"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+    title: "Opleiding"
+  Opleidingsvariant:
+    type: "object"
+    properties:
+      opleiding_begindatum:
+        type: "string"
+        format: "date"
+        description: "Datum vanaf wanneer de opleiding ingericht kan worden."
+      opleiding_beroepskwalificatie:
+        description: "Beroepskwalificatie die je verwerft wanneer je de opleiding\
+          \ voltooit."
+        $ref: "#/definitions/Beroepskwalificatie"
+      opleiding_code:
+        type: "integer"
+        format: "int32"
+        example: 410
+        description: "Code van de opleiding"
+      opleiding_code_inhoudelijk:
+        type: "string"
+        example: "AO TA 001 - Zwe"
+        description: "Inhoudelijke code van de opleiding."
+      opleiding_code_trajectendatabank:
+        type: "string"
+        description: "Code van de opleiding in de trajectendatabank"
+      opleiding_diplomagericht:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of het voltooien van deze opleiding in combinatie\
+          \ met het voltooien van de opleiding Algemene Aanvullende Vorming (AAV)\
+          \ recht geeft op het diploma Secundair Onderwijs. Enkel bepaalde opleidingen\
+          \ van het SVWO zijn diplomagericht."
+      opleiding_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de opleiding ingericht kan worden."
+      opleiding_hoofdstructuur:
+        description: "Hoofdstructuur waartoe de opleidingsvariant behoort."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleiding_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1"
+        description: "Omschrijving van de opleiding."
+      opleiding_opleidingsgebied:
+        description: "Een opleidingsgebied is een indeling van de opleidingen volgens\
+          \ gelijkaardige inhoud."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleiding_studiebewijs:
+        description: "Het studiebewijs dat een cursist behaalt wanneer die slaagt\
+          \ voor de opleiding."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleiding_type:
+        description: "Een opleidingstype is een indeling van de opleidingen VWO in\
+          \ SVWO, BE en EX."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleidingsvariant_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-04-01"
+        description: "Datum vanaf wanneer de opleidingsvariant ingericht kan worden."
+      opleidingsvariant_code:
+        type: "integer"
+        format: "int32"
+        example: 656
+        description: "Code van de opleidingsvariant"
+      opleidingsvariant_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de opleidingsvariant voor het\
+          \ laatst gewijzigd werden."
+      opleidingsvariant_duaal_mogelijk:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of de opleidingsvariant als duale opleiding kan ingericht\
+          \ worden door een instelling"
+      opleidingsvariant_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de opleidingsvariant ingericht kan worden."
+      opleidingsvariant_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of opleidingsvariant ingericht wordt tijdens het\
+          \ schooljaar. Een opleidingsvariant is ingericht indien minstens één centrum\
+          \ deze opleidingsvariant inricht."
+      opleidingsvariant_inrichtbaar:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de opleidingsvariant inrichtbaar is. Sommige opleidingsvarianten\
+          \ bestaan enkel om bepaalde studiebewijzen te kunnen uitreiken, niet om\
+          \ cursisten in in te schrijven."
+      opleidingsvariant_lestijden:
+        type: "integer"
+        format: "int32"
+        example: 140
+        description: "Het aantal lestijden van de opleidingsvariant."
+      opleidingsvariant_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1 verkort"
+        description: "Omschrijving van de opleidingsvariant"
+      opleidingsvariant_percentage_werkplekleren_duaal:
+        type: "number"
+        example: 60
+        description: "Het minimale percentage van de werkplekcomponent binnen de opleiding.\
+          \ Dit kenmerk is enkel van toepassing op opleidingsvarianten waarvoor duaal\
+          \ leren mogelijk is."
+      opleidingsvariant_variant:
+        description: "Aanduiding of het om een verkorte, standaard of verlengde variant\
+          \ van de opleidingsvariant gaat."
+        $ref: "#/definitions/CodeOmschrijving"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+    title: "Opleidingsvariant"
+  IngerichteOpleidingsvariant:
+    type: "object"
+    properties:
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "2015-09-01"
+        description: "Datum vanaf wanneer de opleidingsvariant wordt ingericht."
+      datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de ingerichte opleidingsvariant\
+          \ voor het laatst gewijzigd werden."
+      duaal:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of de ingerichte opleidingsvariant al dan niet duaal\
+          \ georganiseerd wordt."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-31-08"
+        description: "Datum tot  wanneer de opleidingsvariant wordt ingericht."
+      instelling_naam:
+        type: "string"
+        example: "CVO CLT"
+        description: "Naam van de instelling"
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 32888
+        description: "Nummer van de instelling"
+      instellingslocatie_gebied:
+        type: "string"
+        example: "Leuven"
+        description: "Gebied van de vestigingsplaats waar de opleidingsvariant wordt\
+          \ ingericht."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 382
+        description: "Nummer van de vestigingsplaats waar de opleidingsvariant wordt\
+          \ ingericht"
+      opleiding_code:
+        type: "integer"
+        format: "int32"
+        example: 410
+        description: "Code van de opleiding waar de opleidingsvariant toe behoort."
+      opleiding_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1"
+        description: "Omschrijving van de opleiding waar de opleidingsvariant toe\
+          \ behoort."
+      opleidingsvariant_code:
+        type: "integer"
+        format: "int32"
+        example: 656
+        description: "Code van de opleidingsvariant"
+      opleidingsvariant_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1 verkort"
+        description: "Omschrijving van de opleidingsvariant"
+    title: "Ingerichte opleidingsvariant"
+  Module:
+    type: "object"
+    properties:
+      module_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-04-01"
+        description: "Datum vanaf wanneer de module ingericht kan worden."
+      module_code:
+        type: "integer"
+        format: "int32"
+        example: 1391
+        description: "Code van de module."
+      module_code_inhoudelijk:
+        type: "string"
+        example: "M TA 002 B - Zwe"
+        description: "Inhoudelijke code van de module."
+      module_code_trajectendatabank:
+        type: "string"
+        description: "Code van de module in de trajectendatabank."
+      module_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de module voor het laatst gewijzigd\
+          \ werden."
+      module_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de module ingericht kan worden."
+      module_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de module al dan niet ingericht wordt tijdens\
+          \ het schooljaar. Een module is ingericht als minstens één modulevariant\
+          \ van de module ingericht wordt."
+      module_omschrijving:
+        type: "string"
+        example: "Zweeds Waystage B"
+        description: "Omschrijving van de module."
+      module_studiebewijs:
+        description: "Het studiebewijs dat een cursist behaalt wanneer die slaagt\
+          \ voor de module."
+        $ref: "#/definitions/CodeOmschrijving"
+      module_type:
+        description: "Het moduletype of soort module."
+        $ref: "#/definitions/CodeOmschrijving"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+    title: "Module"
+  Modulevariant:
+    type: "object"
+    properties:
+      module_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-04-01"
+        description: "Datum vanaf wanneer de module ingericht kan worden."
+      module_code:
+        type: "integer"
+        format: "int32"
+        example: 1391
+        description: "Code van de module."
+      module_code_inhoudelijk:
+        type: "string"
+        example: "M TA 002 B - Zwe"
+        description: "Inhoudelijke code van de module."
+      module_code_trajectendatabank:
+        type: "string"
+        description: "Code van de module in de trajectendatabank."
+      module_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de module ingericht kan worden."
+      module_omschrijving:
+        type: "string"
+        example: "Zweeds Waystage B"
+        description: "Omschrijving van de module."
+      module_studiebewijs:
+        description: "Het studiebewijs dat een cursist behaalt wanneer die slaagt\
+          \ voor de module."
+        $ref: "#/definitions/CodeOmschrijving"
+      module_type:
+        description: "Het moduletype of soort module."
+        $ref: "#/definitions/CodeOmschrijving"
+      modulevariant_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-04-01"
+        description: "Datum vanaf wanneer de modulevariant ingericht kan worden."
+      modulevariant_code:
+        type: "integer"
+        format: "int32"
+        example: 4215
+        description: "Code van de modulevariant"
+      modulevariant_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de modulevariant voor het laatst\
+          \ gewijzigd werden."
+      modulevariant_einddatum:
+        type: "string"
+        format: "date"
+        example: "2020-08-31"
+        description: "Datum tot wanneer de modulevariant ingericht kan worden."
+      modulevariant_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de modulevariant al dan niet ingericht wordt tijdens\
+          \ het schooljaar."
+      modulevariant_lestijden_inschrijvingsgeld:
+        type: "integer"
+        format: "int32"
+        example: 35
+        description: "Het aantal lestijden dat gebruikt wordt om het inschrijvingsgeld\
+          \ te berekenen."
+      modulevariant_lestijden_organisatie:
+        type: "integer"
+        format: "int32"
+        example: 35
+        description: "Het aantal lestijden dat georganiseerd moet worden voor de modulevariant."
+      modulevariant_variant:
+        description: "Aanduiding of het om een verkorte, standaard of verlengde variant\
+          \ van de module gaat."
+        $ref: "#/definitions/CodeOmschrijving"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+    title: "Modulevariant"
+  IngerichteModulevariant:
+    type: "object"
+    properties:
+      afgelast:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of de ingerichte modulevariant al dan niet afgelast\
+          \ is."
+      afstandsonderwijs:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of de ingerichte modulevariant gedeeltelijk of geheel\
+          \ via afstandsonderwijs wordt gegeven."
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "2021-09-28"
+        description: "Datum vanaf wanneer de modulevariant wordt ingericht"
+      commerciele_naam:
+        type: "string"
+        example: "Zweeds voor beginners"
+        description: "De commerciële naam waaronder de instelling een ingerichte modulevariant\
+          \ aanbiedt."
+      cursus_code:
+        type: "string"
+        example: "14ZWE011A"
+        description: "Code van de ingerichte modulevariant die uniek is binnen de\
+          \ instelling"
+      datum_afgelast:
+        type: "string"
+        format: "date"
+        description: "Datum waarop de ingerichte modulevariant afgelast wordt."
+      datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de ingerichte modulevariant voor\
+          \ het laatst gewijzigd werden."
+      duaal:
+        type: "boolean"
+        example: false
+        description: "Aanduiding of de ingerichte modulevariant al dan niet over een\
+          \ duale werkplekcomponent beschikt."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2022-06-04"
+        description: "Datum tot  wanneer de modulevariant wordt ingericht."
+      gesloten_aanbod:
+        type: "boolean"
+        example: false
+        description: "Deze ingerichte modulevariant wordt voor een gesloten groep\
+          \ van deelnemers ingericht. Je kan je hiervoor niet inschrijven."
+      instelling_naam:
+        type: "string"
+        example: "CVO CLT"
+        description: "Naam van de instelling "
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 32888
+        description: "Nummer van de instelling "
+      instellingslocatie_gebied:
+        type: "string"
+        example: "Leuven"
+        description: "Gebied van de vestigingsplaats "
+      instellingslocatie_lesplaatscode:
+        type: "string"
+        example: 4019
+        description: "Code van de lesplaats waar de modulevariant wordt ingericht"
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 382
+        description: "Nummer van de vestigingsplaats"
+      kostprijs_cursusmateriaal:
+        type: "integer"
+        format: "int32"
+        example: 20
+        description: "Kostprijs in euro van het cursusmateriaal dat je voor deze ingerichte\
+          \ modulevariant bij de instelling aankoopt."
+      lestijden_afstandsonderwijs:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden afstandsonderwijs"
+      lestijden_arbeidsdeelname:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden arbeidsdeelname"
+      lestijden_avond:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden 's avonds"
+      lestijden_dinsdag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op dinsdag"
+      lestijden_donderdag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op donderdag"
+      lestijden_duaal:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden duaal"
+      lestijden_maandag:
+        type: "integer"
+        format: "int32"
+        description: "Aantal lestijden op maandag"
+      lestijden_namiddag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden in de namiddag"
+      lestijden_voormiddag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden in de voormiddag"
+      lestijden_vrijdag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op vrijdag"
+      lestijden_woensdag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op woensdag"
+      lestijden_zaterdag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op zaterdag"
+      lestijden_zondag:
+        type: "integer"
+        format: "int32"
+        example: 4
+        description: "Aantal lestijden op zondag"
+      module_code:
+        type: "integer"
+        format: "int32"
+        example: 1355
+        description: "Code van de module waar de modulevariant toe behoort."
+      module_omschrijving:
+        type: "string"
+        example: "Zweeds Breaktrough A"
+        description: "Omschrijving van de module waar de modulevariant toe behoort."
+      modulevariant_code:
+        type: "integer"
+        format: "int32"
+        example: 4204
+        description: "Code van de modulevariant"
+      modulevariant_variant:
+        description: "Aanduiding of het om een verkorte, standaard of verlengde variant\
+          \ van de module gaat."
+        $ref: "#/definitions/CodeOmschrijving"
+      registratiemoment:
+        type: "string"
+        format: "date"
+        example: "2021-12-07"
+        description: "Datum waarop een derde van het minimum aantal lestijden van\
+          \ de module voorbij is."
+      website:
+        type: "string"
+        example: "www.clt.be/zweeds-vor-beginners"
+        description: "Webpagina van de instelling over deze ingerichte modulevariant."
+    title: "Ingerichte modulevariant"
+  OpleidingsprofielDetail:
+    type: "object"
+    properties:
+      module_omschrijving:
+        type: "string"
+        example: "Zweeds Breakthrough A"
+        description: "Omschrijving van de module."
+      modulevariant_code:
+        type: "integer"
+        format: "int32"
+        example: 4204
+        description: "Code van de modulevariant"
+      modulevariant_variant:
+        description: "Aanduiding of het om een verkorte, standaard of verlengde variant\
+          \ van de module gaat."
+        $ref: "#/definitions/CodeOmschrijving"
+      opleidingsvariant_code:
+        type: "integer"
+        format: "int32"
+        example: 655
+        description: "Code van de opleidingsvariant"
+      opleidingsvariant_omschrijving:
+        type: "string"
+        example: "Zweeds richtgraad 1 standaard"
+        description: "Omschrijving van de opleidingsvariant"
+    title: "Opleidingsprofiel"
+  Beroepskwalificatie:
+    type: "object"
+    properties:
+      titel:
+        type: "string"
+        example: "IJsbereider"
+        description: "Titel van de beroepskwalificatie."
+      versie_nr_lang:
+        type: "string"
+        example: "BK-0022-1"
+        description: "Het nummer van de beroepskwalificatie in combinatie met het\
+          \ versienummer. Dit is de unieke identificatie van een beroepskwalificatie."
+    title: "Beroepskwalificatie"
+    description: "Beroepskwalificatie die je verwerft wanneer je de opleiding voltooit."
+  LijstOpleidingen:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Opleiding"
+    title: "Lijst opleidingen"
+  LijstOpleidingsvarianten:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Opleidingsvariant"
+    title: "Lijst Opleidingsvarianten"
+  LijstIngerichteOpleidingsvarianten:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichteOpleidingsvariant"
+    title: "Lijst ingerichte opleidingsvarianten"
+  LijstModules:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Module"
+    title: "Lijst modules"
+  LijstModulevarianten:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Modulevariant"
+    title: "Lijst modulevarianten"
+  LijstIngerichteModulevarianten:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichteModulevariant"
+    title: "Lijst ingerichte modulevarianten"
+  LijstOpleidingsprofiel:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/OpleidingsprofielDetail"
+    title: "Lijst Opleidingsprofiel"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+    title: "MetaContent"
+  Schooljaar:
+    type: "object"
+    properties:
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2021
+        description: "Schooljaar"
+    title: "Schooljaar"
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"
+  Links:
+    type: "object"
+    properties:
+      link:
+        type: "array"
+        items:
+          type: "object"
+    title: "Links"

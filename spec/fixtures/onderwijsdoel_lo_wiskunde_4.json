@@ -1,0 +1,334 @@
+{
+"@context":[
+{
+"onderwijsdoelen":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/"
+}
+,{
+"hydra":"http:\/\/www.w3.org\/ns\/hydra\/core#"
+}
+]
+,"gegevens":{
+"@type":"hydra:Collection"
+,"laatste_verversdatum":"2026-10-08T13:42:20Z"
+,"member":[
+{
+"@id":93164
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.1"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen paraat de splitsingen tot en met 10 [F].\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+,{
+"@id":93165
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.2"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen de waarde van een cijfer in getallen tot en met 10 000 aan de hand van zijn positie in het plaatswaardesysteem [I].\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+,{
+"@id":93166
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.3"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen het verband tussen telwoorden tot en met 10 000, getalnotatie en aantal [I].\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+,{
+"@id":93167
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.4"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen een getal als aanduiding voor een aantal, rangorde en code [I].\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+,{
+"@id":93168
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.5"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen de kenmerken van deelbaarheid van [I\/F]:\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"uitbreiding_op_doelzin":"\u003Cul\u003E\u003Cli\u003E2, 5;\u003C\/li\u003E\u003Cli\u003E10, 100 en 1 000.\u003C\/li\u003E\u003C\/ul\u003E"
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+,{
+"@id":93407
+,"@type":"onderwijsdoelen:onderwijsdoel.jsonld"
+,"code":"2.1.6"
+,"omschrijving":"\u003Cp\u003EDe leerlingen kennen de volgende begrippen en wiskundige notaties [F]:\u003C\/p\u003E"
+,"attitude":0
+,"optioneel":false
+,"uitbreiding_op_doelzin":"\u003Cul\u003E\u003Cli\u003EE, T, H, D, TD;\u003C\/li\u003E\u003Cli\u003E=, \u2260, \u0026lt;, \u0026gt;, \u2264, \u2265 (tussen getallen);\u003C\/li\u003E\u003Cli\u003Ehet cijfer (de symbolen 0 tot en met 9), het getal (\u00E9\u00E9n- of meercijferig);\u003C\/li\u003E\u003Cli\u003Ehet aantal, de rangorde;\u003C\/li\u003E\u003Cli\u003Ede getallenas, afronden;\u003C\/li\u003E\u003Cli\u003Edeelbaar, de deler, de rest, het veelvoud, even en oneven.\u003C\/li\u003E\u003C\/ul\u003E"
+,"onderwijsdoel_type":"Te bereiken minimumdoelen op populatieniveau"
+,"geldigheid":{
+"type":"Geldig"
+,"geldig_van_dt":"2025-09-01T00:00:00Z"
+,"publicatie_dt":"2025-07-17T10:19:15Z"
+}
+,"onderwijsdoelenset":{
+"onderwijsdoelenset_id":3406
+,"onderwijsdoelenset":"Lager Onderwijs 4de leerjaar -  Wiskunde - Te bereiken minimumdoelen op populatieniveau"
+,"korte_naam":"Wiskunde"
+,"heeft_uitgangspunten":true
+,"uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6637"
+,"versie":"2.0"
+,"vakdiscipline":{
+"korte_naam":"Wiskunde"
+,"naam":"Wiskunde"
+,"nr":"d2"
+}
+,"onderwijsstructuur":{
+"onderwijsniveau":"Basisonderwijs"
+,"onderwijs_subniveau":"Lager Onderwijs"
+,"leerjaar":"4de leerjaar"
+,"heeft_algemene_uitgangspunten":true
+,"algemene_uitgangspunten":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/uitgangspunten\/6611"
+}
+}
+,"titels":{
+"1":{
+"titel":"Getallenkennis"
+,"ordeningskader":{
+"type":"onderwerp"
+}
+}
+,"2":{
+"titel":"Natuurlijke getallen"
+,"ordeningskader":{
+"type":"subthema"
+}
+}
+}
+}
+]
+,"totalItems":122
+,"paginatie":{
+"@id":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?bo_onderwijs_subniveau=Lager Onderwijs\u0026leerjaar=4de leerjaar\u0026onderwijsniveau=Basisonderwijs\u0026paginanr=1\u0026rijen_per_pagina=6\u0026vakdiscipline=Wiskunde\u0026versie=2.0"
+,"@type":"PartialCollectionView"
+,"first":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?bo_onderwijs_subniveau=Lager Onderwijs\u0026leerjaar=4de leerjaar\u0026onderwijsniveau=Basisonderwijs\u0026paginanr=1\u0026rijen_per_pagina=6\u0026vakdiscipline=Wiskunde\u0026versie=2.0"
+,"previous":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?bo_onderwijs_subniveau=Lager Onderwijs\u0026leerjaar=4de leerjaar\u0026onderwijsniveau=Basisonderwijs\u0026paginanr=1\u0026rijen_per_pagina=6\u0026vakdiscipline=Wiskunde\u0026versie=2.0"
+,"last":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?bo_onderwijs_subniveau=Lager Onderwijs\u0026leerjaar=4de leerjaar\u0026onderwijsniveau=Basisonderwijs\u0026paginanr=21\u0026rijen_per_pagina=6\u0026vakdiscipline=Wiskunde\u0026versie=2.0"
+,"next":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?bo_onderwijs_subniveau=Lager Onderwijs\u0026leerjaar=4de leerjaar\u0026onderwijsniveau=Basisonderwijs\u0026paginanr=2\u0026rijen_per_pagina=6\u0026vakdiscipline=Wiskunde\u0026versie=2.0"
+}
+}
+,"parameters":{
+"@type":"hydra:IriTemplate"
+,"template":"https:\/\/onderwijs.api.vlaanderen.be\/onderwijsdoelen\/onderwijsdoel?paginanr={?paginanr}\u0026rijen_per_pagina={?rijen_per_pagina}"
+,"variableRepresentation":"BasicRepresentation"
+,"mapping":[
+{
+"@type":"hydra:IriTemplateMapping"
+,"variable":"paginanr"
+,"property":"xsd:integer"
+,"required":"false"
+}
+,{
+"@type":"hydra:IriTemplateMapping"
+,"variable":"rijen_per_pagina"
+,"property":"xsd:integer"
+,"required":"false"
+}
+]
+}
+}

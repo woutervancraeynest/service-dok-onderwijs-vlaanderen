@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+# Calls a tool in-process against the live API with the key from .env.test.
+# Usage: script/live_call TOOL '{"param":"value"}' [max_chars]
+require "json"
+require_relative "../app"
+
+env_file = File.join(__dir__, "..", ".env.test")
+key = File.exist?(env_file) && File.read(env_file)[/^ONDERWIJS_API_KEY=(.+)$/, 1]&.strip
+abort "Set ONDERWIJS_API_KEY in .env.test" if key.nil? || key.empty?
+
+tool, params_json, max_chars = ARGV
+handler = DokService::TOOLS[tool] || abort("Unknown tool #{tool.inspect}; tools: #{DokService::TOOLS.keys.join(', ')}")
+params = params_json ? JSON.parse(params_json) : {}
+
+started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+result = handler.call(params: params, context: { "configuration" => { "api_key" => key } })
+elapsed = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000).round
+output = JSON.pretty_generate(result).gsub(key, "[KEY]")
+
+warn "#{tool}: #{elapsed}ms, #{output.bytesize} bytes"
+puts max_chars ? output[0, max_chars.to_i] : output

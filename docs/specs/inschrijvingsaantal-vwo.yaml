@@ -1,0 +1,436 @@
+---
+swagger: "2.0"
+info:
+  description: "<p>Met deze Inschrijvingsaantal VWO API kan je informatie opvragen\
+    \ over de inschrijvingsaantallen in het volwassenenonderwijs (VWO).</p>\n<b>Periode</b>\n\
+    <p>De aantallen zijn weergegeven per schooljaar. In het volwassenenonderwijs loopt\
+    \ een schooljaar van 1 september tot en met 31 augustus van het daaropvolgende\
+    \ jaar.</p>\n<b>Welke inschrijvingen</b>\n<p>Het volwassenenonderwijs is modulair\
+    \ samengesteld. Dit wil zeggen dat cursisten losse modules van opleidingen kunnen\
+    \ volgen, en zich dus ook per module inschrijven. Een cursist schrijft zich in\
+    \ voor een module binnen een bepaalde opleiding en opleidingsgebied in een specifiek\
+    \ CVO in een bepaalde lesplaats. Dit geldt als één inschrijving.</p>\n<p>Om het\
+    \ aantal cursisten in een opleiding te bepalen, kijken we naar het aantal unieke\
+    \ inschrijvingen. Deze API bevat enerzijds het aantal unieke inschrijvingen per\
+    \ opleiding in het secundair volwassenenonderwijs. Een cursist die in de loop\
+    \ van een schooljaar verschillende inschrijvingen heeft in dezelfde opleiding,\
+    \ is slechts eenmaal geteld. Een cursist die in de loop van het schooljaar in\
+    \ verschillende opleidingen is ingeschreven, is één keer geteld per opleiding.\
+    \ Daarom gebruiken we de term ‘unieke inschrijvingen in een opleiding’. Dit wordt\
+    \ ingericht in een centrum voor volwassenenonderwijs (CVO). De API bevat ook het\
+    \ aantal unieke inschrijvingen in de basiseducatie. Dit wordt ingericht in een\
+    \ centrum voor basiseducatie (CBE).</p>\n"
+  version: "1.1.0"
+  title: "Inschrijvingsaantal VWO"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://overheid.vlaanderen.be/modellicentie-gratis-hergebruik"
+externalDocs:
+  description: "Lees meer over de Instellingsgegevens API's"
+  url: "https://onderwijs-vlaanderen-portaalov.apigee.io/api-documentatie/instellingsgegevens"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/inschrijvingsaantal_vwo/v1"
+tags:
+- name: "Inschijvingsaantal VWO"
+  description: "Operaties om informatie over inschrijvingsaantallen vwo op te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /inschrijvingsaantal:
+    get:
+      tags:
+      - "Inschijvingsaantal VWO"
+      summary: "Lijst met inschrijvingsaantallen so."
+      description: "Raadpleeg een lijst met inschrijvingsaantallen per ingerichte\
+        \ administratieve groep, rekening houdend met zoektermen en filters."
+      operationId: "findInschrijvingsaantalVwoUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_opleiding_code"
+        in: "query"
+        description: "Filteren op code van de opleiding"
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op schooljaar waarvoor de inschrijvingen gelden. Indien\
+          \ er geen schooljaar gespecifieerd wordt, worden enkel gegevens van het\
+          \ laatste schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalVwo"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /inschrijvingsaantalperinstelling:
+    get:
+      tags:
+      - "Inschijvingsaantal VWO"
+      summary: "Lijst met inschrijvingsaantallen vwo per instelling."
+      description: "Raadpleeg een lijst met inschrijvingsaantallen vwo per instelling,\
+        \ rekening houdend met zoektermen en filters."
+      operationId: "findInschrijvingsaantalVwoPerInstellingUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op schooljaar waarvoor de inschrijvingen gelden. Indien\
+          \ er geen schooljaar gespecifieerd wordt, worden enkel gegevens van het\
+          \ laatste schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalPerInstellingVwo"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /schooljaar:
+    get:
+      tags:
+      - "Inschijvingsaantal VWO"
+      summary: "Lijst van schooljaren die voldoen aan de criteria."
+      description: "Raadpleeg een lijst van schooljaren"
+      operationId: "findSchooljaarUsingGET"
+      parameters:
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  AantalInschrijvingenVwo:
+    type: "object"
+    properties:
+      geslacht_onbekend:
+        type: "integer"
+        format: "int32"
+        example: 1
+        description: "Aantal inschrijvingen van cursisten met een onbekend geslacht."
+      man:
+        type: "integer"
+        format: "int32"
+        example: 41
+        description: "Aantal inschrijvingen van mannelijke cursisten."
+      totaal:
+        type: "integer"
+        format: "int32"
+        example: 73
+        description: "Totaal aantal inschrijvingen."
+      vrouw:
+        type: "integer"
+        format: "int32"
+        example: 31
+        description: "Aantal inschrijvingen van vrouwelijke cursisten."
+    title: "AantalInschrijvingenVwo"
+  InschrijvingsaantalPerInstellingVwo:
+    type: "object"
+    properties:
+      aantal_inschrijvingen:
+        type: "integer"
+        format: "int32"
+        example: 329
+        description: "Aantal inschrijvingen op de teldatum."
+      instelling_naam:
+        type: "string"
+        example: "CVO Semper"
+        description: "Naam van de instelling"
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 32383
+        description: "Nummer van de instelling"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+    title: "InschrijvingsaantalPerInstellingVwo"
+  InschrijvingsaantalSchooljaar:
+    type: "object"
+    properties:
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+    title: "InschrijvingsaantalSchooljaar"
+  InschrijvingsaantalVwo:
+    type: "object"
+    properties:
+      aantal_inschrijvingen:
+        $ref: "#/definitions/AantalInschrijvingenVwo"
+      instelling_naam:
+        type: "string"
+        example: "CVO Semper"
+        description: "Naam van de instelling"
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 32383
+        description: "Nummer van de instelling"
+      instellingslocatie_gebied:
+        type: "string"
+        example: 3798
+        description: "Gebied waar de instellingslocatie gelegen is."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 1
+        description: "Intern volgnummer van de vestiging"
+      opleiding_code:
+        type: "integer"
+        format: "int32"
+        example: 376
+        description: "Code van de opleiding"
+      opleiding_omschrijving:
+        type: "string"
+        example: "Engels richtgraad 1"
+        description: "Omschrijving van de opleiding"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+    title: "InschrijvingsaantalVwo"
+  Links:
+    type: "object"
+    properties:
+      empty:
+        type: "boolean"
+    title: "Links"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      timestamp:
+        type: "string"
+        format: "datetime"
+        description: "Tijdstip waarop de gegevens laatst geactualiseerd werden"
+    title: "MetaContent"
+  MetaContentWrapperOfListOfInschrijvingsaantalPerInstellingVwo:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalPerInstellingVwo"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalPerInstellingVwo"
+  MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalSchooljaar"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar"
+  MetaContentWrapperOfListOfInschrijvingsaantalVwo:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalVwo"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalVwo"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

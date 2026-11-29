@@ -1,0 +1,998 @@
+---
+swagger: "2.0"
+info:
+  description: "Gebruik deze REST API om codelijsten voor instellingsgegevens op te\
+    \ vragen."
+  version: "1.1.0"
+  title: "Codelijst API"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://overheid.vlaanderen.be/modellicentie-gratis-hergebruik"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/codelijst/v1"
+tags:
+- name: "Instellingen"
+  description: "Operaties om codelijsten voor instellingen op te vragen."
+- name: "Instellingslocaties"
+  description: "Operaties om codelijsten voor instellingslocaties op te vragen."
+- name: "Onderwijsaanbod BAO"
+  description: "Operaties om codelijsten specifiek voor het onderwijsaanbod Basisonderwijs\
+    \ op te vragen."
+- name: "Onderwijsaanbod DKO"
+  description: "Operaties om codelijsten specifiek voor het onderwijsaanbod Deeltijds\
+    \ kunstonderwijs op te vragen."
+- name: "Onderwijsaanbod SO"
+  description: "Operaties om codelijsten specifiek voor het onderwijsaanbod Secundair\
+    \ onderwijs op te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /codelijst/domein_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor domein DKO"
+      description: "Raadpleeg de codelijst voor domein DKO"
+      operationId: "GET_DOMEIN_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/fase_buso:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor fase BuSO"
+      description: "Raadpleeg de codelijst voor fase BuSO"
+      operationId: "GET_FASE_BUSO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/graad_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor graad DKO"
+      description: "Raadpleeg de codelijst voor graad DKO"
+      operationId: "GET_GRAAD_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/hoofdstructuur:
+    get:
+      tags:
+      - "Instellingen"
+      - "Instellingslocaties"
+      - "Onderwijsaanbod BAO"
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor hoofdstructuur"
+      description: "Raadpleeg de codelijst voor hoofdstructuur"
+      operationId: "GET_HOOFDSTRUCTUUR_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/instelling_niveau:
+    get:
+      tags:
+      - "Instellingen"
+      - "Instellingslocaties"
+      summary: "Codelijst voor instelling niveau"
+      description: "Raadpleeg de codelijst voor instelling niveau"
+      operationId: "GET_INSTELLING_NIVEAU_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/instellingslocatie_soort:
+    get:
+      tags:
+      - "Instellingslocaties"
+      summary: "Codelijst voor soort instellingslocatie"
+      description: "Raadpleeg de codelijst voor soort instellingslocatie"
+      operationId: "GET_INSTELLINGSLOCATIE_SOORT_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/instellingstype:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor instellingstype"
+      description: "Raadpleeg de codelijst voor instellingstype"
+      operationId: "GET_INSTELLINGSTYPE_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/leerjaar:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      - "Onderwijsaanbod DKO"
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor leerjaar"
+      description: "Raadpleeg de codelijst voor leerjaar"
+      operationId: "GET_LEERJAAR_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/leerweg:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor leerweg"
+      description: "Raadpleeg de codelijst voor leerweg"
+      operationId: "GET_LEERWEG_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/lesplaatstype:
+    get:
+      tags:
+      - "Instellingslocaties"
+      summary: "Codelijst voor lesplaatstype"
+      description: "Raadpleeg de codelijst voor lesplaatstype"
+      operationId: "GET_LESPLAATSTYPE_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/levensbeschouwing:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor levensbeschouwing"
+      description: "Raadpleeg de codelijst voor levensbeschouwing"
+      operationId: "GET_LEVENSBESCHOUWING_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/net:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor net"
+      description: "Raadpleeg de codelijst voor net"
+      operationId: "GET_NET_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/onderwijstaal:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor onderwijstaal"
+      description: "Raadpleeg de codelijst voor onderwijstaal"
+      operationId: "GET_ONDERWIJSTAAL_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/onderwijsvorm_so:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor onderwijsvorm"
+      description: "Raadpleeg de codelijst voor onderwijsvorm"
+      operationId: "GET_ONDERWIJSVORM_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/graad_so:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor graad"
+      description: "Raadpleeg de codelijst voor graad"
+      operationId: "GET_OPLEIDING_GRAAD_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/moduletype_vwo:
+    get:
+      tags:
+      - "Onderwijsaanbod VWO"
+      summary: "Codelijst voor moduletype VWO"
+      description: "Raadpleeg de codelijst voor type van een module VWO"
+      operationId: "GET_MODULETYPE_VWO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/opleidingsgebied_vwo:
+    get:
+      tags:
+      - "Onderwijsaanbod VWO"
+      summary: "Codelijst voor opleidingsgebied VWO"
+      description: "Raadpleeg de codelijst voor opleidingsgebied van een opleiding\
+        \ VWO"
+      operationId: "GET_OPLEIDINGSGEBIED_VWO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/opleidingstype_vwo:
+    get:
+      tags:
+      - "Onderwijsaanbod VWO"
+      summary: "Codelijst voor opleidingstype VWO"
+      description: "Raadpleeg de codelijst voor opleidingstype van een opleiding VWO"
+      operationId: "GET_OPLEIDINGSTYPE_VWO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/opleidingsvorm_buso:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor opleidingsvorm BuSO"
+      description: "Raadpleeg de codelijst voor opleidingsvorm BuSO"
+      operationId: "GET_OPLEIDINGSVORM_BUSO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/optie_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor optie DKO"
+      description: "Raadpleeg de codelijst voor optie DKO"
+      operationId: "GET_OPTIE_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/pedagogische_methode:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor pedagogische methode"
+      description: "Raadpleeg de codelijst voor pedagogische methode"
+      operationId: "GET_PEDAGOGISCHE_METHODE_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/sectie_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor sectie DKO"
+      description: "Raadpleeg de codelijst voor sectie DKO"
+      operationId: "GET_SECTIE_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/soort_bestuur:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor soort bestuur"
+      description: "Raadpleeg de codelijst voor soort bestuur"
+      operationId: "GET_SOORT_BESTUUR_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/soort_programma:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor soort programma"
+      description: "Raadpleeg de codelijst voor soort programma"
+      operationId: "GET_SOORT_PROGRAMMA_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/soort_leerjaar_so:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor soort leerjaar"
+      description: "Raadpleeg de codelijst voor soort leerjaar"
+      operationId: "GET_SOORT_LEERJAAR_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/status_erkenning:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor de status erkenning van een instelling"
+      description: "Raadpleeg de codelijst voor de status erkenning van een instelling"
+      operationId: "GET_STATUS_ERKENNING_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/stelsel_so:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor onderwijsstelsel SO"
+      description: "Raadpleeg de codelijst voor voor onderwijstelsel SO"
+      operationId: "GET_SELSEL_SO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/structuur_niveau:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor structuur niveau"
+      description: "Raadpleeg de codelijst voor structuur niveau"
+      operationId: "GET_STRUCTUUR_NIVEAU_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/studiebewijs_vwo:
+    get:
+      tags:
+      - "Onderwijsaanbod VWO"
+      summary: "Codelijst voor studiebewijs VWO"
+      description: "Raadpleeg de codelijst voor studiebewijs van een module VWO"
+      operationId: "GET_STUDIEBEWIJS_VWO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/studiegebied_so:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor studiegebied"
+      description: "Raadpleeg de codelijst voor studiegebied"
+      operationId: "GET_STUDIEGEBIED_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/studierichting_so:
+    get:
+      tags:
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor studierichting"
+      description: "Raadpleeg de codelijst voor studierichting"
+      operationId: "GET_STUDIERICHTING_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/studierichting_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor studierichting DKO"
+      description: "Raadpleeg de codelijst voor studierichting DKO"
+      operationId: "GET_STUDIERICHTING_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/taalstelsel:
+    get:
+      tags:
+      - "Instellingen"
+      summary: "Codelijst voor taalstelsel"
+      description: "Raadpleeg de codelijst voor taalstelsel"
+      operationId: "GET_TAALSTELSEL_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/traject_dko:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Codelijst voor traject DKO"
+      description: "Raadpleeg de codelijst voor traject DKO"
+      operationId: "GET_TRAJECT_DKO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/type_buitengewoon:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      - "Onderwijsaanbod SO"
+      summary: "Codelijst voor type buitengewoon"
+      description: "Raadpleeg de codelijst voor type buitengewoon"
+      operationId: "GET_TYPE_BUITENGEWOON_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /codelijst/variant_vwo:
+    get:
+      tags:
+      - "Onderwijsaanbod VWO"
+      summary: "Codelijst voor variant VWO"
+      description: "Raadpleeg de codelijst voor variant van een opleiding of module\
+        \ VWO"
+      operationId: "GET_VARIANT_VWO_CODELIJST"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/CodeOmschrijving"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

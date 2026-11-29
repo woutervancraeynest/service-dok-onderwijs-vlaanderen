@@ -1,0 +1,933 @@
+---
+swagger: "2.0"
+info:
+  description: "Het onderwijsaanbod is de verzameling van alle administratieve groepen\
+    \ die je in het basisonderwijs (BAO) kan volgen. <br ><br >Het theoretisch onderwijsaanbod\
+    \ omvat alle administratieve groepen die erkend zijn door het ministerie van onderwijs\
+    \ en vorming.<br ><br >Het ingericht onderwijsaanbod omvat alle administratieve\
+    \ groepen waarvoor minstens één leerling ingeschreven is en alle administratieve\
+    \ groepen door de instelling geprogrammeerd zijn. Je kan het ingericht onderwijsaanbod\
+    \ opvragen tot op het niveau van een onderwijsinstelling of zelfs tot op het niveau\
+    \ van een vestigingsplaats."
+  version: "2.6.0"
+  title: "Onderwijsaanbod BAO"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik"
+externalDocs:
+  description: "Lees meer over de Instellingsgegevens API's"
+  url: "https://onderwijs-vlaanderen-portaalov.apigee.io/api-documentatie/instellingsgegevens"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/onderwijsaanbod_bao/v2"
+tags:
+- name: "Onderwijsaanbod BAO"
+  description: "Operaties om informatie over onderwijsaanbod voor basisonderwijs op\
+    \ te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /administratievegroep:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "Administratieve groepen"
+      description: "Raadpleeg een lijst met administratieve groepen in het basisonderwijs,\
+        \ rekening houdend met zoektermen en filters. Standaard worden enkel administratieve\
+        \ groepen getoond die inrichtbaar zijn tijdens het standaard schooljaar."
+      parameters:
+      - name: "filter_administratievegroep_buitengewoon"
+        in: "query"
+        description: "Filteren op het al dan niet buitengewoon zijn van de administratieve\
+          \ groep."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_administratievegroep_hoofdstructuur"
+        in: "query"
+        description: "Zoeken op hoofdstructuur van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "111"
+          - "121"
+          - "211"
+          - "221"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_ingericht"
+        in: "query"
+        description: "Filteren of een administratieve groep al dan niet ingericht\
+          \ wordt tijdens het standaard schooljaar."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_administratievegroep_niveau"
+        in: "query"
+        description: "Filteren op niveau van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "1"
+          - "2"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_type_buitengewoon"
+        in: "query"
+        description: "Filteren op het type van buitengewoon onderwijs van de administratieve\
+          \ groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "BA"
+          - "POAH"
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - "8"
+          - "9"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op nummer van de instelling."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer van de instellingslocatie."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_administratievegroep_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op administratievegroepen enkel administratievegroepen\
+          \ tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_administratievegroep_omschrijving"
+        in: "query"
+        description: "Zoeken op de omschrijving van de administratieve groep."
+        required: false
+        type: "string"
+        x-example: "BLO Lager onderwijs type 1"
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar administratieve groepen ook alle administratieve\
+          \ groepen in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op naam van de instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstAdministratieveGroepen"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /administratievegroep/{administratievegroepcode}:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "Administratieve groep"
+      description: "Raadpleeg de detailgegevens van één administratieve groep basisonderwijs\
+        \ op basis van de code van de administratieve groep."
+      parameters:
+      - name: "administratievegroepcode"
+        in: "path"
+        description: "Sleutel om de administratieve groep uniek te identificeren"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 15072
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Administratievegroep"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingerichteadministratievegroep:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "Ingerichte administratieve groepen per instellingslocatie"
+      description: "Raadpleeg een lijst met ingerichte administratieve groepen in\
+        \ het basisonderwijs, rekening houdend met zoektermen en filters. Wanneer\
+        \ er geen schooljaar gespecifieerd wordt, worden enkel de ingerichte administratieve\
+        \ groepen van het standaard schooljaar getoond."
+      parameters:
+      - name: "filter_administratievegroep_code"
+        in: "query"
+        description: "Filteren op de code van de ingerichte administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op het instellingsnummer van de instelling waar de\
+          \ adm. groep wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op het vestigingsnummer van de vestiging waar de adm.\
+          \ groep wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar waarin de administratieve groep ingericht\
+          \ wordt. Indien het schooljaar niet gespecifieerd wordt, worden de ingerichte\
+          \ adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op ingerichte administratievegroepen enkel ingerichte\
+          \ administratievegroepen tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichteAdministratieveGroepen"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingerichtehoofdstructuur:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "Ingerichte hoofdstructuren per instellingslocatie"
+      description: "Raadpleeg een lijst met ingerichte hoofdstructuren per instellingslocatie\
+        \ in het basisonderwijs, rekening houdend met zoektermen en filters. Standaard\
+        \ worden enkel de ingerichte hoofdstructuren van het standaard schooljaar\
+        \ getoond."
+      parameters:
+      - name: "filter_hoofdstructuur_code"
+        in: "query"
+        description: "Filteren op de code van de ingerichte hoofdstructuur."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op het instellingsnummer van de instelling waar de\
+          \ hoofdstructuur wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op het vestigingsnummer van de instellingslocatie waar\
+          \ de hoofdstructuur wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Ook toekomstige in te richten hoofdstructuren in het zoekresultaat\
+          \ opnemen."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichteHoofdstructuren"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingericht_taalaanbod:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "Ingericht taalaanbod per instelling"
+      description: "Raadpleeg een lijst met het ingericht taalaanbod per instelling.\
+        \ Standaard worden enkel het ingericht taalaanbod van het standaard schooljaar\
+        \ getoond. Zie omzendbrief <a href='https://data-onderwijs.vlaanderen.be/edulex/document.aspx?docid=15073'>BaO/2017/01\
+        \ Onderwijsaanbod vreemde talen in het gewoon basisonderwijs</a> voor meer\
+        \ achtergrondinformatie."
+      parameters:
+      - name: "filter_taal_code"
+        in: "query"
+        description: "Filteren op de ISO-code van de taal."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "fr"
+          - "en"
+          - "de"
+        collectionFormat: "csv"
+        x-example: "fr"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op het instellingsnummer van de instelling waar het\
+          \ taalaanbod wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+        x-example: "99999"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar waarin het taalaanbod ingericht wordt.\
+          \ Indien het schooljaar niet gespecifieerd wordt, worden de ingerichte adm.\
+          \ groepen van het standaard schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+        x-example: 2024
+      - name: "zoek_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken enkel ingerichte taalaanbod tonen dat sinds de\
+          \ opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichtTaalaanbod"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /maxschooljaar:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "maximale schooljaar"
+      description: "Raadpleeg het maximale schooljaar waarvoor het ingerichte onderwijsaanbod\
+        \ beschikbaar is. Ingericht onderwijsaanbod kan je maximaal tot en met het\
+        \ eerstvolgende schooljaar raadplegen.\nEen schooljaar loopt van 1 september\
+        \ tot en met 31 augustus. De waarde van het schooljaar is steeds het eerste\
+        \ kalenderjaar van dat schooljaar. Schooljaar 2021-2022 stellen we dus voor\
+        \ als 2021.\n"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /standaardschooljaar:
+    get:
+      tags:
+      - "Onderwijsaanbod BAO"
+      summary: "standaard schooljaar"
+      description: "Raadpleeg het standaard schooljaar waarvoor het ingericht onderwijsaanbod\
+        \ getoond wordt.\nTot en met 14 juni is het standaard schooljaar gelijk aan\
+        \ het huidige schooljaar. Vanaf 15 juni is het standaard schooljaar het eerstvolgende\
+        \ schooljaar.\nEen schooljaar loopt van 1 september tot en met 31 augustus.\
+        \ De waarde van het schooljaar is steeds het eerste kalenderjaar van dat schooljaar.\
+        \ Schooljaar 2021-2022 stellen we dus voor als 2021.\n"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  Administratievegroep:
+    type: "object"
+    required:
+    - "administratievegroep_code"
+    - "administratievegroep_ingericht"
+    - "administratievegroep_omschrijving"
+    - "administratievegroep_korte_omschrijving"
+    - "administratievegroep_hoofdstructuur"
+    - "administratievegroep_datum_laatste_wijziging"
+    - "schooljaar"
+    - "administratievegroep_buitengewoon"
+    properties:
+      administratievegroep_code:
+        type: "integer"
+        format: "int32"
+        example: 15072
+        description: "Code van de administratieve groep."
+      administratievegroep_omschrijving:
+        type: "string"
+        example: "BLO Lager onderwijs type 1"
+        description: "Omschrijving van de administratieve groep."
+        maximum: 130
+      administratievegroep_korte_omschrijving:
+        type: "string"
+        example: "BLO Lager onderwijs type 1"
+        description: "Korte omschrijving van de administratieve groep."
+        maximum: 50
+      administratievegroep_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de administratievegroep voor het\
+          \ laatst gewijzigd werden."
+      administratievegroep_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-09-01"
+        description: "Datum vanaf wanneer de administratieve groep kan ingericht worden."
+      administratievegroep_einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-08-31"
+        description: "Datum tot wanneer de administratieve groep ingericht kan worden."
+      administratievegroep_hoofdstructuur:
+        description: "Hoofdstructuur waartoe de administratieve groep behoort."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_leerjaar:
+        example: 1
+        description: "Leerjaar van de administratieve groep."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_niveau:
+        description: "Niveau van de administratieve groep. Voor het basisonderwijs\
+          \ is dit ofwel 1 – Kleuteronderwijs ofwel 2 – Lager onderwijs."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_buitengewoon:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de administratieve groep al dan niet buitengewoon\
+          \ is. Een buitengewone adm. groep is gericht op kinderen met specifieke\
+          \ onderwijsbehoeften voor wie het gemeenschappelijk curriculum met redelijke\
+          \ aanpassingen niet haalbaar is in een school voor gewoon onderwijs."
+      administratievegroep_type_buitengewoon:
+        description: "Type buitengewoon onderwijs van de administratieve groep."
+        $ref: "#/definitions/CodeOmschrijving"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+      administratievegroep_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of de administratieve groep al dan niet ingericht\
+          \ wordt tijdens het schooljaar."
+    title: "Administratieve groep"
+  IngerichteAdministratievegroep:
+    type: "object"
+    required:
+    - "administratievegroep_code"
+    - "administratievegroep_omschrijving"
+    - "datum_laatste_wijziging"
+    - "instelling_naam"
+    - "instelling_nummer"
+    - "instellingslocatie_vestigingsnummer"
+    - "schooljaar"
+    properties:
+      administratievegroep_code:
+        type: "integer"
+        format: "int32"
+        example: 15072
+        description: "Code van de administratieve groep."
+      administratievegroep_omschrijving:
+        type: "string"
+        example: "BLO Lager onderwijs type 1"
+        description: "Omschrijving van de administatieve groep."
+        maximum: 130
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "2024-09-01"
+        description: "Begindatum van de ingerichte administratieve groep."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-08-31"
+        description: "Einddatum van de ingerichte administratieve groep."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2024
+        description: "Schooljaar waarin de administratieve groep is ingericht."
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 25296
+        description: "Nummer van de instelling waar de administratieve groep wordt\
+          \ ingericht."
+      instelling_naam:
+        type: "string"
+        example: "GLSBO Klim Op"
+        description: "Naam van de instelling waar de administratieve groep wordt ingericht."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 1
+        description: "Nummer van de vestiging waar de administratieve groep wordt\
+          \ ingericht."
+      financierbaar:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of inschrijvingen in de ingerichte administratieve\
+          \ groep als  financierbaar doorgestuurd mogen worden naar Discimus."
+      inschrijvingen:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of er effectief inschrijvingen geregistreerd zijn\
+          \ in Discimus voor de ingerichte administratieve groep."
+      datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de administratievegroep voor het\
+          \ laatst gewijzigd werden."
+    title: "Ingerichte administratieve groep"
+  IngerichteHoofdstructuur:
+    type: "object"
+    required:
+    - "hoofdstructuur"
+    - "instelling_naam"
+    - "instelling_nummer"
+    - "instellingslocatie_vestigingsnummer"
+    properties:
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "1999-09-01"
+        description: "Datum vanaf wanneer de hoofdstructuur ingericht wordt."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-08-31"
+        description: "Datum tot wanneer de hoofdstructuur ingericht wordt"
+      hoofdstructuur:
+        description: "Hoofdstructuur."
+        $ref: "#/definitions/CodeOmschrijving"
+      instelling_naam:
+        type: "string"
+        example: "GO! basisschool De Kleurdoos"
+        description: "Naam van de instelling waar de administratieve groep wordt ingericht."
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 18
+        description: "Nummer van de instelling waar de hoofdstructuur wordt ingericht."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 1
+        description: "Vestigingsnummer van de instellingslocatie waar de hoofdstructuur\
+          \ wordt ingericht."
+    title: "Ingerichte hoofdstructuur"
+  IngerichtTaalaanbod:
+    type: "object"
+    required:
+    - "datum_laatste_wijziging"
+    - "instelling_naam"
+    - "instelling_nummer"
+    - "taalaanbod"
+    - "schooljaar"
+    properties:
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 25296
+        description: "Nummer van de instelling waar het taalaanbod wordt ingericht."
+      instelling_naam:
+        type: "string"
+        example: "GLSBO Klim Op"
+        description: "Naam van de instelling waar het taalaanbod groep wordt ingericht."
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "2024-01-09"
+        description: "Datum vanaf wanneer het taalaanbod wordt ingericht."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-08-31"
+        description: "Datum tot wanneer het taalaanbod wordt ingericht."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2024
+        description: "Schooljaar waarin het taalaanbod is ingericht."
+      taalaanbod:
+        description: "Talenonderwijs aangeboden door een instelling"
+        type: "array"
+        minItems: 1
+        maxItems: 3
+        items:
+          $ref: "#/definitions/Taalaanbod"
+      datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over het ingericht taalaanbod voor\
+          \ het laatst gewijzigd werden."
+    title: "Ingericht taalaanbod"
+  Taalaanbod:
+    type: "object"
+    description: "Talenonderwijs aangeboden door een instelling"
+    required:
+    - "taal_code"
+    - "taal_omschrijving"
+    - "taalinitiatie"
+    - "facultatief_aanbod"
+    properties:
+      taal_code:
+        type: "string"
+        description: "ISO-639-2 code van de taal"
+        example: "fr"
+        enum:
+        - "fr"
+        - "en"
+        - "de"
+      taal_omschrijving:
+        type: "string"
+        description: "Omschrijving van de taal"
+        example: "Frans"
+        enum:
+        - "Frans"
+        - "Engels"
+        - "Duits"
+      taalinitiatie:
+        type: "boolean"
+        description: "Aanduiding of de instelling taalinitiatie aanbiedt voor deze\
+          \ taal. Taalinitiatie is erop gericht om jongere kinderen in te wijden in\
+          \ één specifieke vreemde taal die later formeel wordt aangeleerd. Taalinitiatie\
+          \ is mogelijk vanaf het 1e jaar gewoon kleuteronderwijs. "
+        example: "true"
+      facultatief_aanbod:
+        type: "boolean"
+        description: "Aanduiding of de instelling extra talenonderwijs aanbiedt naast\
+          \ het verplicht onderwijs van Frans in het 5e en 6e leerjaar. Facultatief\
+          \ talenonderwijs is mogelijk vanaf het 3e leerjaar gewoon lager onderwijs. "
+        example: "false"
+    title: "Taalaanbod"
+  LijstAdministratieveGroepen:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Administratievegroep"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst administratieve groepen"
+  LijstIngerichteAdministratieveGroepen:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichteAdministratievegroep"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst ingerichte administratieve groepen"
+  LijstIngerichteHoofdstructuren:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichteHoofdstructuur"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst ingerichte hoofdstructuren"
+  LijstIngerichtTaalaanbod:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichtTaalaanbod"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst ingericht taalaanbod"
+  Schooljaar:
+    type: "object"
+    properties:
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2021
+        description: "Schooljaar"
+    title: "Schooljaar"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      timestamp:
+        type: "string"
+        format: "datetime"
+        description: "Tijdstip waarop de gegevens laatst geactualiseerd werden"
+    title: "MetaContent"
+  Links:
+    type: "array"
+    items:
+      type: "string"
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

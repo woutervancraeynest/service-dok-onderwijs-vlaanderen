@@ -1,0 +1,5709 @@
+{
+"gegevens":[
+{
+"titel":"Secundair onderwijs - 2de graad - na modernisering"
+,"vaste_filters":{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"versie":"2.1"
+}
+,"filters":[
+{
+"volgorde":1
+,"titel":"Finaliteit"
+,"aantal_kolommen":3
+,"opengeklapt":true
+,"parameter":"so_gr2_finaliteit"
+,"waardes":[
+{
+"waarde":"Finaliteit doorstroom"
+,"condities":[
+{
+"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"so_gr2_onderwijsvorm":"kso"
+}
+]
+}
+,{
+"waarde":"Dubbele finaliteit"
+,"condities":[
+{
+"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"so_gr2_onderwijsvorm":"kso"
+}
+]
+}
+,{
+"waarde":"Finaliteit arbeidsmarkt"
+,"condities":[
+{
+"so_gr2_onderwijsvorm":"bso"
+}
+]
+}
+]
+}
+,{
+"volgorde":2
+,"titel":"Onderwijsvorm"
+,"aantal_kolommen":4
+,"opengeklapt":true
+,"parameter":"so_gr2_onderwijsvorm"
+,"waardes":[
+{
+"waarde":"aso"
+}
+,{
+"waarde":"tso"
+}
+,{
+"waarde":"kso"
+}
+,{
+"waarde":"bso"
+}
+]
+}
+,{
+"volgorde":3
+,"titel":"Studierichting"
+,"tooltip":"Enkel eindtermen, cesuurdoelen en diferenti\u00EBle doelen voor een bepaalde studierichting."
+,"aantal_kolommen":3
+,"opengeklapt":true
+,"maximum_selectie":1
+,"parameter":"studierichting"
+,"waardes":[
+{
+"waarde":"Creatie en mode"
+,"structuuronderdeel_groep_nummer":"G-0068"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Grafische technieken"
+,"structuuronderdeel_groep_nummer":"G-0098"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Onthaal en recreatie"
+,"structuuronderdeel_groep_nummer":"G-0199"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Organisatie en logistiek"
+,"structuuronderdeel_groep_nummer":"G-0209"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Paardenhouderij"
+,"structuuronderdeel_groep_nummer":"G-0212"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Plant dier en milieu"
+,"structuuronderdeel_groep_nummer":"G-0223"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Printmedia"
+,"structuuronderdeel_groep_nummer":"G-0232"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Restaurant en keuken"
+,"structuuronderdeel_groep_nummer":"G-0243"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Schilderen en decoratie"
+,"structuuronderdeel_groep_nummer":"G-0254"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Slagerij"
+,"structuuronderdeel_groep_nummer":"G-0259"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Textiel"
+,"structuuronderdeel_groep_nummer":"G-0275"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Topsport (finaliteit arbeidsmarkt)"
+,"structuuronderdeel_groep_nummer":"G-0282"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop maatschappij en welzijn duaal"
+,"structuuronderdeel_groep_nummer":"G-0420"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Zorg en welzijn"
+,"structuuronderdeel_groep_nummer":"G-0303"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop slagerij duaal"
+,"structuuronderdeel_groep_nummer":"G-0422"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Diamantbewerking"
+,"structuuronderdeel_groep_nummer":"G-0077"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop hout duaal"
+,"structuuronderdeel_groep_nummer":"G-0415"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Artistiek-creatieve bewerkingen"
+,"structuuronderdeel_groep_nummer":"G-0005"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Bakkerij"
+,"structuuronderdeel_groep_nummer":"G-0012"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Beweging en sport"
+,"structuuronderdeel_groep_nummer":"G-0040"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Binnenvaart"
+,"structuuronderdeel_groep_nummer":"G-0043"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Bouw"
+,"structuuronderdeel_groep_nummer":"G-0051"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Decor en etalage"
+,"structuuronderdeel_groep_nummer":"G-0073"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Elektriciteit"
+,"structuuronderdeel_groep_nummer":"G-0081"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Haar- en schoonheidsverzorging"
+,"structuuronderdeel_groep_nummer":"G-0104"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Hout"
+,"structuuronderdeel_groep_nummer":"G-0112"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Mechanica"
+,"structuuronderdeel_groep_nummer":"G-0149"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Moderealisatie en textielverzorging"
+,"structuuronderdeel_groep_nummer":"G-0183"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker fastfood duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0158"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker groen- en tuinbeheer duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0163"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker ruwbouw duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0171"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker textielverzorging duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0179"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Monteur metalen gevel- en dakelementen duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0185"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Operator strijkafdeling kleding- en confectieartikelen en textielverzorging duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0207"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Plaatser boven- en ondergrondse leidingen duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0218"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Productiemedewerker industrie duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0239"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Voorbewerker carrosserie duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0295"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop bouw duaal"
+,"structuuronderdeel_groep_nummer":"G-0414"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop land- en tuinbouw duaal"
+,"structuuronderdeel_groep_nummer":"G-0418"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop mechanica-elektriciteit duaal"
+,"structuuronderdeel_groep_nummer":"G-0416"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Bestuurder interne transportmiddelen duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0037"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Hulpkelner duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0115"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Hulpmonteur steigerbouw duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0116"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Keukenmedewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0127"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker slagerij duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0175"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Onderhoudsmedewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0198"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Schoonmaker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0256"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Winkelmedewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0299"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Assistent dierlijke productie duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0008"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Assistent plantaardige productie duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0010"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Hoeknaadlasser duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0108"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker (banket)bakkerij duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0155"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker hout duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0165"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker tegelzetwerken en dekvloeren duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0177"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Productiemedewerker drukken in de printmedia duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0236"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Stratenmaker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0265"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Zeevaart en zeevisserij"
+,"structuuronderdeel_groep_nummer":"G-0302"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Bandenmonteur duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0017"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Cementgebonden voeger duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0062"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Fietshersteller duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0089"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Hippisch assistent duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0106"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Industrieel verpakker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0119"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Installateur elektrotechnische basiscomponenten duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0121"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Machinaal houtbewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0142"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Magazijnmedewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0144"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Matroos zeevisserij duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0147"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker florist duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0160"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker groen- en tuinaanleg duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0161"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker kamerdienst duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0167"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker productielijn kleding confectie en meubelstoffering duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0153"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Medewerker schilder- en behangwerken duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0173"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Monteur sanitaire en verwarmingsinstallaties duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0187"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Monteur ventilatie- en luchtbehandelingskanalen duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0322"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Paletten- en krattenmaker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0215"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Polyvalent administratief ondersteuner duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0229"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Productiemedewerker drukafwerking in de printmedia duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0235"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Rioollegger duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0247"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Slachthuismedewerker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0258"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Uitbener-Uitsnijder duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0287"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Verpakker duaal (OK2)"
+,"structuuronderdeel_groep_nummer":"G-0289"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop administratie en distributie duaal"
+,"structuuronderdeel_groep_nummer":"G-0419"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop horeca duaal"
+,"structuuronderdeel_groep_nummer":"G-0421"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Aanloop productie in de printmedia duaal"
+,"structuuronderdeel_groep_nummer":"G-0417"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+,"so_gr2_finaliteit":"Finaliteit arbeidsmarkt"
+}
+]
+}
+,{
+"waarde":"Beeldende en audiovisuele kunsten"
+,"structuuronderdeel_groep_nummer":"G-0034"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Ballet"
+,"structuuronderdeel_groep_nummer":"G-0015"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Fotografie"
+,"structuuronderdeel_groep_nummer":"G-0095"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Architecturale en beeldende kunsten"
+,"structuuronderdeel_groep_nummer":"G-0004"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Technologische wetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0274"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Biotechnologische STEM-wetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0048"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Biotechnologische wetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0047"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Bedrijfswetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0033"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Bouwwetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0055"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Maatschappij- en welzijnswetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0140"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Rudolf Steinerpedagogie"
+,"structuuronderdeel_groep_nummer":"G-0249"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Sportwetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0263"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Topsport-Economie"
+,"structuuronderdeel_groep_nummer":"G-0283"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Topsport-Natuurwetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0284"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Yeshiva"
+,"structuuronderdeel_groep_nummer":"G-0301"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Freinetpedagogie"
+,"structuuronderdeel_groep_nummer":"G-0096"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Economische wetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0080"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Grieks-Latijn"
+,"structuuronderdeel_groep_nummer":"G-0099"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Humane wetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0117"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Latijn"
+,"structuuronderdeel_groep_nummer":"G-0135"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Moderne talen (tweede graad)"
+,"structuuronderdeel_groep_nummer":"G-0184"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Natuurwetenschappen"
+,"structuuronderdeel_groep_nummer":"G-0193"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Woordkunst-drama"
+,"structuuronderdeel_groep_nummer":"G-0300"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Architecturale en beeldende vorming"
+,"structuuronderdeel_groep_nummer":"G-0003"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Beeldende en audiovisuele vorming"
+,"structuuronderdeel_groep_nummer":"G-0035"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Dans"
+,"structuuronderdeel_groep_nummer":"G-0072"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Muziek"
+,"structuuronderdeel_groep_nummer":"G-0189"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+,"so_gr2_finaliteit":"Finaliteit doorstroom"
+}
+]
+}
+,{
+"waarde":"Plant- dier- en milieutechnieken"
+,"structuuronderdeel_groep_nummer":"G-0224"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Slagerijtechnieken"
+,"structuuronderdeel_groep_nummer":"G-0261"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Sport"
+,"structuuronderdeel_groep_nummer":"G-0262"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Taal en communicatie"
+,"structuuronderdeel_groep_nummer":"G-0268"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Textielontwerp en prototyping"
+,"structuuronderdeel_groep_nummer":"G-0277"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Textielproductietechnieken"
+,"structuuronderdeel_groep_nummer":"G-0278"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Toerisme"
+,"structuuronderdeel_groep_nummer":"G-0280"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Topsport (dubbele finaliteit)"
+,"structuuronderdeel_groep_nummer":"G-0281"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Voertuigtechnieken"
+,"structuuronderdeel_groep_nummer":"G-0294"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Wellness en lifestyle"
+,"structuuronderdeel_groep_nummer":"G-0297"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Bakkerijtechnieken"
+,"structuuronderdeel_groep_nummer":"G-0013"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Bedrijf en organisatie"
+,"structuuronderdeel_groep_nummer":"G-0031"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Binnenvaarttechnieken"
+,"structuuronderdeel_groep_nummer":"G-0045"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Biotechnieken"
+,"structuuronderdeel_groep_nummer":"G-0046"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Bouwtechnieken"
+,"structuuronderdeel_groep_nummer":"G-0053"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Elektromechanische technieken"
+,"structuuronderdeel_groep_nummer":"G-0083"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Elektrotechnieken"
+,"structuuronderdeel_groep_nummer":"G-0086"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Horeca"
+,"structuuronderdeel_groep_nummer":"G-0109"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Houttechnieken"
+,"structuuronderdeel_groep_nummer":"G-0113"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Maatschappij en welzijn"
+,"structuuronderdeel_groep_nummer":"G-0139"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Maritieme technieken dek"
+,"structuuronderdeel_groep_nummer":"G-0145"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Maritieme technieken motoren"
+,"structuuronderdeel_groep_nummer":"G-0146"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+,{
+"waarde":"Mechanische technieken"
+,"structuuronderdeel_groep_nummer":"G-0150"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+,"so_gr2_finaliteit":"Dubbele finaliteit"
+}
+]
+}
+]
+}
+,{
+"volgorde":4
+,"titel":"Sleutelcompetentie"
+,"tooltip":"Enkel eindtermen voor de basisvorming."
+,"aantal_kolommen":3
+,"opengeklapt":true
+,"parameter":"vlaamse_sleutelcompetentie"
+,"waardes":[
+{
+"waarde":"Lichamelijke en geestelijke gezondheid"
+}
+,{
+"waarde":"Nederlands"
+}
+,{
+"waarde":"Andere talen"
+}
+,{
+"waarde":"Digitale competenties"
+}
+,{
+"waarde":"Sociaal-relationele competenties"
+}
+,{
+"waarde":"Wiskunde \u2013 natuurwetenschappen \u2013 technologie \u2013 STEM"
+}
+,{
+"waarde":"Burgerschap"
+}
+,{
+"waarde":"Historisch bewustzijn"
+}
+,{
+"waarde":"Ruimtelijk bewustzijn"
+}
+,{
+"waarde":"Duurzaamheid"
+}
+,{
+"waarde":"Economische en financi\u00EBle competenties"
+}
+,{
+"waarde":"Juridische competenties"
+}
+,{
+"waarde":"Leercompetenties"
+}
+,{
+"waarde":"Zelfbewustzijn"
+}
+,{
+"waarde":"Ondernemingszin"
+}
+,{
+"waarde":"Cultureel bewustzijn"
+}
+]
+}
+,{
+"volgorde":5
+,"titel":"Wetenschapsdomein"
+,"tooltip":"Enkel cesuurdoelen en differenti\u00EBle doelen voor de specifieke vorming."
+,"aantal_kolommen":3
+,"opengeklapt":true
+,"parameter":"wetenschapsdomein"
+,"waardes":[
+{
+"waarde":"Algemene doorstroomcompetenties"
+}
+,{
+"waarde":"Moderne talen"
+}
+,{
+"waarde":"Klassieke talen"
+}
+,{
+"waarde":"Kunst en cultuur"
+}
+,{
+"waarde":"Filosofie"
+}
+,{
+"waarde":"Wiskunde"
+}
+,{
+"waarde":"Informaticawetenschappen"
+}
+,{
+"waarde":"Biologie"
+}
+,{
+"waarde":"Chemie"
+}
+,{
+"waarde":"Aardwetenschappen"
+}
+,{
+"waarde":"Fysica"
+}
+,{
+"waarde":"STEM"
+}
+,{
+"waarde":"Bewegingswetenschappen"
+}
+,{
+"waarde":"Gedragswetenschappen"
+}
+,{
+"waarde":"Sociale wetenschappen"
+}
+,{
+"waarde":"Economie"
+}
+]
+}
+,{
+"volgorde":6
+,"titel":"Type onderwijsdoel"
+,"aantal_kolommen":1
+,"opengeklapt":false
+,"parameter":"onderwijsdoel_type"
+,"waardes":[
+{
+"waarde":"Eindtermen"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"aso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"bso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"kso"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+,"so_gr2_onderwijsvorm":"tso"
+}
+]
+}
+,{
+"waarde":"Specifieke eindtermen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Ontwikkelingsdoelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Cesuurdoelen"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+]
+}
+,{
+"waarde":"Basiscompetenties"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Uitbreidingsdoelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Eindtermen basisgeletterdheid"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Na te streven minimumdoelen op populatieniveau"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Te bereiken minimumdoelen op populatieniveau"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Te bereiken minimumdoelen op individueel niveau"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Differenti\u00EBle doelen"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+}
+,{
+"onderwijsniveau":"Secundair onderwijs"
+,"onderwijssoort":"Secundair"
+,"so_graad":"2de graad"
+}
+]
+}
+]
+}
+]
+}
+]
+,"totalItems":1
+}

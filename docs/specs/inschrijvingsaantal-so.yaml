@@ -1,0 +1,474 @@
+---
+swagger: "2.0"
+info:
+  description: "<p>Met deze Inschrijvingsaantal SO API kan je informatie opvragen\
+    \ over de inschrijvingsaantallen in het basisonderwijs (SO).</p>\n<b>Teldatum</b>\n\
+    <p>De inschrijvingen zijn gebaseerd op de telling van 1 februari van het schooljaar\
+    \ (of de eerste schooldag van februari als 1 februari in het weekend valt).</p>\n\
+    <b>Welke inschrijvingen</b>\n<p>Het secundair onderwijs omvat het Nederlandstalig\
+    \ secundair onderwijs, m.a.w. zowel gewoon- als buitengewoon onderwijs zijn inbegrepen\
+    \ en zowel het voltijds als het deeltijds (beroeps)secundair worden weergegeven.</p>\n\
+    Niet inbegrepen:\n<ul>\n  <li>Inschrijvingen in Franstalige scholen of Franstalige\
+    \ afdelingen van Nederlandstalige scholen.</li>\n  <li>Inschrijvingen in het buitengewoon\
+    \ onderwijs van het type 5, De scholen die type 5 aanbieden, zijn niet opgenomen.</li>\n\
+    </ul>\n<b>HBO5</b>\n<p>HBO5 Omvat de scholen die hoger beroepsonderwijs (HBO5\
+    \ Verpleegkunde) inrichten. In 2009-2010 werd de vroegere opleiding verpleegkunde\
+    \ van de 4de graad omgevormd tot hoger beroepsonderwijs (HBO5 Verpleegkunde) en\
+    \ behoort deze tot het hoger onderwijs. Omdat hbo5 Verpleegkunde ook georganiseerd\
+    \ wordt door secundaire scholen, zijn voor de volledigheid deze inschrijvingen\
+    \ eveneens opgenomen in de inschrijvingsaantallen voor secundair onderwijs.</p>\n\
+    </br>\nDeze API biedt drie functionaliteiten:\n<ul>\n  <li>Opvragen van een lijst\
+    \ van inschrijvingsaantallen per ingerichte administratieve groep, rekening houdend\
+    \ met zoektermen en filters.</li>\n  <li>Opvragen van een lijst van inschrijvingsaantallen\
+    \ per instelling, rekening houdend met zoektermen en filters.</li>\n  <li>Opvragen\
+    \ van een lijst schooljaren waarvoor inschrijvingsaantallen beschikbaar zijn.</li>\n\
+    </ul>\n"
+  version: "1.1.1"
+  title: "Inschrijvingsaantal SO"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://overheid.vlaanderen.be/modellicentie-gratis-hergebruik"
+externalDocs:
+  description: "Lees meer over de Instellingsgegevens API's"
+  url: "https://onderwijs-vlaanderen-portaalov.apigee.io/api-documentatie/instellingsgegevens"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/inschrijvingsaantal_so/v1"
+tags:
+- name: "Inschrijvingsaantallen SO"
+  description: "Operaties om informatie over inschrijvingsaantallen voor secundair\
+    \ onderwijs op te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /inschrijvingsaantal:
+    get:
+      tags:
+      - "Inschrijvingsaantallen SO"
+      summary: "Lijst met inschrijvingsaantallen SO."
+      description: "Raadpleeg een lijst met inschrijvingsaantallen voor secundair\
+        \ onderwijs per ingerichte administratieve groep, rekening houdend met zoektermen\
+        \ en filters."
+      operationId: "findInschrijvingsaantalSoUsingGET"
+      parameters:
+      - name: "filter_administratievegroep_code"
+        in: "query"
+        description: "Filteren op code van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op schooljaar waarvoor de inschrijvingen gelden. Indien\
+          \ er geen schooljaar gespecifieerd wordt, worden enkel gegevens van het\
+          \ laatste schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_type_buitengewoon"
+        in: "query"
+        description: "Filteren op type buitengewoon."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalSoOverzicht"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /inschrijvingsaantalperinstelling:
+    get:
+      tags:
+      - "Inschrijvingsaantallen SO"
+      summary: "Lijst met inschrijvingsaantallen per instelling voor secundair onderwijs."
+      description: "Raadpleeg een lijst met inschrijvingsaantallen per instelling\
+        \ voor secundair onderwijs, rekening houdend met zoektermen en filters."
+      operationId: "findInschrijvingsaantalSoPerInstellingUsingGET"
+      parameters:
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op schooljaar waarvoor de inschrijvingen gelden. Indien\
+          \ er geen schooljaar gespecifieerd wordt, worden enkel gegevens van het\
+          \ laatste schooljaar getoond."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalSoInstelling"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /schooljaar:
+    get:
+      tags:
+      - "Inschrijvingsaantallen SO"
+      summary: "Lijst van schooljaren die voldoen aan de criteria waarvoor insaantallen\
+        \ bestaan in SO."
+      description: "Raadpleeg een lijst van schooljaren waarvoor er inschrijvingsaantallen\
+        \ bestaan in secundair onderwijs"
+      operationId: "findSchooljaarUsingGET"
+      parameters:
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "429":
+          description: "Te veel aanroepen op te korte tijd"
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  AantalInschrijvingenSo:
+    type: "object"
+    properties:
+      man:
+        type: "integer"
+        format: "int32"
+        example: 41
+        description: "Aantal inschrijvingen van mannelijke leerlingen op de teldatum."
+      totaal:
+        type: "integer"
+        format: "int32"
+        example: 71
+        description: "Totaal aantal inschrijvingen op de teldatum."
+      vrouw:
+        type: "integer"
+        format: "int32"
+        example: 31
+        description: "Aantal inschrijvingen van vrouwelijke leerlingen op de teldatum"
+    title: "AantalInschrijvingenSo"
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  InschrijvingsaantalSchooljaar:
+    type: "object"
+    properties:
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+    title: "InschrijvingsaantalSchooljaar"
+  InschrijvingsaantalSoInstelling:
+    type: "object"
+    properties:
+      aantal_inschrijvingen:
+        type: "integer"
+        format: "int32"
+        example: 329
+        description: "Aantal inschrijvingen op de teldatum."
+      instelling_gemeente:
+        type: "string"
+        example: "S GRAVENVOEREN"
+        description: "Gemeente waar de instelling gelegen is op de teldatum."
+      instelling_naam:
+        type: "string"
+        example: "Provinciale basisscchool"
+        description: "Naam van de instelling"
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 15958
+        description: "Nummer van de instelling"
+      instelling_postcode:
+        type: "string"
+        example: 3798
+        description: "Postcode waar de instelling gelegen is op de teldatum."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+    title: "InschrijvingsaantalSoInstelling"
+  InschrijvingsaantalSoOverzicht:
+    type: "object"
+    properties:
+      aantal_inschrijvingen:
+        $ref: "#/definitions/AantalInschrijvingenSo"
+      administratievegroep_code:
+        type: "integer"
+        format: "int32"
+        example: 16500
+        description: "Code van de administratieve groep"
+      administratievegroep_omschrijving:
+        type: "string"
+        example: "1e lj A (BuSO)"
+        description: "Omschrijving van de administratieve groep"
+      instelling_naam:
+        type: "string"
+        example: "Provinciale School voor Buitengewoon Secundair Onderwijs De Wissel"
+        description: "Naam van de instelling"
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 61549
+        description: "Nummer van de instelling"
+      instellingslocatie_gemeente:
+        type: "string"
+        example: "BILZEN"
+        description: "Gemeente waar de instellingslocatie gelegen is op de teldatum."
+      instellingslocatie_postcode:
+        type: "string"
+        example: 3740
+        description: "Postcode waar de instellingslocatie gelegen is op de teldatum."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 3
+        description: "Intern volgnummer van de vestiging"
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2019
+        description: "Schooljaar"
+      type_buitengewoon:
+        example: "Code:9, Omschrijving: Type 9: voor jongeren met een autismespectrumstoornis,\
+          \ maar zonder verstandelijke beperking (sinds september 2015)"
+        description: "Type buitengewoon onderwijs dat de leerling volgt. Enkel van\
+          \ toepassing op inschrijvingen in het buitengewoon onderwijs."
+        $ref: "#/definitions/CodeOmschrijving"
+    title: "InschrijvingsaantalSoOverzicht"
+  Links:
+    type: "object"
+    properties:
+      empty:
+        type: "boolean"
+    title: "Links"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      timestamp:
+        type: "string"
+        format: "datetime"
+        description: "Tijdstip waarop de gegevens laatst geactualiseerd werden"
+    title: "MetaContent"
+  MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalSchooljaar"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalSchooljaar"
+  MetaContentWrapperOfListOfInschrijvingsaantalSoInstelling:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalSoInstelling"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalSoInstelling"
+  MetaContentWrapperOfListOfInschrijvingsaantalSoOverzicht:
+    type: "object"
+    properties:
+      links:
+        $ref: "#/definitions/Links"
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/InschrijvingsaantalSoOverzicht"
+    title: "MetaContentWrapperOfListOfInschrijvingsaantalSoOverzicht"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

@@ -1,0 +1,183 @@
+{
+"gegevens":[
+{
+"titel":"Lager onderwijs"
+,"vaste_filters":{
+"onderwijsniveau":"Basisonderwijs"
+,"bo_onderwijs_subniveau":"Lager Onderwijs"
+,"versie":"2.0"
+}
+,"filters":[
+{
+"volgorde":1
+,"titel":"Leerjaar"
+,"aantal_kolommen":1
+,"opengeklapt":true
+,"parameter":"leerjaar"
+,"waardes":[
+{
+"waarde":"3de leerjaar"
+}
+,{
+"waarde":"4de leerjaar"
+}
+,{
+"waarde":"6de leerjaar"
+}
+]
+}
+,{
+"volgorde":2
+,"titel":"Vakdiscipline"
+,"aantal_kolommen":1
+,"opengeklapt":true
+,"parameter":"vakdiscipline"
+,"waardes":[
+{
+"waarde":"Aardrijkskunde"
+}
+,{
+"waarde":"Attitudes"
+}
+,{
+"waarde":"Frans"
+}
+,{
+"waarde":"Geschiedenis"
+}
+,{
+"waarde":"ICT"
+}
+,{
+"waarde":"Lichamelijke opvoeding"
+}
+,{
+"waarde":"Muzische vorming"
+}
+,{
+"waarde":"Nederlands"
+}
+,{
+"waarde":"Wetenschap en techniek"
+}
+,{
+"waarde":"Wiskunde"
+}
+]
+}
+,{
+"volgorde":3
+,"titel":"Type onderwijsdoel"
+,"aantal_kolommen":1
+,"opengeklapt":true
+,"parameter":"onderwijsdoel_type"
+,"waardes":[
+{
+"waarde":"Eindtermen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Specifieke eindtermen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Ontwikkelingsdoelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Cesuurdoelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Basiscompetenties"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Uitbreidingsdoelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Eindtermen basisgeletterdheid"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Na te streven minimumdoelen op populatieniveau"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+,{
+"waarde":"Te bereiken minimumdoelen op populatieniveau"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Basisonderwijs"
+}
+,{
+"onderwijsniveau":"Basisonderwijs"
+,"bo_onderwijs_subniveau":"Lager Onderwijs"
+}
+]
+}
+,{
+"waarde":"Te bereiken minimumdoelen op individueel niveau"
+,"condities":[
+{
+"onderwijsniveau":null
+}
+,{
+"onderwijsniveau":"Basisonderwijs"
+}
+,{
+"onderwijsniveau":"Basisonderwijs"
+,"bo_onderwijs_subniveau":"Lager Onderwijs"
+}
+]
+}
+,{
+"waarde":"Differenti\u00EBle doelen"
+,"condities":[
+{
+"onderwijsniveau":"verberg"
+}
+]
+}
+]
+}
+]
+}
+]
+,"totalItems":1
+}

@@ -1,0 +1,1516 @@
+openapi: 3.0.0
+info:
+  title: Kwalificatiedatabank - Beroepskwalificaties
+  description: >-
+    Met deze API kan je de gegevens raadplegen van beroeps- en deelkwalificaties
+    (BK’s en DK’s). Een beroepskwalificatie bepaalt wat je moet kennen en kunnen
+    om een bepaald beroep uit te oefenen. Een deelkwalificatie is een
+    afgebakend, samenhangend geheel van competenties binnen een
+    beroepskwalificatie.<br>In de overzichts-API vind je een overzicht van alle
+    BK’s en DK’s, in de detail-API kan je een BK of DK in detail opvragen.
+  contact:
+    name: AHOVOKS
+    url: >-
+      https://onderwijs.vlaanderen.be/nl/agentschap-voor-hoger-onderwijs-volwassenenonderwijs-kwalificaties-en-studietoelagen-ahovoks
+    email: ahovoks@vlaanderen.be
+  license:
+    name: Vlaamse Overheid Modellicentie Gratis Hergebruik - v1.0
+    url: >-
+      https://overheid.vlaanderen.be/sites/default/files/documenten/ict-egov/licenties/hergebruik/modellicentie_gratis_hergebruik_v1_0.html
+  version: v2.1
+servers:
+  - url: >-
+      https://onderwijs.api.vlaanderen.be/kwalificaties-en-curriculum/beroepskwalificaties/v2
+security:
+  - x-api-key: []
+paths:
+  /beroepskwalificatie:
+    get:
+      tags:
+        - beroepskwalificaties
+      summary: >-
+        Geeft de lijst van alle beroepskwalificaties en diens versies en
+        deelkwalificaties
+      parameters:
+        - name: pagenr
+          in: query
+          description: Paginanummer van opgevraagde lijst
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: Het aantal elementen per pagina
+          schema:
+            type: integer
+        - name: verberg_versies
+          in: query
+          description: Als de waarde true is dan worden de versies niet meegegeven.
+          schema:
+            type: boolean
+            default: false
+            enum:
+              - true
+              - false
+        - name: zoek_gewijzigd_sinds
+          in: query
+          description: >-
+            Datum waarop deze versie van de beroepskwalificatie het laatst werd
+            gewijzigd.
+          schema:
+            type: string
+            format: date
+            pattern: ^\d{4}-\d{2}-\d{2}$
+            example: '2025-01-30'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gegevens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/beroepskwalificatie_versies.object'
+                  meta:
+                    $ref: '#/components/schemas/meta.object'
+                  links:
+                    $ref: '#/components/schemas/links.object'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31007
+                          enum:
+                            - 31007
+                        diagnose:
+                          type: string
+                          example: Foutieve waarde ingegeven in een queryparameter.
+                          enum:
+                            - Foutieve waarde ingegeven in een queryparameter.
+                        type:
+                          type: string
+                          example: ERROR
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          enum:
+                            - 31001
+                          example: 31001
+                        diagnose:
+                          type: string
+                          enum:
+                            - >-
+                              U bent niet gemachtigd om de resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie
+                              te raadplegen.
+                          example: >-
+                            U bent niet gemachtigd om de resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie
+                            te raadplegen.
+                        type:
+                          type: string
+                          example: ERROR
+        '404':
+          description: No data found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31004
+                        diagnose:
+                          type: string
+                          example: Er werd geen data gevonden.
+                          enum:
+                            - Er werd geen data gevonden.
+                        type:
+                          type: string
+                          example: ERROR
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31003
+                        diagnose:
+                          type: string
+                          example: >-
+                            Er is iets misgelopen. Deze fout werd opgeslagen met
+                            referentie: #ID#.
+                          enum:
+                            - >-
+                              Er is iets misgelopen. Deze fout werd opgeslagen
+                              met referentie: #ID#.
+                        type:
+                          type: string
+                          example: ERROR
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31002
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource die u probeerde te raadplegen is niet
+                            geïmplementeerd.
+                          enum:
+                            - >-
+                              De resource die u probeerde te raadplegen is niet
+                              geïmplementeerd.
+                        type:
+                          type: string
+                          example: ERROR
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31000
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie
+                            is momenteel niet actief.
+                          enum:
+                            - >-
+                              De resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie
+                              is momenteel niet actief.
+                        type:
+                          type: string
+                          example: ERROR
+  /beroepskwalificatie/{versie_nr_lang}:
+    get:
+      tags:
+        - beroepskwalificaties
+      summary: Geeft detail weer van een bk versie
+      parameters:
+        - name: versie_nr_lang
+          in: path
+          description: >-
+            Voorbeeld: BK-0001-1, dit is de beroepskwalificatie nr. met een
+            versie nr. 
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                required:
+                  - beroepskwalificatie
+                type: object
+                properties:
+                  beroepskwalificatie:
+                    $ref: '#/components/schemas/beroepskwalificatie.object'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31008
+                          enum:
+                            - 31008
+                        diagnose:
+                          type: string
+                          example: Foutieve waarde ingegeven in een pad parameter.
+                          enum:
+                            - Foutieve waarde ingegeven in een pad parameter.
+                        type:
+                          type: string
+                          example: ERROR
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          enum:
+                            - 31001
+                          example: 31001
+                        diagnose:
+                          type: string
+                          enum:
+                            - >-
+                              U bent niet gemachtigd om de resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}
+                              te raadplegen.
+                          example: >-
+                            U bent niet gemachtigd om de resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}
+                            te raadplegen.
+                        type:
+                          type: string
+                          example: ERROR
+        '404':
+          description: No data found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31004
+                        diagnose:
+                          type: string
+                          example: Er werd geen data gevonden.
+                          enum:
+                            - Er werd geen data gevonden.
+                        type:
+                          type: string
+                          example: ERROR
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31003
+                        diagnose:
+                          type: string
+                          example: >-
+                            Er is iets misgelopen. Deze fout werd opgeslagen met
+                            referentie: #ID#.
+                          enum:
+                            - >-
+                              Er is iets misgelopen. Deze fout werd opgeslagen
+                              met referentie: #ID#.
+                        type:
+                          type: string
+                          example: ERROR
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31002
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource die u probeerde te raadplegen is niet
+                            geïmplementeerd.
+                          enum:
+                            - >-
+                              De resource die u probeerde te raadplegen is niet
+                              geïmplementeerd.
+                        type:
+                          type: string
+                          example: ERROR
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31000
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}
+                            is momenteel niet actief.
+                          enum:
+                            - >-
+                              De resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}
+                              is momenteel niet actief.
+                        type:
+                          type: string
+                          example: ERROR
+  /beroepskwalificatie/{versie_nr_lang}/deelkwalificatie/{deelkwalificatie_nr_lang}:
+    get:
+      tags:
+        - beroepskwalificaties
+      summary: Geeft detail weer van een deelkwalificatie van een bk
+      parameters:
+        - name: versie_nr_lang
+          in: path
+          description: >-
+            Voorbeeld: BK-0001-1, dit is de beroepskwalificatie nr. met een
+            versie nr. 
+          required: true
+          schema:
+            type: string
+        - name: deelkwalificatie_nr_lang
+          in: path
+          description: 'Voorbeeld: BK-0569-2-DBK-04. '
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                required:
+                  - deelkwalificatie
+                type: object
+                properties:
+                  deelkwalificatie:
+                    $ref: '#/components/schemas/deelkwalificatie.detail.object'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31008
+                          enum:
+                            - 31008
+                            - 31100
+                        diagnose:
+                          type: string
+                          example: Foutieve waarde ingegeven in een pad parameter.
+                          enum:
+                            - Foutieve waarde ingegeven in een pad parameter.
+                            - >-
+                              Het opgegeven deelkwalificatienummer hoort niet
+                              bij het ingevoerde beroepskwalificatienummer.
+                        type:
+                          type: string
+                          example: ERROR
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          enum:
+                            - 31001
+                          example: 31001
+                        diagnose:
+                          type: string
+                          enum:
+                            - >-
+                              U bent niet gemachtigd om de resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}/deelkwalificatie/{deelkwalificatie_nr_lang}
+                              te raadplegen.
+                          example: >-
+                            U bent niet gemachtigd om de resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}/deelkwalificatie/{deelkwalificatie_nr_lang}
+                            te raadplegen.
+                        type:
+                          type: string
+                          example: ERROR
+        '404':
+          description: No data found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31004
+                        diagnose:
+                          type: string
+                          example: Er werd geen data gevonden.
+                          enum:
+                            - Er werd geen data gevonden.
+                        type:
+                          type: string
+                          example: ERROR
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31003
+                        diagnose:
+                          type: string
+                          example: >-
+                            Er is iets misgelopen. Deze fout werd opgeslagen met
+                            referentie: #ID#.
+                          enum:
+                            - >-
+                              Er is iets misgelopen. Deze fout werd opgeslagen
+                              met referentie: #ID#.
+                        type:
+                          type: string
+                          example: ERROR
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31002
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource die u probeerde te raadplegen is niet
+                            geïmplementeerd.
+                          enum:
+                            - >-
+                              De resource die u probeerde te raadplegen is niet
+                              geïmplementeerd.
+                        type:
+                          type: string
+                          example: ERROR
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uitzonderingen:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        identificatie:
+                          type: number
+                          example: 31000
+                        diagnose:
+                          type: string
+                          example: >-
+                            De resource GET
+                            kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}/deelkwalificatie/{deelkwalificatie_nr_lang}
+                            is momenteel niet actief.
+                          enum:
+                            - >-
+                              De resource GET
+                              kwalificaties-en-curriculum/beroepskwalificaties/v2/beroepskwalificatie/{versie_nr_lang}/deelkwalificatie/{deelkwalificatie_nr_lang}
+                              is momenteel niet actief.
+                        type:
+                          type: string
+                          example: ERROR
+components:
+  schemas:
+    versie_nr_kort:
+      type: number
+      description: Het versienummer van de beroepskwalificatie
+      example: 1
+    versie_nr_lang:
+      type: string
+      description: Het versienummer in combinatie met het beroepskwalificatie nr.
+      example: BK-0038-1
+    deelkwalificatie_nr_kort:
+      type: string
+      description: Het nummer van de deelkwalificatie
+      example: DBK-01
+    deelkwalificatie_nr_lang:
+      type: string
+      description: >-
+        Het nummer van de deelkwalificatie in combinatie met het nummer van de
+        beroepskwalificatie en het nummer van de beroepskwalificatie versie
+        waartoe de deelkwalificatie behoort..
+      example: BK-0001-1-DBK-01
+    bk_titel:
+      maxLength: 1000
+      type: string
+      description: De titel van een BK versie.
+      example: Binnenschrijnwerker
+    status:
+      maxLength: 50
+      type: string
+      description: >-
+        De status van een BK-versie. Mogelijke waarden:<br>- in update: Deze
+        versie is nog niet klaar (nog niet erkend)<br>- erkend: Deze versie is
+        erkend.<br>- geschrapt: Als een hele beroepskwalificatie geschrapt moet
+        worden dan wordt een laatste versie aangemaakt die daarna geschrapt
+        wordt (spoor 4). Als deze versie de status "geschrapt" heeft, is de
+        status van het hele BK geschrapt.
+      example: erkend
+      enum:
+        - erkend
+        - geschrapt
+        - in update
+    statuscode:
+      maxLength: 50
+      type: string
+      example: ERKEND
+      enum:
+        - ERKEND
+        - GESCHRAPT
+        - IN_UPDATE
+    vks_niveau:
+      type: number
+      example: 5
+    nieuwste_versie:
+      type: boolean
+      description: >-
+        De laatste versie van een BK krijgt hier steeds true om snel de laatste
+        versie te kunnen opzoeken (opgelet dit wil zeggen dat deze laatste
+        versie al erkend is).
+      example: true
+      enum:
+        - true
+        - false
+    website:
+      type: object
+      description: >-
+        Op deze website zijn de details van de beroepskwalificatie versie te
+        zien.
+      properties:
+        href:
+          type: string
+          format: uri
+          example: url
+    datum:
+      type: string
+      description: formaat YYYY-MM-DD
+      format: date
+      example: '2025-01-30'
+    erkenningsdatum:
+      type: string
+      description: >-
+        Datum wanneer de versie erkend werd. Dit is niet ingevuld als versie
+        status "in update" of "geschrapt" heeft (formaat YYYY-MM-DD)
+      format: date
+      example: '2025-01-30'
+    einddatum:
+      type: string
+      description: >-
+        Datum dat de erkenning is gestopt. Of dat de schrapping is doorgevoerd.
+        Deze datum is leeg als de BK-versie nog steeds geldig is. (formaat
+        YYYY-MM-DD)
+      format: date
+      example: '2025-01-30'
+    laatste_wijzigingsdatum:
+      type: string
+      description: >-
+        Datum waarop deze versie van de beroepskwalificatie het laatst werd
+        gewijzigd. (formaat YYYY-MM-DD)
+      format: date
+      example: '2025-01-30'
+    vaardigheid_type:
+      maxLength: 300
+      type: string
+      description: Het type van de vaardigheid
+      example: Cognitieve vaardigheden
+      enum:
+        - Cognitieve vaardigheden
+        - Probleemoplossende vaardigheden
+        - Motorische vaardigheden
+    kennis_type:
+      type: string
+      description: Het type van de kennis.
+      example: Basiskennis
+      enum:
+        - Basiskennis
+        - Kennis
+        - Grondige kennis
+    beroepskwalificatie_versies.object:
+      required:
+        - beroepskwalificatie_nr
+        - laatst_erkende_versie
+      type: object
+      properties:
+        beroepskwalificatie_nr:
+          type: string
+          description: Het nummer van de beroepskwalificatie.
+          example: BK-0038
+        geschrapt:
+          type: boolean
+          description: >-
+            Als een beroepskwalificatie geschrapt wordt, wordt dit enkel op de
+            respectievelijke versie die geschrapt is toegevoegd, maar in de
+            praktijk worden de hele beroepskwalificatie en onderliggende
+            deelkwalificaties geschrapt.
+          example: false
+        laatst_erkende_versie:
+          type: object
+          properties:
+            versie_nr_kort:
+              $ref: '#/components/schemas/versie_nr_kort'
+            versie_nr_lang:
+              $ref: '#/components/schemas/versie_nr_lang'
+            titel:
+              $ref: '#/components/schemas/bk_titel'
+            erkenningsdatum:
+              $ref: '#/components/schemas/erkenningsdatum'
+            laatste_wijzigingsdatum:
+              $ref: '#/components/schemas/laatste_wijzigingsdatum'
+            links:
+              $ref: '#/components/schemas/links.self.object'
+        versies:
+          type: array
+          items:
+            $ref: '#/components/schemas/versie.object'
+        synoniemen:
+          type: array
+          items:
+            $ref: '#/components/schemas/synoniem.object'
+    versie.object:
+      required:
+        - api_url
+        - nieuwste_versie
+        - status
+        - titel
+      type: object
+      properties:
+        versie_nr_kort:
+          $ref: '#/components/schemas/versie_nr_kort'
+        versie_nr_lang:
+          $ref: '#/components/schemas/versie_nr_lang'
+        titel:
+          $ref: '#/components/schemas/bk_titel'
+        titel_toelichting:
+          maxLength: 4000
+          type: string
+          description: Extra uitleg bij de titel van BK versie.
+          example: ''
+        definitie:
+          maxLength: 1000
+          type: string
+          description: Extra uitleg bij de titel en titel_toelichting van BK versie
+          example: ''
+        status:
+          $ref: '#/components/schemas/status'
+        statuscode:
+          $ref: '#/components/schemas/statuscode'
+        vks_niveau:
+          $ref: '#/components/schemas/vks_niveau'
+        nieuwste_versie:
+          $ref: '#/components/schemas/nieuwste_versie'
+        laatste_wijzigingsdatum:
+          $ref: '#/components/schemas/laatste_wijzigingsdatum'
+        erkenningsdatum:
+          $ref: '#/components/schemas/erkenningsdatum'
+        einddatum:
+          $ref: '#/components/schemas/einddatum'
+        deelkwalificaties:
+          type: array
+          items:
+            $ref: '#/components/schemas/deelkwalificatie.object'
+        domeinen:
+          type: array
+          items:
+            $ref: '#/components/schemas/domein.object'
+    deelkwalificatie.object:
+      required:
+        - deelkwalificatie_nr_kort
+        - deelkwalificatie_nr_lang
+        - titel
+      type: object
+      properties:
+        deelkwalificatie_nr_kort:
+          $ref: '#/components/schemas/deelkwalificatie_nr_kort'
+        deelkwalificatie_nr_lang:
+          $ref: '#/components/schemas/deelkwalificatie_nr_lang'
+        titel:
+          maxLength: 1000
+          type: string
+          description: De naam van de deelkwalificatie.
+          example: Medewerker bakkerij
+        links:
+          $ref: '#/components/schemas/links.self.object'
+    deelkwalificatie.detail.object:
+      required:
+        - deelkwalificatie_nr_kort
+        - deelkwalificatie_nr_lang
+        - titel
+      type: object
+      properties:
+        deelkwalificatie_nr_kort:
+          $ref: '#/components/schemas/deelkwalificatie_nr_kort'
+        deelkwalificatie_nr_lang:
+          $ref: '#/components/schemas/deelkwalificatie_nr_lang'
+        titel:
+          maxLength: 1000
+          type: string
+          description: De naam van de deelkwalificatie.
+          example: Medewerker bakkerij
+        beroepskwalificatie:
+          $ref: >-
+            #/components/schemas/deelkwalificatie.detail.beroepskwalificatie.object
+        links:
+          $ref: '#/components/schemas/links.self.object'
+        competenties:
+          type: array
+          items:
+            $ref: '#/components/schemas/competenties.object'
+        attesten:
+          type: array
+          items:
+            $ref: '#/components/schemas/attest.object'
+    deelkwalificatie.detail.beroepskwalificatie.object:
+      required:
+        - versie_nr_lang
+        - versie_nr_kort
+        - titel
+        - status
+        - vks_niveau
+      type: object
+      properties:
+        versie_nr_kort:
+          $ref: '#/components/schemas/versie_nr_kort'
+        versie_nr_lang:
+          $ref: '#/components/schemas/versie_nr_lang'
+        titel:
+          maxLength: 1000
+          type: string
+          example: Bakker
+        status:
+          $ref: '#/components/schemas/status'
+        vks_niveau:
+          $ref: '#/components/schemas/vks_niveau'
+        links:
+          $ref: '#/components/schemas/links.self.object'
+    synoniem.object:
+      required:
+        - waarde
+      type: object
+      properties:
+        waarde:
+          maxLength: 250
+          type: string
+          description: Een synoniem die gegeven is aan de beroepskwalificatie
+    beroepskwalificatie.object:
+      required:
+        - status
+        - statuscode
+        - titel
+        - versie_nr_kort
+      type: object
+      properties:
+        versie_nr_kort:
+          $ref: '#/components/schemas/versie_nr_kort'
+        versie_nr_lang:
+          $ref: '#/components/schemas/versie_nr_lang'
+        titel:
+          $ref: '#/components/schemas/bk_titel'
+        status:
+          $ref: '#/components/schemas/status'
+        statuscode:
+          $ref: '#/components/schemas/statuscode'
+        vks_niveau:
+          $ref: '#/components/schemas/vks_niveau'
+        nieuwste_versie:
+          $ref: '#/components/schemas/nieuwste_versie'
+        in_update:
+          type: boolean
+          description: Wordt enkel meegegeven indien true
+        titel_toelichting:
+          maxLength: 4000
+          type: string
+          example: Deze benaming komt voor in de Competent fiche 'D110201 Bakker'
+        definitie:
+          maxLength: 1000
+          type: string
+          example: >-
+            Bereidt, verwerkt en bakt gistdegen en werkt ze af volgens de
+            voorschriften van de voedselveiligheid teneinde de gemaakte
+            producten te verkopen.
+        omschrijving_kort:
+          maxLength: 4000
+          type: string
+          description: >-
+            Een korte inhoudelijke omschrijving van de beroepskwalificatie
+            volgens Europees format.
+        extra_info:
+          type: string
+        erkenningsjaar:
+          type: number
+          example: 2019
+        erkenningsdatum:
+          $ref: '#/components/schemas/datum'
+        schrappingjaar:
+          type: number
+          example: 2019
+        schrappingdatum:
+          $ref: '#/components/schemas/datum'
+        einddatum:
+          type: string
+          description: formaat YYYY-MM-DD
+          format: date
+          example: '2025-01-30'
+        led_onderwerp:
+          type: object
+          properties:
+            code:
+              type: string
+              description: >-
+                LED-code is gebaseerd op de codes van de ISCED studiegebieden
+                99.
+              example: '541002'
+            led_onderwerp_nummer:
+              type: string
+              description: >-
+                LED_onderwerp_nummer is een nieuwe indeling van de LED-code
+                zonder inhoudelijke basering op ISCED-studiegebieden.
+              example: LED-0001
+            omschrijving:
+              type: string
+              example: Bakkerij
+          description: >-
+            Is een verdere opdeling van de ISCED Studiegebieden, aangepast aan
+            de specifieke situatie van de leer- en ervaringsbewijzendatabank
+            (LED).
+        isced:
+          $ref: '#/components/schemas/isced.object'
+        synoniemen:
+          type: array
+          items:
+            $ref: '#/components/schemas/synoniem.object'
+        deelkwalificaties:
+          type: array
+          items:
+            $ref: '#/components/schemas/deelkwalificatie.object'
+        domeinen:
+          type: array
+          items:
+            $ref: '#/components/schemas/domein.object'
+        competenties:
+          type: array
+          items:
+            $ref: '#/components/schemas/competenties.object'
+        vaardigheden:
+          type: array
+          items:
+            $ref: '#/components/schemas/vaardigheden.object'
+        kennis:
+          type: array
+          items:
+            $ref: '#/components/schemas/kennis.object'
+        omgevingscontext:
+          type: array
+          items:
+            $ref: '#/components/schemas/omgevingscontext.object'
+        handelingscontext:
+          type: array
+          items:
+            $ref: '#/components/schemas/handelingscontext.object'
+        autonomie:
+          type: array
+          items:
+            $ref: '#/components/schemas/autonomie.object'
+        verantwoordelijkheid:
+          type: array
+          items:
+            $ref: '#/components/schemas/verantwoordelijkheid.object'
+        attesten:
+          type: array
+          items:
+            $ref: '#/components/schemas/attest.object'
+        afbakening:
+          type: object
+          properties:
+            omschrijving:
+              type: string
+              description: >-
+                De contouren waarbinnen de beroepsbeoefenaar zijn beroep
+                uitoefent. Dit is aanvullende informatie bij de definitie in het
+                attribuut beroepskwalificatie.definitie van deze API response.
+            contexten:
+              type: array
+              items:
+                $ref: '#/components/schemas/context.object'
+            aantal_contexten:
+              type: number
+              description: >-
+                Totaal aantal contexten die in de beroepskwalificatie worden
+                gedefinieerd/afgebakend.
+            te_behalen_contexten:
+              type: number
+              description: >-
+                Het aantal contexten vastgelegd in de beroepskwalificatie die
+                iemand moet beheersen om een bewijs van beroepskwalificatie te
+                behalen.
+        links:
+          $ref: '#/components/schemas/beroepskwalificatie.links.object'
+    domein.object:
+      type: object
+      properties:
+        domein:
+          maxLength: 50
+          type: string
+          example: Bakkerij
+        pad:
+          type: array
+          items:
+            $ref: '#/components/schemas/domein_pad.object'
+        pad_tekst:
+          type: string
+          example: Voeding > Bakkerij
+    domein_pad.object:
+      type: object
+      properties:
+        level:
+          type: integer
+          example: 1
+        domein:
+          maxLength: 50
+          type: string
+          example: Voeding
+    competenties.object:
+      type: object
+      properties:
+        competentie_type:
+          type: string
+          example: Vakspecifieke competentie
+          enum:
+            - Vakspecifieke competentie
+            - Algemene competentie
+        nr:
+          type: integer
+          description: Het volgnummer van de competentie
+          example: 1
+        competentie_code:
+          type: string
+          example: bkc0000001
+          description: >-
+            Unieke code van de competentie. bkc voor specifiek, agc voor
+            algemeen
+        waarde:
+          maxLength: 500
+          type: string
+          description: De eigenlijke inhoud van de competentie.
+          example: Werkt in teamverband
+        voetnoot:
+          maxLength: 4000
+          type: string
+          description: >-
+            Een voetnoot wordt gebruikt om bijkomende beroepsspecifieke
+            informatie bij een competentie toe te voegen.
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+        referenties:
+          type: array
+          items:
+            $ref: '#/components/schemas/referentie.object'
+        vaardigheden:
+          type: array
+          items:
+            $ref: '#/components/schemas/competentie_vaardigheid.object'
+        kennis:
+          type: array
+          items:
+            $ref: '#/components/schemas/competentie_kennis.object'
+    competentie_vaardigheid.object:
+      required:
+        - vaardigheid_type
+        - waarde
+      type: object
+      properties:
+        vaardigheid_type:
+          $ref: '#/components/schemas/vaardigheid_type'
+        waarde:
+          maxLength: 4000
+          type: string
+          example: Communiceert effectief en efficiënt
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    competentie_kennis.object:
+      required:
+        - waarde
+      type: object
+      properties:
+        kennis_type:
+          $ref: '#/components/schemas/kennis_type'
+        waarde:
+          maxLength: 4000
+          type: string
+          example: Kennis van communicatietechnieken
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    vaardigheden.object:
+      type: object
+      properties:
+        vaardigheid_type:
+          $ref: '#/components/schemas/vaardigheid_type'
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De eigenlijke inhoud van de vaardigheid.
+          example: Communiceert effectief en efficiënt
+    kennis.object:
+      type: object
+      properties:
+        kennis_type:
+          $ref: '#/components/schemas/kennis_type'
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De eigenlijke inhoud van de kennis.
+          example: Basiskennis van elektriciteit in functie van binnenschrijnwerk
+    omgevingscontext.object:
+      type: object
+      properties:
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De waarde van de omgevingscontext.
+          example: >-
+            Bij het werken met machines kan er lawaaihinder en (hout)stof
+            voorkomen.
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    handelingscontext.object:
+      type: object
+      properties:
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De waarde van de handelingscontext.
+          example: >-
+            Omzichtig omgaan met grondstoffen en producten, rekening houdend met
+            veiligheidsvoorschriften.
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    autonomie.object:
+      type: object
+      properties:
+        autonomie_type:
+          type: string
+          description: Het type van de autonomie.
+          example: Is zelfstandig in
+          enum:
+            - Is zelfstandig in
+            - Is gebonden aan
+            - Doet beroep op
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De eigenlijke inhoud van de autonomie.
+          example: >-
+            het uitvoeren van de plannen en voorbereiden van de eigen
+            werkzaamheden
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    verantwoordelijkheid.object:
+      type: object
+      properties:
+        waarde:
+          maxLength: 4000
+          type: string
+          description: De inhoud van de verantwoordelijkheid.
+          example: Gebruikt stromen duurzaam en beperkt geluidshinder
+        voetnoot_nieuw:
+          type: object
+          properties:
+            inhoud:
+              type: string
+              example: Dit is een voetnoot
+            voetnoot_nr:
+              type: number
+              example: 1
+    referentie.object:
+      required:
+        - referentie_nr
+      type: object
+      properties:
+        referentie_nr:
+          type: string
+          description: >-
+            Het referentienummer verwijst naar de koppeling van de competentie
+            aan een Competent 2.0 beroepscompetentieprofiel. Als het nummer
+            begint met ‘SK’ is er een volledige fit tussen de competentie en de
+            referentie. Als het nummer begint met ‘SK-XX-c’ is er een best fit
+            tussen de competentie en de referentie. Indien er geen fit is met de
+            referentie start het nummer met ‘co’.
+          example: co 0018
+    attest.object:
+      required:
+        - type
+        - omschrijving
+        - regelgeving
+      type: object
+      description: >-
+        Collectie van alle types attesten en voorwaarden die wettelijk verplicht
+        zijn om de beroepskwalificatie of deelkwalificatie te behalen, om het
+        beroep te mogen uitoefenen, of om bepaalde bijkomende handelingen te
+        verrichten
+      properties:
+        type:
+          type: string
+          description: >-
+            Naam (niet de code) van het type van het attest dat aan de
+            beroepskwalificatie is toegevoegd
+          example: Wettelijke attesten voor BK
+        omschrijving:
+          type: string
+          description: Inhoudelijke beschrijving van het attest
+          example: ADR-attest
+        regelgeving:
+          type: string
+          description: >-
+            Verwijzing naar de wetgeving die van toepassing is op het attest dat
+            gekoppeld is
+          example: >-
+            Europese Overeenkomst inzake het internationale vervoer van
+            gevaarlijke goederen over de weg’ (ADR) 21 februari 2017
+    context.object:
+      type: object
+      description: >-
+        Collectie van de verschillende contexten die het toepassingsgebied van
+        de competenties volgens soort werkplek, doelgroep, toestel, proces,
+        product of materiaal beschrijven.
+      properties:
+        volg_nr:
+          type: number
+          description: >-
+            De contexten in de collectie worden steeds weergegeven in een vaste
+            volgorde. Hiermee lijst men de contexten op volgens de waarde van
+            hun volg_nr van laag eerst naar hoog laatst.
+        titel:
+          type: string
+          description: >-
+            De omschrijving van de context waarbinnen het beroep zich kan
+            afspelen.
+    isced.object:
+      type: object
+      properties:
+        studiegebieden:
+          $ref: '#/components/schemas/isced_studiegebieden.object'
+      description: >-
+        Internationale Standaard Classificatie voor opleidingen volgens
+        studiegebied van de opleidingen.
+    isced_studiegebieden.object:
+      type: object
+      properties:
+        broad:
+          $ref: '#/components/schemas/isced_studiegebied_broad.object'
+        narrow:
+          $ref: '#/components/schemas/isced_studiegebied_narrow.object'
+        detail:
+          $ref: '#/components/schemas/isced_studiegebied_detail.object'
+    isced_studiegebied_broad.object:
+      required:
+        - code
+        - omschrijving
+      type: object
+      properties:
+        code:
+          type: string
+          example: '01'
+        omschrijving:
+          type: string
+          example: Education
+    isced_studiegebied_narrow.object:
+      required:
+        - code
+        - omschrijving
+      type: object
+      properties:
+        code:
+          type: string
+          example: '001'
+        omschrijving:
+          type: string
+          example: Basic programmes and qualifications
+    isced_studiegebied_detail.object:
+      required:
+        - code
+      type: object
+      properties:
+        code:
+          type: string
+          example: '0011'
+        omschrijving:
+          type: string
+          example: Basic programmes and qualifications
+    link.object:
+      type: object
+      properties:
+        href:
+          type: string
+          format: uri
+          example: url
+    links.self.object:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/link.object'
+    beroepskwalificatie.links.object:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/link.object'
+        website:
+          $ref: '#/components/schemas/website'
+    meta.object:
+      type: object
+      properties:
+        total_elements:
+          type: integer
+          description: Het totaal aantal elementen dat voldoet aan de zoekopdracht
+        total_pages:
+          type: integer
+          description: Het totaal aantal pagina's
+        number:
+          type: integer
+          description: Het huidige paginanummer
+        number_of_elements:
+          type: integer
+          description: Het aantal elementen op deze pagina
+        size:
+          type: integer
+          description: Het aantal elementen per pagina zoals gevraagd in de request
+        first:
+          type: boolean
+          example: true
+          enum:
+            - true
+            - false
+          description: Aanduiding of het eerste element op de huidige pagina staat
+        last:
+          type: boolean
+          example: false
+          enum:
+            - true
+            - false
+          description: Aanduiding of het laatste element op de huidige pagina staat
+      required:
+        - total_elements
+        - total_pages
+        - number
+        - number_of_elements
+        - size
+        - first
+        - last
+    links.object:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/link.object'
+        first:
+          $ref: '#/components/schemas/link.object'
+        last:
+          $ref: '#/components/schemas/link.object'
+        prev:
+          $ref: '#/components/schemas/link.object'
+        next:
+          $ref: '#/components/schemas/link.object'
+      required:
+        - self
+        - first
+        - last
+  parameters:
+    pagenr:
+      name: pagenr
+      in: query
+      description: Paginanummer van opgevraagde lijst
+      schema:
+        type: integer
+    size:
+      name: size
+      in: query
+      description: Het aantal elementen per pagina
+      schema:
+        type: integer
+    verberg_versies:
+      name: verberg_versies
+      in: query
+      description: Als de waarde true is dan worden de versies niet meegegeven.
+      schema:
+        type: boolean
+        default: false
+        enum:
+          - true
+          - false
+    versie_nr_lang:
+      name: versie_nr_lang
+      in: path
+      description: >-
+        Voorbeeld: BK-0001-1, dit is de beroepskwalificatie nr. met een versie
+        nr. 
+      required: true
+      schema:
+        type: string
+    deelkwalificatie_nr_lang:
+      name: deelkwalificatie_nr_lang
+      in: path
+      description: 'Voorbeeld: BK-0569-2-DBK-04. '
+      required: true
+      schema:
+        type: string
+  securitySchemes:
+    x-api-key:
+      type: apiKey
+      name: x-api-key
+      in: header
+x-original-swagger-version: '2.0'

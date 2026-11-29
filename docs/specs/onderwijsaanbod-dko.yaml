@@ -1,0 +1,867 @@
+---
+swagger: "2.0"
+info:
+  description: "Het onderwijsaanbod is de verzameling van alle administratieve groepen\
+    \ en vakken die je in het deeltijds kunstonderwijs (DKO) kan volgen.<br ><br >Het\
+    \ theoretisch onderwijsaanbod omvat alle administratieve groepen en vakken die\
+    \ erkend zijn door het ministerie van onderwijs en vorming.<br ><br >Het ingericht\
+    \ onderwijsaanbod omvat alle administratieve groepen en vakken waarvoor minstens\
+    \ één leerling ingeschreven is of waarvoor de instelling onderwijsbevoegdheid\
+    \ heeft. Je kan het ingericht onderwijsaanbod opvragen tot op het niveau van een\
+    \ onderwijsinstelling of zelfs tot op het niveau van een vestigingsplaats."
+  version: "2.5.0"
+  title: "Onderwijsaanbod DKO"
+  contact:
+    name: "Eline Meeus - Ministerie van onderwijs en vorming"
+    email: "eline.meeus@ond.vlaanderen.be"
+  license:
+    name: "Vlaamse Overheid Modellicentie Gratis Hergebruik - v 1.0,"
+    url: "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik"
+externalDocs:
+  description: "Lees meer over de Instellingsgegevens API's"
+  url: "https://onderwijs-vlaanderen-portaalov.apigee.io/api-documentatie/instellingsgegevens"
+host: "onderwijs.api.vlaanderen.be"
+basePath: "/instellingsgegevens/onderwijsaanbod_dko/v2"
+tags:
+- name: "Onderwijsaanbod DKO"
+  description: "Operaties om informatie over onderwijsaanbod voor DKO op te vragen."
+schemes:
+- "https"
+produces:
+- "application/json;charset=UTF-8"
+security:
+- ApiKeyAuthQueryParam: []
+- ApiKeyAuthHeader: []
+paths:
+  /administratievegroep:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Lijst met administratieve groepen DKO."
+      description: "Raadpleeg een lijst van administratieve groepen DKO, rekening\
+        \ houdend met optionele zoektermen en filters."
+      parameters:
+      - name: "filter_administratievegroep_domein"
+        in: "query"
+        description: "Filteren op het domein van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_graad"
+        in: "query"
+        description: "Filteren op de graad van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "8"
+          - "9"
+          - "10"
+          - "11"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_ingericht"
+        in: "query"
+        description: "Filteren op administratieve groepen die ingericht worden tijdens\
+          \ het standaard schooljaar."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "filter_administratievegroep_leerjaar"
+        in: "query"
+        description: "Filteren op het leerjaar van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - "8"
+          - "9"
+          - "10"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_optie"
+        in: "query"
+        description: "Filteren op de optie van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_sectie"
+        in: "query"
+        description: "Filteren op de sectie van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+          enum:
+          - "1"
+          - "2"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_studierichting"
+        in: "query"
+        description: "Filteren op de studierichting van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_administratievegroep_traject"
+        in: "query"
+        description: "Filteren op het traject van de administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op nummer van de instelling."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer van de instellingslocatie."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "filter_vak_code"
+        in: "query"
+        description: "Filteren op vak dat binnen de administratieve groep ingericht\
+          \ wordt."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "zoek_administratievegroep_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op administratievegroepen enkel administratievegroepen\
+          \ tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_administratievegroep_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van administratievegroep."
+        required: false
+        type: "string"
+        x-example: "BAK 1joDG6 textielatelier"
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar administratieve groepen ook alle administratieve\
+          \ groepen in de nabije toekomst betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_instelling_naam"
+        in: "query"
+        description: "Zoeken op naam van de instelling."
+        required: false
+        type: "string"
+        x-example: "CVO CLT"
+      - name: "zoek_optie_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van de optie waartoe de administratieve\
+          \ groep behoort."
+        required: false
+        type: "string"
+        x-example: "Textielatelier"
+      - name: "zoek_studierichting_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van de studierichting waartoe de administratieve\
+          \ groep behoort."
+        required: false
+        type: "string"
+        x-example: "cineast"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstAdministratievegroepen"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /administratievegroep/{administratievegroepcode}:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Detailfiche van een administratieve groep DKO."
+      description: "Raadpleeg detailgegevens van één administratieve groep deeltijds\
+        \ kunstonderwijs op basis van een administratievegroepscode."
+      parameters:
+      - name: "administratievegroepcode"
+        in: "path"
+        description: "Sleutel om de administratieve groep uniek te identificeren"
+        required: true
+        type: "integer"
+        format: "int32"
+        x-example: 38673
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Administratievegroep"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /ingerichteadministratievegroep:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Lijst met ingerichte administratieve groepen DKO per schooljaar."
+      description: "Raadpleeg een lijst met ingerichte administratieve groepen in\
+        \ het deeltijds kunstonderwijs, rekening houdend met zoektermen en filters.\
+        \ Wanneer er geen schooljaar gespecifieerd wordt, worden enkel de ingerichte\
+        \ administratieve groepen van het standaard schooljaar getoond."
+      parameters:
+      - name: "filter_administratievegroep_code"
+        in: "query"
+        description: "Filteren op de code van de ingerichte administratieve groep."
+        required: false
+        type: "array"
+        items:
+          type: "string"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op het instellingsnummer van de instelling waar de\
+          \ adm. groep wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op het vestigingsnummer van de vestiging waar de adm.\
+          \ groep wordt ingericht."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar waarin de administratieve groep ingericht\
+          \ wordt. Indien het schooljaar niet gespecifieerd wordt, worden de ingerichte\
+          \ adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2021
+      - name: "zoek_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op ingerichte administratievegroepen enkel ingerichte\
+          \ administratievegroepen tonen die sinds de opgegeven datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstIngerichteAdministratievegroepen"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /vak:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Lijst met vakken DKO."
+      description: "Raadpleeg een lijst met vakken in het deeltijds kunstonderwijs,\
+        \ rekening houdend met zoektermen en filters."
+      parameters:
+      - name: "filter_administratievegroep_code"
+        in: "query"
+        description: "Filteren op administratieve groep waarbinnen het vak ingericht\
+          \ kan worden."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instelling_nummer"
+        in: "query"
+        description: "Filteren op instellingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_instellingslocatie_vestigingsnummer"
+        in: "query"
+        description: "Filteren op vestigingsnummer."
+        required: false
+        type: "array"
+        items:
+          type: "integer"
+          format: "int32"
+        collectionFormat: "csv"
+      - name: "filter_schooljaar"
+        in: "query"
+        description: "Filteren op het schooljaar. Indien het schooljaar niet gespecifieerd\
+          \ wordt, worden de adm. groepen van het standaard schooljaar getoond."
+        required: false
+        type: "integer"
+        format: "int32"
+        x-example: 2022
+      - name: "zoek_inclusief_toekomst"
+        in: "query"
+        description: "Bij het zoeken naar vakken ook alle vakken in de nabije toekomst\
+          \ betrekken."
+        required: false
+        type: "boolean"
+        x-example: true
+      - name: "zoek_vak_gewijzigd_sinds"
+        in: "query"
+        description: "Bij het zoeken op vak enkel vakken tonen die sinds de opgegeven\
+          \ datum gewijzigd werden."
+        required: false
+        type: "string"
+        format: "date"
+        x-example: "2021-01-30"
+      - name: "zoek_vak_omschrijving"
+        in: "query"
+        description: "Zoeken op omschrijving van het vak"
+        required: false
+        type: "string"
+        x-example: "Specifiek artistiek atelier: levend model"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "integer"
+        default: 1
+        format: "int32"
+      - name: "size"
+        in: "query"
+        description: "size"
+        required: false
+        type: "integer"
+        default: 20
+        format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/LijstVakken"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /vak/{vakcode}:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Detailfiche van een vak DKO."
+      description: "Raadpleeg detailgegevens van één vak in het deeltijds kunstonderwijs\
+        \ op basis van de vakcode."
+      parameters:
+      - name: "vakcode"
+        in: "path"
+        description: "Sleutel om het vak uniek te identificeren"
+        required: true
+        type: "integer"
+        minimum: 1
+        exclusiveMinimum: false
+        format: "int32"
+        x-example: 1395
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Vak"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /maxschooljaar:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Het maximale schooljaar."
+      description: "Raadpleeg het maximale schooljaar waarvoor het ingerichte onderwijsaanbod\
+        \ beschikbaar is. Ingericht onderwijsaanbod kan je maximaal tot en met het\
+        \ eerstvolgende schooljaar raadplegen.\nEen schooljaar loopt van 1 september\
+        \ tot en met 31 augustus. De waarde van het schooljaar is steeds het eerste\
+        \ kalenderjaar van dat schooljaar. Schooljaar 2021-2022 stellen we dus voor\
+        \ als 2021.\n"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+  /standaardschooljaar:
+    get:
+      tags:
+      - "Onderwijsaanbod DKO"
+      summary: "Het standaard schooljaar."
+      description: "Raadpleeg het standaard schooljaar waarvoor het ingericht onderwijsaanbod\
+        \ getoond wordt.\nTot en met 14 augustus is het standaard schooljaar gelijk\
+        \ aan het huidige schooljaar. Vanaf 15 augustus is het standaard schooljaar\
+        \ het eerstvolgende schooljaar.\nEen schooljaar loopt van 1 september tot\
+        \ en met 31 augustus. De waarde van het schooljaar is steeds het eerste kalenderjaar\
+        \ van dat schooljaar. Schooljaar 2021-2022 stellen we dus voor als 2021.\n"
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/Schooljaar"
+        "400":
+          description: "Ongeldige request"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Uitzondering"
+        "404":
+          description: "Er zijn geen gegevens gevonden."
+        "500":
+          description: "Er is een fout opgetreden."
+      deprecated: false
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: "apiKey"
+    name: "x-api-key"
+    in: "header"
+  ApiKeyAuthQueryParam:
+    type: "apiKey"
+    name: "apikey"
+    in: "query"
+definitions:
+  Administratievegroep:
+    type: "object"
+    required:
+    - "administratievegroep_code"
+    - "administratievegroep_omschrijving"
+    - "administratievegroep_korte_omschrijving"
+    - "administratievegroep_ingericht"
+    - "schooljaar"
+    - "administratievegroep_datum_laatste_wijziging"
+    properties:
+      administratievegroep_code:
+        type: "integer"
+        format: "int32"
+        example: 38673
+        description: "Code van de administratieve groep."
+      administratievegroep_omschrijving:
+        type: "string"
+        example: "BAK 1joDG6 textielatelier"
+        description: "Omschrijving van de administratieve groep."
+        maximum: 130
+      administratievegroep_korte_omschrijving:
+        type: "string"
+        example: "BAK 1joDG6 textielatelier"
+        description: "Korte omschrijving van de administratieve groep."
+        maximum: 50
+      administratievegroep_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of een administratieve groep ingericht wordt tijdens\
+          \ het schooljaar."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn."
+      administratievegroep_begindatum:
+        type: "string"
+        format: "date"
+        example: "1975-09-01"
+        description: "Datum vanaf wanneer  de administratieve groep kan ingericht\
+          \ worden."
+      administratievegroep_einddatum:
+        type: "string"
+        format: "date"
+        example: "2025-08-31"
+        description: "Datum tot wanneer de  administratieve groep ingericht kan worden."
+      administratievegroep_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de administratievegroep voor het\
+          \ laatst gewijzigd werden."
+      administratievegroep_domein:
+        description: "Het DKO is onderverdeeld in vier domeinen: Beeldende en Audiovisuele\
+          \ Kunsten, Dans, Muziek en Woordkunst-drama"
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_graad:
+        description: "Een graad DKO is een geheel van leerjaren, tijdens dewelke een\
+          \ bepaald administratieve groepsniveau dient bereikt te worden en dat wordt\
+          \ afgesloten met een getuigschrift of eindattest. De specialisatie- en kortlopende\
+          \ administratieve groepen zijn graadloos."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_hoofdstructuur:
+        description: "Hoofdstructuur waartoe de administratieve groep behoort."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_leerjaar:
+        description: "Leerjaar van de administratieve groep."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_optie:
+        description: "Een optie DKO is een samenhangend geheel van vakken dat tot\
+          \ doel heeft een specifieke administratieve groep te verschaffen."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_sectie:
+        description: "Een sectie duidt aan of in een administratieve groep uitsluitend\
+          \ volwassenen of uitsluitend jongeren mogen worden ingeschreven. Secties\
+          \ zijn enkel van toepassing voor de tweede graad van het domein muzien en\
+          \ de derde graad van het domein Beeldende en Audiovisuele kunsten."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_studierichting:
+        description: "Een studierichting is een combinatie van vakken die samen een\
+          \ bepaalde discipline of een bepaalde administratieve groep vormen. Studierichtingen\
+          \ zijn enkel van toepassing in de vierde graad en de specialisatie- en kortlopende\
+          \ administratieve groepen."
+        $ref: "#/definitions/CodeOmschrijving"
+      administratievegroep_traject:
+        description: "Het traject van de administratieve groep duidt aan over hoeveel\
+          \ leerjaren de volledige administratieve groep gespreid wordt. Voor sommige\
+          \ administratieve groepen kan er uit verschillende trajecten gekozen worden."
+        $ref: "#/definitions/CodeOmschrijving"
+    title: "Administratieve groep"
+  Vak:
+    type: "object"
+    required:
+    - "vak_code"
+    - "vak_omschrijving"
+    - "vak_ingericht"
+    - "schooljaar"
+    - "vak_datum_laatste_wijziging"
+    properties:
+      vak_code:
+        type: "integer"
+        format: "int32"
+        example: 1395
+        description: "Vakcode."
+      vak_omschrijving:
+        type: "string"
+        example: "Specifiek artistiek atelier: levend model"
+        description: "Omschrijving van het vak."
+      vak_ingericht:
+        type: "boolean"
+        example: true
+        description: "Aanduiding of het vak ingericht wordt tijdens het schooljaar.\
+          \ Een vak is ingericht als er minstens één leerling voor het vak ingeschreven\
+          \ is."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2022
+        description: "Schooljaar waarvoor de gegevens van toepassing zijn. "
+      vak_datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over het vak voor het laatst gewijzigd\
+          \ werden."
+      vak_begindatum:
+        type: "string"
+        format: "date"
+        example: "2018-09-01"
+        description: "Datum vanaf wanneer het vak kan ingericht worden."
+      vak_einddatum:
+        type: "string"
+        format: "date"
+        example: "2022-08-31"
+        description: "Datum tot wanneer het vak ingericht kan worden."
+      vak_hoofdstructuur:
+        description: "Hoofdstructuur waartoe het vak behoort."
+        $ref: "#/definitions/CodeOmschrijving"
+    title: "Vak"
+  IngerichteAdministratievegroep:
+    type: "object"
+    required:
+    - "administratievegroep_code"
+    - "administratievegroep_omschrijving"
+    - "datum_laatste_wijziging"
+    - "instelling_naam"
+    - "instelling_nummer"
+    - "instellingslocatie_vestigingsnummer"
+    - "schooljaar"
+    properties:
+      administratievegroep_code:
+        type: "integer"
+        format: "int32"
+        example: 15072
+        description: "Code van de administratieve groep."
+      administratievegroep_omschrijving:
+        type: "string"
+        example: "BLO Lager onderwijs type 1"
+        description: "Omschrijving van de administatieve groep."
+      begindatum:
+        type: "string"
+        format: "date"
+        example: "2023-09-01"
+        description: "Begindatum van de ingerichte administratieve groep."
+      einddatum:
+        type: "string"
+        format: "date"
+        example: "2024-08-31"
+        description: "Einddatum van de ingerichte administratieve groep."
+      datum_laatste_wijziging:
+        type: "string"
+        format: "date"
+        example: "2021-01-30"
+        description: "Datum waarop de gegevens over de ingerichte administratievegroep\
+          \ voor het laatst gewijzigd werden."
+      instelling_naam:
+        type: "string"
+        description: "Naam van de instelling waar de administratieve groep wordt ingericht."
+      instelling_nummer:
+        type: "integer"
+        format: "int32"
+        example: 25296
+        description: "Nummer van de instelling waar de administratieve groep wordt\
+          \ ingericht."
+      instellingslocatie_vestigingsnummer:
+        type: "integer"
+        format: "int32"
+        example: 1
+        description: "Nummer van de vestiging waar de administratieve groep wordt\
+          \ ingericht."
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2021
+        description: "Schooljaar waarin de administratieve groep is ingericht."
+    title: "Ingerichte administratieve groep"
+  LijstAdministratievegroepen:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Administratievegroep"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst administratieve groepen"
+  LijstIngerichteAdministratievegroepen:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/IngerichteAdministratievegroep"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst ingerichte administratieve groepen"
+  LijstVakken:
+    type: "object"
+    properties:
+      meta:
+        $ref: "#/definitions/MetaContent"
+      content:
+        type: "array"
+        items:
+          $ref: "#/definitions/Vak"
+      links:
+        $ref: "#/definitions/Links"
+    title: "Lijst vakken"
+  CodeOmschrijving:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+      omschrijving:
+        type: "string"
+    title: "CodeOmschrijving"
+  Links:
+    type: "array"
+    items:
+      type: "string"
+    title: "Links"
+  MetaContent:
+    type: "object"
+    properties:
+      total_elements:
+        type: "integer"
+        format: "int64"
+        description: "Totaal aantal elementen dat voldoet aan de zoekopdracht"
+      total_pages:
+        type: "integer"
+        format: "int32"
+        description: "Totaal aantal pagina's"
+      number:
+        type: "integer"
+        format: "int32"
+        description: "Huidige paginanummer"
+      number_of_elements:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen op deze pagina"
+      size:
+        type: "integer"
+        format: "int32"
+        description: "Aantal elementen per pagina"
+      first:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      last:
+        type: "boolean"
+        description: "Aanduiding of het eerste element op huidige pagina staat"
+      timestamp:
+        type: "string"
+        format: "datetime"
+        description: "Tijdstip waarop de gegevens laatst geactualiseerd werden"
+    title: "MetaContent"
+  Schooljaar:
+    type: "object"
+    properties:
+      schooljaar:
+        type: "integer"
+        format: "int32"
+        example: 2021
+        description: "Schooljaar"
+    title: "Schooljaar"
+  Uitzondering:
+    type: "object"
+    properties:
+      identificatie:
+        type: "string"
+        description: "Identificatienummer van de foutmelding"
+      diagnose:
+        type: "string"
+        description: "Omschrijving van de uitzondering"
+      type:
+        type: "string"
+        description: "Het type van de uitzondering"
+        enum:
+        - "FOUT"
+        - "WAARSCHUWING"
+        - "INFORMATIEF"
+      annotaties:
+        type: "array"
+        items:
+          $ref: "#/definitions/UitzonderingAnnotatie"
+    title: "Uitzondering"
+  UitzonderingAnnotatie:
+    type: "object"
+    properties:
+      naam:
+        type: "string"
+        description: "Naam van de annotatie"
+      waarde:
+        type: "string"
+        description: "Waarde van de annotatie"
+    title: "UitzonderingAnnotatie"

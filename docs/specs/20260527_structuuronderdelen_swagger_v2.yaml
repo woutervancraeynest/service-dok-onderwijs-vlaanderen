@@ -1,0 +1,1919 @@
+swagger: '2.0'
+info:
+  title: Structuuronderdelen
+  description: >-
+    Met deze api kan je de gegevens raadplegen van structuuronderdelen_groepen
+    en structuuronderdelen van het gemoderniseerd secundair onderwijs, dat sinds
+    1 september 2019 progressief wordt uitgerold voor zowel het voltijds gewoon
+    secundair onderwijs als het buitengewoon secundair onderwijs,
+    opleidingsvormen 3 en 4. Een structuuronderdeel is de officiele benaming
+    voor studierichtingen en opleidingen in het secundair onderwijs.
+    Structuuronderdelen die heel analoog zijn (slechts in enkele details
+    verschillen) worden gegroepeerd in groepen. Structuuronderdelen bevatten
+    eigenschappen die in de loop van de tijd niet zullen veranderen (bv.
+    onderwijsvorm, domein, graad, leerjaren ...) maar bevatten ook eigenschappen
+    die in de loop van de tijd wel kunnen veranderen. Die mogelijk
+    'veranderende' eigenschappen worden gegroepeerd in de 'details' van het
+    structuuronderdeel (bv. samenstelling structuuronderdelen, versies van een
+    beroepskwalificatie, trajecten ...). Structuuronderdelen die zulke
+    veranderingen hebben ondergaan, zullen dus meerdere opeenvolgende
+    structuuronderdeel_details omvatten. Aan de begin- en einddatum is te zien
+    welke details in welke periode van toepassing waren.
+  contact:
+    name: Liezel Pauwels - AHOVOKS
+    url: >-
+      https://www.vlaanderen.be/organisaties/administratieve-diensten-van-de-vlaamse-overheid/beleidsdomein-onderwijs-en-vorming/agentschap-voor-hoger-onderwijs-volwassenenonderwijs-kwalificaties-en-studietoelagen
+    email: liezel.pauwels@ond.vlaanderen.be
+  license:
+    name: Vlaamse Overheid Modellicentie Gratis Hergebruik - v1.0
+    url: >-
+      https://overheid.vlaanderen.be/sites/default/files/documenten/ict-egov/licenties/hergebruik/modellicentie_gratis_hergebruik_v1_0.html
+  version: 2.0.0
+host: onderwijs.api.vlaanderen.be
+basePath: /kwalificaties-en-curriculum/structuuronderdelen/v2
+schemes:
+  - https
+securityDefinitions:
+  ApiKeyAuthHeader:
+    type: apiKey
+    name: x-api-key
+    in: header
+  ApiKeyAuthQueryParam:
+    type: apiKey
+    name: apikey
+    in: query
+security:
+  - ApiKeyAuthHeader: []
+  - ApiKeyAuthQueryParam: []
+produces:
+  - application/json
+parameters:
+  pagenr:
+    name: pagenr
+    in: query
+    type: integer
+    default: 1
+    required: false
+    description: Paginanummer van opgevraagde lijst
+  size:
+    name: size
+    in: query
+    type: integer
+    default: 20
+    required: false
+    description: Het aantal elementen per pagina
+  filter_graad:
+    name: filter_graad
+    in: query
+    description: >-
+      In deze filter kan je de graad code (vb: 3) opgeven en dan komen enkel die
+      structuuronderdeel groepen in het resultaat met de betreffende graad.
+    required: false
+    type: string
+    x-example: '3'
+  filter_finaliteit:
+    name: filter_finaliteit
+    in: query
+    description: >-
+      In deze filter kan je de finaliteit code (vb: DO) opgeven en dan komen
+      enkel die structuuronderdeel groepen in het resultaat met de betreffende
+      finaliteit.
+    required: false
+    type: string
+    x-example: DO
+  filter_basisoptiecombinatie:
+    name: filter_basisoptiecombinatie
+    in: query
+    description: >-
+      In deze filter kan je de basisoptiecombinatie_nummer  (vb: BOC-0002)
+      opgeven en dan komen enkel die structuuronderdeel groepen en
+      structuuronderdelen terug in het resultaat als het structuuronderdeel de
+      betreffende basisoptiecombinatie heeft.
+    required: false
+    type: string
+    x-example: BOC-0002
+  zoek_titel:
+    name: zoek_titel
+    in: query
+    description: >-
+      In deze zoekfilter kan je de een tekst  (vb: Latijn) opgeven en dan komen
+      enkel die structuuronderdeel groepen en structuuronderdelen terug in het
+      resultaat als het structuuronderdeel de betreffende titel of deel van de
+      titel heeft.
+    required: false
+    type: string
+    x-example: Latijn
+  filter_situatiedatum:
+    name: filter_situatiedatum
+    in: query
+    description: >-
+      In deze filter kan je een datum weergeven  (vb: 2023-03-01) opgeven en dan
+      komen enkel die structuuronderdeel groepen en structuuronderdelen terug in
+      het resultaat als het structuuronderdeel actief is in de die periode.
+    required: false
+    type: string
+    format: date
+    x-example: '2023-03-01'
+  zoek_gewijzigd_sinds:
+    name: zoek_gewijzigd_sinds
+    in: query
+    description: >-
+      In deze filter kan je een datum (vb: 2023-03-01) opgeven en dan komen
+      enkel die structuuronderdeel groepen en structuuronderdelen terug in het
+      resultaat als het structuuronderdeel gewijzigd op of na deze datum.
+    required: false
+    type: string
+    format: date
+    x-example: '2023-03-01'
+paths:
+  /structuuronderdeelgroep:
+    get:
+      summary: >-
+        Geeft de lijst van alle structuuronderdeelgroepen en diens
+        structuuronderdelen en structuuronderdeeldetails
+      produces:
+        - application/json
+      tags:
+        - structuuronderdeelgroep
+      parameters:
+        - $ref: '#/parameters/pagenr'
+        - $ref: '#/parameters/size'
+        - $ref: '#/parameters/filter_graad'
+        - $ref: '#/parameters/filter_finaliteit'
+        - $ref: '#/parameters/filter_basisoptiecombinatie'
+        - $ref: '#/parameters/zoek_titel'
+        - $ref: '#/parameters/filter_situatiedatum'
+        - $ref: '#/parameters/zoek_gewijzigd_sinds'
+      responses:
+        '200':
+          description: Success
+          schema:
+            type: object
+            properties:
+              structuuronderdeel_groepen:
+                type: array
+                items:
+                  $ref: '#/definitions/structuuronderdeel_groep.full.object'
+              meta:
+                $ref: '#/definitions/meta.object'
+        '401':
+          description: Unauthorized
+          schema:
+            type: object
+            properties:
+              uitzonderingen:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identificatie:
+                      type: number
+                      enum:
+                        - 31001
+                      example: 31001
+                    diagnose:
+                      type: string
+                      enum:
+                        - >-
+                          U bent niet gemachtigd om de resource GET
+                          v2/structuuronderdeelgroep te raadplegen.
+                      example: >-
+                        U bent niet gemachtigd om de resource GET
+                        v2/structuuronderdeelgroep te raadplegen.
+                    type:
+                      type: string
+                      example: ERROR
+        '404':
+          description: No data found
+          schema:
+            type: object
+            properties:
+              uitzonderingen:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identificatie:
+                      type: number
+                      enum:
+                        - 31004
+                      example: 31004
+                    diagnose:
+                      type: string
+                      enum:
+                        - Er werd geen data gevonden.
+                      example: Er werd geen data gevonden.
+                    type:
+                      type: string
+                      example: ERROR
+        '500':
+          description: Internal server error
+          schema:
+            type: object
+            properties:
+              uitzonderingen:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identificatie:
+                      type: number
+                      enum:
+                        - 31003
+                      example: 31003
+                    diagnose:
+                      type: string
+                      enum:
+                        - >-
+                          Er is iets misgelopen. Deze fout werd opgeslagen met
+                          referentie: #ID#.
+                      example: >-
+                        Er is iets misgelopen. Deze fout werd opgeslagen met
+                        referentie: #ID#.
+                    type:
+                      type: string
+                      example: ERROR
+        '501':
+          description: Not implemented
+          schema:
+            type: object
+            properties:
+              uitzonderingen:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identificatie:
+                      type: number
+                      enum:
+                        - 31002
+                      example: 31002
+                    diagnose:
+                      type: string
+                      enum:
+                        - >-
+                          De resource die u probeerde te raadplegen is niet
+                          geïmplementeerd.
+                      example: >-
+                        De resource die u probeerde te raadplegen is niet
+                        geïmplementeerd.
+                    type:
+                      type: string
+                      example: ERROR
+        '503':
+          description: Service unavailable
+          schema:
+            type: object
+            properties:
+              uitzonderingen:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identificatie:
+                      type: number
+                      enum:
+                        - 31000
+                      example: 31000
+                    diagnose:
+                      type: string
+                      enum:
+                        - >-
+                          De resource GET v2/structuuronderdeelgroep is
+                          momenteel niet actief.
+                      example: >-
+                        De resource GET v2/structuuronderdeelgroep is momenteel
+                        niet actief.
+                    type:
+                      type: string
+                      example: ERROR
+  /structuuronderdeel/{structuuronderdeel_nummer}:
+    get:
+      summary: Geeft alle info van een structuuronderdeel terug
+      produces:
+        - application/json
+      tags:
+        - structuuronderdeel
+      parameters:
+        - name: structuuronderdeel_nummer
+          in: path
+          description: Nummer van het structuuronderdeel
+          required: true
+          type: integer
+          x-example: '14'
+      responses:
+        '200':
+          description: Success
+          schema:
+            $ref: '#/definitions/structuuronderdeel.full.object'
+  /structuuronderdeel_detail/{structuuronderdeel_detail_nummer}/{informatie_type}:
+    get:
+      summary: Geeft het curriculumdossier van een structuuronderdeel detail terug
+      produces:
+        - application/json
+      tags:
+        - structuuronderdeel detail
+      parameters:
+        - name: structuuronderdeel_detail_nummer
+          in: path
+          description: Nummer van het structuuronderdeel detail
+          required: true
+          type: string
+          x-example: ADV-0001
+        - name: informatie_type
+          in: path
+          description: informatie type
+          required: true
+          type: string
+          x-example: curriculumdossier
+          enum:
+            - curriculumdossier
+      responses:
+        '200':
+          description: Success
+          schema:
+            $ref: '#/definitions/structuuronderdeel-detail-informatie.object'
+definitions:
+  structuuronderdeel_groep.structuuronderdeel_groep_nummer:
+    type: string
+    example: G-0001
+    description: Het nummer van de structuuronderdeel_groep
+  structuuronderdeel_groep.titel:
+    type: string
+    example: Bandenmonteur
+    description: De naam van de structuuronderdeel_groep
+  structuuronderdeel_groep.opleidingsvorm:
+    type: object
+    description: >-
+      De opledingsvorm geeft aan welke doelstelling wordt nagestreefd binnen het
+      buitengewoon onderwijs.
+    properties:
+      code:
+        type: string
+        example: '3'
+        enum:
+          - '1'
+          - '2'
+          - '3'
+      omschrijving:
+        type: string
+        example: Beroepsonderwijs
+        enum:
+          - Sociale aanpassing
+          - Sociale aanpassing en arbeidsgeschiktmaking
+          - Beroepsonderwijs
+  structuuronderdeel_groep.finaliteit:
+    type: object
+    description: >-
+      De finaliteit geeft aan wat een leerling na het secundair onderwijs kan
+      doen.
+    properties:
+      code:
+        type: string
+        example: A
+        enum:
+          - A
+          - DU
+          - DO
+          - E
+          - G
+      omschrijving:
+        type: string
+        example: Arbeidsmarktfinaliteit
+        enum:
+          - Arbeidsmarktfinaliteit
+          - Dubbele finaliteit
+          - Doorstroomfinaliteit
+          - NVT (eerste graad)
+          - Geen
+  structuuronderdeel_groep.graad:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '2'
+        enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - HBO
+          - OKAN
+      omschrijving:
+        type: string
+        example: Tweede graad
+        enum:
+          - Eerste graad
+          - Tweede graad
+          - Derde graad
+          - Vierde graad
+          - Hoger beroepsonderwijs
+          - Onthaalklas anderstalige nieuwkomers
+  structuuronderdeel_groep.stroom:
+    type: object
+    properties:
+      code:
+        type: string
+        example: A_STROOM
+        enum:
+          - A_STROOM
+          - B_STROOM
+      omschrijving:
+        type: string
+        example: A-stroom
+        enum:
+          - A-stroom
+          - B-stroom
+  structuuronderdeel_groep.onderwijsniveau:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '3'
+        enum:
+          - '3'
+      omschrijving:
+        type: string
+        example: Secundair Onderwijs
+        enum:
+          - Secundair Onderwijs
+  structuuronderdeel_groep.soort_leerjaar:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '1'
+        enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+          - '9'
+      omschrijving:
+        type: string
+        example: Leerjaar
+        enum:
+          - Leerjaar
+          - Tweede leerjaar B
+          - Algemeen leerjaar beroepsonderwijs
+          - Beroepsvoorbereidend leerjaar
+          - Secundair na Secundair
+          - Alternerend leerjaar
+          - Onthaaljaar
+          - Specialisatiejaar
+          - Voorbereidend jaar voor hoger onderwijs
+  structuuronderdeel_groep.type_7de_leerjaar:
+    type: object
+    properties:
+      code:
+        type: string
+        example: NA_OK4
+        enum:
+          - TSO_TIJDELIJK
+          - BSO_TIJDELIJK
+          - VOORBEREIDING_HO
+          - NA_OK4
+          - NA_OK3
+      omschrijving:
+        type: string
+        example: 7de leerjaar gericht op instroom arbeidsmarkt na behaalde OK4
+        enum:
+          - 7de leerjaar tso (geldig tot 31/8/2025)
+          - >-
+            7de leerjaar gericht op instroom arbeidsmarkt bso (geldig tot
+            31/8/2025)
+          - 7de leerjaar gericht op het hoger onderwijs
+          - 7de leerjaar gericht op instroom arbeidsmarkt na behaalde OK4
+          - 7de leerjaar gericht op instroom arbeidsmarkt na behaalde OK3
+    description: In het 7de leerjaar kan men verschillende types onderscheiden.
+  structuuronderdeel_groep.object:
+    type: object
+    properties:
+      structuuronderdeel_groep_nummer:
+        $ref: '#/definitions/structuuronderdeel_groep.structuuronderdeel_groep_nummer'
+      titel:
+        $ref: '#/definitions/structuuronderdeel_groep.titel'
+      opleidingsvorm:
+        $ref: '#/definitions/structuuronderdeel_groep.opleidingsvorm'
+      finaliteit:
+        $ref: '#/definitions/structuuronderdeel_groep.finaliteit'
+      graad:
+        $ref: '#/definitions/structuuronderdeel_groep.graad'
+      stroom:
+        $ref: '#/definitions/structuuronderdeel_groep.stroom'
+      onderwijsniveau:
+        $ref: '#/definitions/structuuronderdeel_groep.onderwijsniveau'
+      soort_leerjaar:
+        $ref: '#/definitions/structuuronderdeel_groep.soort_leerjaar'
+      type_7de_leerjaar:
+        $ref: '#/definitions/structuuronderdeel_groep.type_7de_leerjaar'
+    required:
+      - structuuronderdeel_groep_nummer
+      - titel
+      - onderwijsniveau
+      - soort_leerjaar
+  structuuronderdeel_groep.full.object:
+    type: object
+    properties:
+      structuuronderdeel_groep_nummer:
+        $ref: '#/definitions/structuuronderdeel_groep.structuuronderdeel_groep_nummer'
+      titel:
+        $ref: '#/definitions/structuuronderdeel_groep.titel'
+      opleidingsvorm:
+        $ref: '#/definitions/structuuronderdeel_groep.opleidingsvorm'
+      finaliteit:
+        $ref: '#/definitions/structuuronderdeel_groep.finaliteit'
+      graad:
+        $ref: '#/definitions/structuuronderdeel_groep.graad'
+      stroom:
+        $ref: '#/definitions/structuuronderdeel_groep.stroom'
+      onderwijsniveau:
+        $ref: '#/definitions/structuuronderdeel_groep.onderwijsniveau'
+      soort_leerjaar:
+        $ref: '#/definitions/structuuronderdeel_groep.soort_leerjaar'
+      type_7de_leerjaar:
+        $ref: '#/definitions/structuuronderdeel_groep.type_7de_leerjaar'
+      structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel.object'
+    required:
+      - structuuronderdeel_groep_nummer
+      - titel
+      - onderwijsniveau
+      - soort_leerjaar
+  structuuronderdeel.structuuronderdeel_nummer:
+    type: integer
+    example: '1'
+    description: Het nummer van het structuuronderdeel
+  structuuronderdeel.titel:
+    type: string
+    example: Bandenmonteur duaal
+    description: De naam van het structuuronderdeel
+  structuuronderdeel.begindatum:
+    type: string
+    pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+    example: '2050-05-17'
+    description: Datum vanaf wanneer het structuuronderdeel ingericht kan worden.
+  structuuronderdeel.einddatum:
+    type: string
+    pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+    example: '2050-05-17'
+    description: Datum tot wanneer het structuuronderdeel ingericht kan worden.
+  structuuronderdeel.ov4_mogelijk:
+    type: boolean
+    example: false
+    enum:
+      - true
+      - false
+    description: >-
+      Geeft aan dat het structuuronderdeel ook in het buitengewoon onderwijs
+      opleidingsvorm 4 mag worden ingericht.
+  structuuronderdeel.studierichting_nummer_oud:
+    type: string
+    example: '1257'
+    description: >-
+      Het nummer dat in mainframe (I&L) aan deze studierichting werd gegeven in
+      het gewoon onderwijs.
+  structuuronderdeel.afdeling_nummer_oud:
+    type: string
+    example: '177'
+    description: >-
+      Het nummer dat in mainframe (I&L) aan deze opleiding werd gegeven in het
+      buitengewoon onderwijs.
+  structuuronderdeel.duaal:
+    type: boolean
+    example: true
+    description: >-
+      Geeft aan dat het structuuronderdeel ook via duaal leren (school +
+      werkplek) mag worden ingericht.
+  structuuronderdeel.aanloop:
+    type: boolean
+    example: false
+    description: >-
+      Geeft aan dat een duaal structuuronderdeel een aanloopstructuuronderdeel
+      (= voorbereiding op instap in duaal leren) is of niet.
+  structuuronderdeel.discipline:
+    type: string
+    example: Administratie en distributie
+    description: Bundelt een groep van inhoudelijk verwante structuuronderdelen.
+    enum:
+      - Administratie en distributie
+      - Architectuur en beeldende kunst
+      - Auto en tweewielers
+      - Biotechnologie en chemie
+      - Chemie
+      - Creatie en ambacht
+      - Decoratieve technieken
+      - Elektriciteit
+      - Goud-juwelen
+      - Grafische technieken
+      - Grafische technieken en media
+      - Horeca
+      - Hotel
+      - Hout en bouw
+      - Klassiek
+      - Kleding en confectie
+      - Koeling en warmte
+      - Land- en tuinbouw
+      - Lichaamsverzorging
+      - Maatschappelijke veiligheid
+      - Maritiem
+      - Marmerbewerking
+      - Mechanica-elektriciteit
+      - Metaal
+      - Modecreatie
+      - Moderealisatie en textielverzorging
+      - Modern
+      - Paramedisch
+      - Personenzorg
+      - Podiumkunsten
+      - Rijn- en binnenvaart
+      - Sport
+      - Tandtechnieken
+      - Technologie en industrie
+      - Textiel
+      - Toerisme, taal en cultuur
+      - Verzorgingstechnieken
+      - Voeding
+  structuuronderdeel.coefficient:
+    type: number
+    format: float
+    example: '1.10'
+    pattern: ^\d+(\.\d{1,2})?$
+    description: >-
+      Geeft het aantal uren-leraar aan dat elke leerling genereert binnen een
+      structuuronderdeel.
+  structuuronderdeel.stem_classificatie:
+    type: string
+    example: STEM
+    description: Wordt toegekend aan structuuronderdelen met een hoog STEM-gehalte.
+    enum:
+      - STEM
+      - NIET-STEM
+      - Niet van toepassing
+  structuuronderdeel.onderwijsvorm:
+    type: object
+    description: >-
+      De onderwijsvorm gaat van abstract-theoretisch tot praktisch-uitvoerend:
+      aso, tso, kso en bso.
+    properties:
+      code:
+        type: string
+        example: ASO
+        enum:
+          - ASO
+          - BSO
+          - KSO
+          - TSO
+          - GSO
+          - HBO
+          - OKAN
+      omschrijving:
+        type: string
+        example: Algemeen secundair onderwijs
+        enum:
+          - Algemeen secundair onderwijs
+          - Beroepssecundair onderwijs
+          - Kunstsecundair onderwijs
+          - Technisch secundair onderwijs
+          - Gezamenlijk secundair onderwijs
+          - Hoger beroepsonderwijs
+          - Onthaalklas voor anderstalige nieuwkomers
+  structuuronderdeel.studiedomein:
+    type: object
+    description: Het studiedomein geeft het interessegebied aan.
+    properties:
+      code:
+        type: string
+        example: '2'
+        enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+          - '9'
+          - '10'
+      omschrijving:
+        type: string
+        example: STEM
+        enum:
+          - TAAL EN CULTUUR
+          - STEM
+          - KUNST EN CREATIE
+          - LAND- EN TUINBOUW
+          - ECONOMIE EN ORGANISATIE
+          - MAATSCHAPPIJ EN WELZIJN
+          - SPORT
+          - VOEDING EN HORECA
+          - DOMEINOVERSCHRIJDEND
+          - EERSTE GRAAD
+  structuuronderdeel.fase_buso:
+    type: object
+    description: >-
+      Opleidingsvorm 3 omvat 4 fases: het observatiejaar, de opleidingsfase, de
+      kwalificatiefase en de facultatieve integratiefase.
+    properties:
+      code:
+        type: string
+        example: K
+        enum:
+          - B
+          - O
+          - K
+          - I
+      omschrijving:
+        type: string
+        example: Kwalificatiefase
+        enum:
+          - Observatiejaar
+          - Opleidingsfase
+          - Kwalificatiefase
+          - Integratiefase
+  structuuronderdeel.aantal_semesters_7de_leerjaar:
+    type: integer
+    example: 2
+    description: Aantal semesters voor een 7de leerjaar
+    enum:
+      - 1
+      - 2
+      - 3
+  structuuronderdeel.datum_laatste_wijziging:
+    type: string
+    pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+    example: '2050-05-17'
+    description: >-
+      De datum van de meest recente wijziging op het niveau van het
+      structuuronderdeel, structuuronderdeel_detail of structuuronderdeelgroep.
+  structuuronderdeel.niche:
+    type: boolean
+    example: false
+    description: >-
+      Niche als aanduiding betekent dat er voor dit structuuronderdeel een
+      aanbodbeperking geldt.
+    enum:
+      - true
+      - false
+  structuuronderdeel.api_url:
+    type: string
+    description: >-
+      Via deze api kan je het detail van het gekoppelde structuuronderdeel
+      raadplegen.
+  structuuronderdeel.full.object:
+    type: object
+    description: Is een studierichting.
+    properties:
+      structuuronderdeel_nummer:
+        $ref: '#/definitions/structuuronderdeel.structuuronderdeel_nummer'
+      titel:
+        $ref: '#/definitions/structuuronderdeel.titel'
+      structuuronderdeel_groep:
+        $ref: '#/definitions/structuuronderdeel_groep.object'
+      api_url:
+        $ref: '#/definitions/structuuronderdeel.api_url'
+      begindatum:
+        $ref: '#/definitions/structuuronderdeel.begindatum'
+      einddatum:
+        $ref: '#/definitions/structuuronderdeel.einddatum'
+      ov4_mogelijk:
+        $ref: '#/definitions/structuuronderdeel.ov4_mogelijk'
+      studierichting_nummer_oud:
+        $ref: '#/definitions/structuuronderdeel.studierichting_nummer_oud'
+      afdeling_nummer_oud:
+        $ref: '#/definitions/structuuronderdeel.afdeling_nummer_oud'
+      duaal:
+        $ref: '#/definitions/structuuronderdeel.duaal'
+      aanloop:
+        $ref: '#/definitions/structuuronderdeel.aanloop'
+      discipline:
+        $ref: '#/definitions/structuuronderdeel.discipline'
+      coefficient:
+        $ref: '#/definitions/structuuronderdeel.coefficient'
+      stem_classificatie:
+        $ref: '#/definitions/structuuronderdeel.stem_classificatie'
+      niche:
+        $ref: '#/definitions/structuuronderdeel.niche'
+      aantal_semesters_7de_leerjaar:
+        $ref: '#/definitions/structuuronderdeel.aantal_semesters_7de_leerjaar'
+      datum_laatste_wijziging:
+        $ref: '#/definitions/structuuronderdeel.datum_laatste_wijziging'
+      onderwijsvorm:
+        $ref: '#/definitions/structuuronderdeel.onderwijsvorm'
+      studiedomein:
+        $ref: '#/definitions/structuuronderdeel.studiedomein'
+      fase_buso:
+        $ref: '#/definitions/structuuronderdeel.fase_buso'
+      voorbereidende_structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      vervolg_structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      historiek_structuuronderdelen:
+        type: object
+        properties:
+          vorige_structuuronderdelen:
+            type: array
+            items:
+              $ref: '#/definitions/structuuronderdeel_koppeling.object'
+          volgende_structuuronderdelen:
+            type: array
+            items:
+              $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      basisoptiecombinaties:
+        type: array
+        items:
+          $ref: '#/definitions/basisoptiecombinatie.object'
+      onderwijsstelsels:
+        type: array
+        items:
+          $ref: '#/definitions/onderwijsstelsel.object'
+      instellingstypes:
+        type: array
+        items:
+          $ref: '#/definitions/instellingstype.object'
+      hoofdstructuren:
+        type: array
+        items:
+          $ref: '#/definitions/hoofdstructuur.object'
+      leerjaren:
+        type: array
+        items:
+          $ref: '#/definitions/leerjaar.object'
+      structuuronderdeel_details:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_detail.full.object'
+    required:
+      - structuuronderdeel_nummer
+      - titel
+      - api_url
+      - ov4_mogelijk
+      - duaal
+      - niche
+  structuuronderdeel.object:
+    type: object
+    description: Is een studierichting.
+    properties:
+      structuuronderdeel_nummer:
+        $ref: '#/definitions/structuuronderdeel.structuuronderdeel_nummer'
+      titel:
+        $ref: '#/definitions/structuuronderdeel.titel'
+      api_url:
+        $ref: '#/definitions/structuuronderdeel.api_url'
+      begindatum:
+        $ref: '#/definitions/structuuronderdeel.begindatum'
+      einddatum:
+        $ref: '#/definitions/structuuronderdeel.einddatum'
+      ov4_mogelijk:
+        $ref: '#/definitions/structuuronderdeel.ov4_mogelijk'
+      studierichting_nummer_oud:
+        $ref: '#/definitions/structuuronderdeel.studierichting_nummer_oud'
+      afdeling_nummer_oud:
+        $ref: '#/definitions/structuuronderdeel.afdeling_nummer_oud'
+      duaal:
+        $ref: '#/definitions/structuuronderdeel.duaal'
+      aanloop:
+        $ref: '#/definitions/structuuronderdeel.aanloop'
+      discipline:
+        $ref: '#/definitions/structuuronderdeel.discipline'
+      coefficient:
+        $ref: '#/definitions/structuuronderdeel.coefficient'
+      stem_classificatie:
+        $ref: '#/definitions/structuuronderdeel.stem_classificatie'
+      niche:
+        $ref: '#/definitions/structuuronderdeel.niche'
+      aantal_semesters_7de_leerjaar:
+        $ref: '#/definitions/structuuronderdeel.aantal_semesters_7de_leerjaar'
+      datum_laatste_wijziging:
+        $ref: '#/definitions/structuuronderdeel.datum_laatste_wijziging'
+      onderwijsvorm:
+        $ref: '#/definitions/structuuronderdeel.onderwijsvorm'
+      studiedomein:
+        $ref: '#/definitions/structuuronderdeel.studiedomein'
+      fase_buso:
+        $ref: '#/definitions/structuuronderdeel.fase_buso'
+      voorbereidende_structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      vervolg_structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      historiek_structuuronderdelen:
+        type: object
+        properties:
+          vorige_structuuronderdelen:
+            type: array
+            items:
+              $ref: '#/definitions/structuuronderdeel_koppeling.object'
+          volgende_structuuronderdelen:
+            type: array
+            items:
+              $ref: '#/definitions/structuuronderdeel_koppeling.object'
+      basisoptiecombinaties:
+        type: array
+        items:
+          $ref: '#/definitions/basisoptiecombinatie.object'
+      onderwijsstelsels:
+        type: array
+        items:
+          $ref: '#/definitions/onderwijsstelsel.object'
+      instellingstypes:
+        type: array
+        items:
+          $ref: '#/definitions/instellingstype.object'
+      hoofdstructuren:
+        type: array
+        items:
+          $ref: '#/definitions/hoofdstructuur.object'
+      leerjaren:
+        type: array
+        items:
+          $ref: '#/definitions/leerjaar.object'
+      structuuronderdeel_details:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_detail.object'
+    required:
+      - structuuronderdeel_nummer
+      - titel
+      - api_url
+      - ov4_mogelijk
+      - duaal
+      - niche
+  onderwijsstelsel.object:
+    type: object
+    properties:
+      code:
+        type: string
+        enum:
+          - L
+          - M
+        example: L
+      omschrijving:
+        type: string
+        enum:
+          - Lineair
+          - Modulair
+        example: Lineair
+    required:
+      - code
+      - omschrijving
+  instellingstype.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '126'
+        enum:
+          - '121'
+          - '122'
+          - '123'
+          - '125'
+          - '126'
+      omschrijving:
+        type: string
+        example: School voor buitengewoon secundair onderwijs
+        enum:
+          - School voor voltijds gewoon secundair onderwijs
+          - >-
+            School voor voltijds gewoon secundair onderwijs en deeltijds
+            beroepsonderwijs
+          - Centrum voor deeltijds onderwijs
+          - School voor buitengewoon secundair onderwijs
+          - Syntra
+    description: Wie het structuuronderdeel mag aanbieden.
+    required:
+      - code
+      - omschrijving
+  hoofdstructuur.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '311'
+        enum:
+          - '111'
+          - '121'
+          - '211'
+          - '221'
+          - '311'
+          - '312'
+          - '315'
+          - '316'
+          - '317'
+          - '321'
+          - '411'
+          - '416'
+          - '417'
+          - '511'
+          - '618'
+          - '911'
+          - '912'
+      omschrijving:
+        type: string
+        example: secundair onderwijs
+        enum:
+          - Kleuteronderwijs
+          - Buitengewoon kleuteronderwijs
+          - Lager onderwijs
+          - Buitengewoon lager onderwijs
+          - Secundair onderwijs
+          - Deeltijds beroeps secundair onderwijs
+          - Syntra
+          - deeltijds kunstonderwijs
+          - Volwassenenonderwijs - secundair onderwijs
+          - Buitengewoon secundair onderwijs
+          - Hoger onderwijs
+          - Deeltijds kunstonderwijs - hoger onderwijs
+          - Volwassenenonderwijs - hoger beroepsonderwijs
+          - Universitair onderwijs
+          - Basiseducatie
+          - Centra voor leerlingenbegeleiding
+          - Onthaalbureau
+    description: >-
+      De hoofstructuur bestaat uit 3 elementen (cijfers) die samen de
+      hoofdstructuur van een school bepalen. Het 1ste cijfer geeft het niveau
+      van onderwijs- (1 = kleuteronderwijs, 2 = lager onderwijs, 3 = secundair
+      onderwijs, 4 = hoger onderwijs). Het 2de cijfer staat voor het soort
+      onderwijs (1 = gewoon onderwijs, 2 = buitengewoon onderwijs). Het derde
+      cijfer staat voor het soort aanbieder (1 = voltijds onderwijs, 2 = cdo, 5
+      = syntra, 6 = deeltijds kunstonderwijs).
+    required:
+      - code
+      - omschrijving
+  leerjaar.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '3'
+        enum:
+          - '1'
+          - '2'
+          - '3'
+      omschrijving:
+        type: string
+        example: Derde leerjaar
+        enum:
+          - Eerste leerjaar
+          - Tweede leerjaar
+          - Derde leerjaar
+      begindatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2021-09-01'
+      einddatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2023-08-31'
+    required:
+      - code
+      - omschrijving
+      - begindatum
+  detail_status.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: ERKEND
+      omschrijving:
+        type: string
+        example: Erkend
+    description: Status van structuuronderdeel_detail
+    required:
+      - code
+      - omschrijving
+  structuuronderdeel_koppeling.object:
+    type: object
+    properties:
+      structuuronderdeel_nummer:
+        type: integer
+        example: '14'
+      titel:
+        type: string
+        example: Bandenmonteur duaal
+        description: De naam van het structuuronderdeel
+      api_url:
+        type: string
+        description: >-
+          Via deze api kan je het detail van het gekoppelde structuuronderdeel
+          raadplegen.
+    required:
+      - structuuronderdeel_nummer
+      - titel
+      - api_url
+  basisoptiecombinatie.object:
+    type: object
+    description: Combinatie van basisopties, enkel relevant voor het 2de leerjaar B
+    properties:
+      basisoptiecombinatie_nummer:
+        type: string
+        example: BOC-0001
+      titel:
+        type: string
+        example: Kunst en creatie - Maatschappij en welzijn - Stem-technieken
+        description: De naam van basisoptie combinatie
+      api_url:
+        type: string
+        description: >-
+          Via deze api kan je de lijst van alle structuuronderdeelgroepen en
+          diens structuuronderdelen raadplegen die voorkomen in de
+          basisoptiecombinatie.
+      structuuronderdelen:
+        type: array
+        items:
+          $ref: '#/definitions/structuuronderdeel_koppeling.object'
+    required:
+      - basisoptiecombinatie_nummer
+      - titel
+      - structuuronderdelen
+      - api_url
+  structuuronderdeel_detail.versie:
+    type: string
+    example: S-1-V1
+    description: Versienummer van het structuuronderdeel_detail
+  structuuronderdeel_detail.nummer:
+    type: string
+    example: ADV-0001
+    description: Nummer van het structuuronderdeel_detail
+  structuuronderdeel_detail.object:
+    type: object
+    properties:
+      structuuronderdeel_detail_nummer:
+        $ref: '#/definitions/structuuronderdeel_detail.nummer'
+      structuuronderdeel_detail_versie:
+        $ref: '#/definitions/structuuronderdeel_detail.versie'
+      begindatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2021-09-01'
+        description: >-
+          Datum vanaf wanneer het structuuronderdeel_detail ingericht kan
+          worden.
+      einddatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2023-08-31'
+        description: Datum tot wanneer het structuuronderdeel_detail ingericht kan worden.
+      status:
+        $ref: '#/definitions/detail_status.object'
+    required:
+      - structuuronderdeel_detail_nummer
+      - status
+  structuuronderdeel_detail.full.object:
+    type: object
+    properties:
+      structuuronderdeel_detail_nummer:
+        $ref: '#/definitions/structuuronderdeel_detail.nummer'
+      structuuronderdeel_detail_versie:
+        $ref: '#/definitions/structuuronderdeel_detail.versie'
+      omschrijving:
+        type: string
+        description: Informatie over de inhoud van een structuuronderdeel.
+      doorstroomprofiel:
+        type: string
+        description: >-
+          Informatie over de logische vervolgopleidingen van een
+          structuuronderdeel.
+      begindatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2021-09-01'
+        description: >-
+          Datum vanaf wanneer het structuuronderdeel_detail ingericht kan
+          worden.
+      einddatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2023-08-31'
+        description: Datum tot wanneer het structuuronderdeel_detail ingericht kan worden.
+      curriculumdossier:
+        type: string
+        example: >-
+          https://onderwijs-acceptatie.api.vlaanderen.be/kwalificaties-en-curriculum/structuuronderdelen/v2/structuuronderdeel_detail/ADV-0001/curriculumdossier
+      status:
+        $ref: '#/definitions/detail_status.object'
+      led_onderwerp:
+        type: object
+        description: >-
+          Is een verdere opdeling van de ISCED Studiegebieden, aangepast aan de
+          specifieke situatie van de leer- en ervaringsbewijzendatabank (LED).
+        properties:
+          code:
+            type: string
+            example: '541002'
+            description: LED code gebaseerd op ISCED indeling studiegebieden 99.
+          led_onderwerp_nummer:
+            type: string
+            example: LED-0001
+          omschrijving:
+            type: string
+            example: Bakkerij
+      isced:
+        $ref: '#/definitions/isced.object'
+      bijkomende_toelatingsvoorwaarden:
+        type: array
+        items:
+          properties:
+            omschrijving:
+              type: string
+              example: voldaan hebben aan de voltijdse leerplicht
+        description: >-
+          Voor sommige structuuronderdelen in het secundair onderwijs gelden er
+          naast de algemene toelatingsvoorwaarden ook nog bijkomende
+          toelatingsvoorwaarden.
+      beroepskwalificaties:
+        type: array
+        items:
+          $ref: '#/definitions/beroepskwalificatie.object'
+      deelkwalificaties:
+        type: array
+        items:
+          $ref: '#/definitions/deelkwalificatie.object'
+      trajecten:
+        type: array
+        items:
+          $ref: '#/definitions/traject.object'
+      leerjaren:
+        type: array
+        items:
+          $ref: '#/definitions/leerjaar.object'
+      studiebekrachtigingen:
+        type: array
+        items:
+          $ref: '#/definitions/studiebekrachtiging.object'
+      flexibele_instap:
+        $ref: '#/definitions/flexibele_instap.object'
+      arbeidsovereenkomst:
+        $ref: '#/definitions/arbeidsovereenkomst.object'
+      verplichte_contexten:
+        $ref: '#/definitions/verplichte_contexten.object'
+      geannuleerd:
+        type: boolean
+        example: true
+        description: Geeft aan dat een structuuronderdeel_detail geannuleerd is.
+      annuleerdatum:
+        type: string
+        pattern: /([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/
+        example: '2021-09-01'
+        description: Datum wanneer het structuuronderdeel_detail geannuleerd werd.
+    required:
+      - structuuronderdeel_detail_nummer
+      - status
+  isced.object:
+    type: object
+    description: >-
+      Internationale Standaard Classificatie voor opleidingen naar niveau en
+      richting van de opleidingen.
+    properties:
+      niveau:
+        $ref: '#/definitions/isced_niveau.object'
+      studiegebieden:
+        $ref: '#/definitions/isced_studiegebieden.object'
+  isced_niveau.object:
+    type: object
+    description: Indeling naar isced-niveau (ISCED 2011)
+    properties:
+      code:
+        type: string
+        example: ISCED 1
+      omschrijving:
+        type: string
+        example: Primary education
+    required:
+      - code
+      - omschrijving
+  isced_studiegebieden.object:
+    type: object
+    properties:
+      broad:
+        $ref: '#/definitions/isced_studiegebied_broad.object'
+      narrow:
+        $ref: '#/definitions/isced_studiegebied_narrow.object'
+      detail:
+        $ref: '#/definitions/isced_studiegebied_detail.object'
+  isced_studiegebied_broad.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '01'
+        enum:
+          - '00'
+          - '01'
+          - '02'
+          - '03'
+          - '04'
+          - '05'
+          - '06'
+          - '07'
+          - '08'
+          - '09'
+          - '10'
+      omschrijving:
+        type: string
+        example: Education
+        enum:
+          - Generic programmes and qualifications
+          - Education
+          - Arts and humanities
+          - Social sciences, journalism and information
+          - Business, administration and law
+          - Natural sciences, mathematics and statistics
+          - Information and Communication Technologies (ICTs)
+          - Engineering, manufacturing and construction
+          - Agriculture, forestry, fisheries and veterinary
+          - Health and welfare
+          - Services
+    required:
+      - code
+      - omschrijving
+  isced_studiegebied_narrow.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '001'
+        enum:
+          - '001'
+          - '002'
+          - '003'
+          - '011'
+          - '021'
+          - '022'
+          - '023'
+          - '031'
+          - '032'
+          - '041'
+          - '042'
+          - '051'
+          - '052'
+          - '053'
+          - '054'
+          - '061'
+          - '071'
+          - '072'
+          - '073'
+          - '081'
+          - '082'
+          - '083'
+          - '084'
+          - '091'
+          - '092'
+          - '101'
+          - '102'
+          - '103'
+          - '104'
+      omschrijving:
+        type: string
+        example: Basic programmes and qualifications
+        enum:
+          - Basic programmes and qualifications
+          - Literacy and numeracy
+          - Personal skills
+          - Education
+          - Arts
+          - Humanities (except languages)
+          - Languages
+          - Social and behavioural sciences
+          - Journalism and information
+          - Business and administration
+          - Law
+          - Biological and related sciences
+          - Environment
+          - Physical sciences
+          - Mathematics and statistics
+          - Information and Communication Technologies (ICTs)
+          - Engineering and engineering trades
+          - Manufacturing and processing
+          - Architecture and construction
+          - Agriculture
+          - Forestry
+          - Fisheries
+          - Veterinary
+          - Health
+          - Welfare
+          - Personal services
+          - Safety services
+          - Security services
+          - Transport services
+    required:
+      - code
+      - omschrijving
+  isced_studiegebied_detail.object:
+    type: object
+    properties:
+      code:
+        type: string
+        example: '0011'
+      omschrijving:
+        type: string
+        example: Basic programmes and qualifications
+    required:
+      - code
+      - omschrijving
+  beroepskwalificatie.object:
+    type: object
+    properties:
+      beroepskwalificatie_nr:
+        type: string
+        example: BK-0001
+        description: Het nummer van de beroepskwalificatie zonder versienummer.
+      versie_nr_kort:
+        type: integer
+        example: 1
+        description: Het versienummer van de beroepskwalificatie.
+      versie_nr_lang:
+        type: string
+        example: BK-0001-1
+        description: Het nummer van de beroepskwalificatie met versienummer.
+      titel:
+        type: string
+        example: Animator
+        description: De naam van de beroepskwalificatie.
+      api_url:
+        type: string
+        description: >-
+          Via deze api kunnen extra details van de beroepskwalificatie versie
+          worden opgevraagd.
+      volledigheid:
+        type: string
+        example: Volledig
+        description: >-
+          Geeft aan of de beroepskwalificatie volledig of gedeeltelijk opgenomen
+          is in de samenstelling van het structuuronderdeel. Als de
+          beroepskwalificatie volledig opgenomen is, kan er een bewijs van
+          beroepskwalificatie uitgereikt worden.
+        enum:
+          - Volledig
+          - Gedeeltelijk (enkel competenties)
+    required:
+      - beroepskwalificatie_nr
+      - versie_nr_kort
+      - versie_nr_lang
+      - titel
+  beroepskwalificatie_zonder_volledigheid.object:
+    type: object
+    properties:
+      beroepskwalificatie_nr:
+        type: string
+        example: BK-0001
+        description: Het nummer van de beroepskwalificatie zonder versienummer.
+      versie_nr_kort:
+        type: integer
+        example: 1
+        description: Het versienummer van de beroepskwalificatie.
+      versie_nr_lang:
+        type: string
+        example: BK-0001-1
+        description: Het nummer van de beroepskwalificatie met versienummer.
+      titel:
+        type: string
+        example: Animator
+        description: De naam van de beroepskwalificatie.
+      api_url:
+        type: string
+        description: >-
+          Via deze api kunnen extra details van de beroepskwalificatie versie
+          worden opgevraagd.
+    required:
+      - beroepskwalificatie_nr
+      - versie_nr_kort
+      - versie_nr_lang
+      - titel
+  deelkwalificatie.object:
+    type: object
+    properties:
+      deelkwalificatie_nr_kort:
+        type: string
+        example: DBK-01
+        description: Het nummer van de deelkwalificatie.
+      deelkwalificatie_nr_lang:
+        type: string
+        example: BK-0001-1-DBK-01
+        description: >-
+          Het nummer van de beroepskwalificatie met versienummer en nummer van
+          de deelkwalificatie.
+      titel:
+        type: string
+        example: Plaatser binnenschrijnwerk
+        description: De naam van de deelkwalificatie.
+      volledigheid:
+        type: string
+        example: Volledig
+        description: >-
+          Geeft aan of de deelkwalificatie volledig of gedeeltelijk opgenomen is
+          in de samenstelling van het structuuronderdeel. Als de
+          deelkwalificatie volledig opgenomen is, kan er een bewijs van
+          deelkwalificatie uitgereikt worden.
+        enum:
+          - Volledig
+          - Gedeeltelijk (enkel competenties)
+    required:
+      - deelkwalificatie_nr_kort
+      - deelkwalificatie_nr_lang
+      - titel
+  deelkwalificatie_zonder_volledigheid.object:
+    type: object
+    properties:
+      deelkwalificatie_nr_kort:
+        type: string
+        example: DBK-01
+        description: Het nummer van de deelkwalificatie.
+      deelkwalificatie_nr_lang:
+        type: string
+        example: BK-0001-1-DBK-01
+        description: >-
+          Het nummer van de beroepskwalificatie met versienummer en nummer van
+          de deelkwalificatie.
+      titel:
+        type: string
+        example: Plaatser binnenschrijnwerk
+        description: De naam van de deelkwalificatie.
+    required:
+      - deelkwalificatie_nr_kort
+      - deelkwalificatie_nr_lang
+      - titel
+  traject.object:
+    type: object
+    description: >-
+      Dit is een verzamelterm voor 2 soorten concreet uitgewerkte
+      opleidingsplannen: opleidingsprofielen en standaardtrajecten.
+    properties:
+      code:
+        type: string
+        example: OT-00088
+        description: De code van het opleidingstraject.
+      titel:
+        type: string
+        example: Printmedia
+        description: De naam van het opleidingstraject.
+      type:
+        type: string
+        example: DUAAL_OK3
+        description: >-
+          Geeft type (duaal, buso OV3) en subtype (OK2, buso OV4,
+          kwalificatiefase, …) weer van het opleidingstraject.
+        enum:
+          - ASTRO_DUAAL_OK2_ACT
+          - ASTRO_DUAAL_OK2_GEEN
+          - ASTRO_DUAAL_OK3_ACT
+          - ASTRO_DUAAL_OK3_GEEN
+          - BASISEDUCATIE
+          - BUSO_OV3_KWALIFICATIEFASE
+          - BUSO_OV3_OPLEIDINGSFASE
+          - DUAAL_BUSO_OV3
+          - DUAAL_BUSO_OV4_SENSE_OK3
+          - DUAAL_BUSO_OV4_V_OK2
+          - DUAAL_BUSO_OV4_V_OK3
+          - DUAAL_BUSO_OV4_V_OK4
+          - DUAAL_OK2
+          - DUAAL_OK3
+          - DUAAL_OK4
+          - DUAAL_SENSE_OK3
+          - DUAAL_SENSE_OK4
+          - VO_BEROEPSOPLEIDING
+          - VO_BEROEPSOPLEIDING_OUD_BK
+          - VO_OPLEIDING_ZONDER_BK
+      soort:
+        type: string
+        example: Standaardtraject
+        description: Geeft het soort opleidingstraject weer.
+        enum:
+          - Aanloopstructuuronderdeel
+          - Opleidingsprofiel
+          - Standaardtraject
+      api_url:
+        type: string
+        example: >-
+          https://onderwijs-acceptatie.api.vlaanderen.be/kwalificaties-en-curriculum/trajecten/v2/opleidingstraject/1443
+    required:
+      - code
+      - titel
+      - type
+      - soort
+  studiebekrachtiging.object:
+    type: object
+    properties:
+      naam:
+        type: string
+        example: >-
+          Getuigschrift van de tweede graad van het secundair onderwijs,
+          onderwijskwalificatie niveau 2
+        description: De naam van de studiebekrachtiging.
+      uitgebreide_naam:
+        type: string
+        example: >-
+          Getuigschrift van de tweede graad van het secundair onderwijs,
+          onderwijskwalificatie niveau 2 Dier en milieu duaal
+        description: >-
+          De naam van de studiebekrachtiging inclusief de naam van het
+          structuuronderdeel.
+      led_bewijstype:
+        type: string
+        example: Getuigschrift, onderwijskwalificatie niveau 2
+        description: De naam van het bewijstype zoals dit in LED gekend is.
+        enum:
+          - Getuigschrift, geen onderwijskwalificatie
+          - Getuigschrift, onderwijskwalificatie niveau 2
+          - Diploma, onderwijskwalificatie niveau 3
+          - Diploma, onderwijskwalificatie niveau 4
+          - Bewijs van beroepskwalificatie
+          - Bewijs van deelkwalificatie
+          - Bewijs van competenties
+      vks_niveau:
+        type: string
+        example: BK-4
+        description: >-
+          In de Vlaamse kwalificatiestructuur zijn kwalificaties ondergebracht
+          op 8 niveaus, van basisonderwijs tot universiteit. Dat bevordert de
+          transparantie en uitwisselbaarheid van kwalificaties in het
+          opleidingslandschap en op de arbeidsmarkt.
+      onderwijskwalificatie:
+        type: boolean
+        example: true
+        description: >-
+          Geeft aan of je met dit structuuronderdeel een onderwijskwalificatie
+          kunt behalen of niet.
+      categorie:
+        type: string
+        example: Diploma
+        description: Categorie van studiebekrachtiging.
+        enum:
+          - Getuigschrift
+          - Diploma
+          - Bewijs
+      maximale_studiebekrachtiging:
+        type: boolean
+        example: true
+        description: >-
+          De hoogst haalbare studiebekrachtiging binnen een structuuronderdeel.
+          Als deze kan worden uitgereikt, dan moeten de andere
+          studiebekrachtigingen niet uitgereikt worden omdat deze inherent zijn
+          aan de maximale studiebekrachtiging. Enkel wanneer een leerling deze
+          maximale studiebekrachtiging niet haalt, moet in de andere
+          studiebekrachtigingen gekeken worden naar een studiebekrachtiging waar
+          de leerling wel aan voldoet.
+      beroepskwalificatie:
+        $ref: '#/definitions/beroepskwalificatie_zonder_volledigheid.object'
+      deelkwalificatie:
+        $ref: '#/definitions/deelkwalificatie_zonder_volledigheid.object'
+    required:
+      - naam
+      - uitgebreide_naam
+      - led_bewijstype
+      - onderwijskwalificatie
+      - categorie
+  flexibele_instap.object:
+    type: object
+    description: >-
+      Beschrijft zowel de bewijzen van beroepskwalificatie of deelkwalificatie
+      als de certificaten uit het stelsel van leren en werken die toelating
+      verlenen tot opleidingen duaal van de 3de graad arbeidsmarktfinaliteit.
+    properties:
+      certificaat:
+        type: object
+        properties:
+          via_certificaat:
+            type: boolean
+          titel:
+            type: string
+            example: >-
+              Eén van volgende certificaten (stelsel leren en werken) verleent
+              toelating tot de opleiding:
+            enum:
+              - >-
+                Voor deze opleiding is er geen flexibele instap mogelijk op
+                basis van een certificaat.
+              - >-
+                Volgend certificaat (stelsel leren en werken) verleent toelating
+                tot de opleiding:
+              - >-
+                Eén van volgende certificaten (stelsel leren en werken) verleent
+                toelating tot de opleiding:
+          certificaten:
+            type: array
+            items:
+              $ref: '#/definitions/certificaat.object'
+        required:
+          - via_certificaat
+          - titel
+      bewijs:
+        type: object
+        properties:
+          code:
+            type: string
+            example: VIA_ALLE_BEWIJZEN
+            enum:
+              - VIA_ALLE_BEWIJZEN
+              - VIA_1_VAN_DE_BEWIJZEN
+              - GEEN_BEWIJS
+          titel:
+            type: string
+            example: 'Volgend bewijs verleent toelating tot de opleiding:'
+            enum:
+              - >-
+                Voor deze opleiding is er geen flexibele instap mogelijk op
+                basis van een beroepskwalificatie of deelkwalificatie.
+              - 'Volgend bewijs verleent toelating tot de opleiding:'
+              - >-
+                De combinatie van volgende bewijzen verleent toelating tot de
+                opleiding:
+          bewijzen:
+            type: array
+            items:
+              $ref: '#/definitions/bewijs.object'
+        required:
+          - code
+          - titel
+  certificaat.object:
+    type: object
+    properties:
+      naam:
+        type: string
+        example: Werfbediener
+      uitgebreide_naam:
+        type: string
+        example: Certificaat Werfbediener
+    required:
+      - naam
+      - uitgebreide_naam
+  bewijs.object:
+    type: object
+    properties:
+      naam:
+        type: string
+        example: Administratief medewerker
+      uitgebreide_naam:
+        type: string
+        example: Bewijs van beroepskwalificatie Medewerker ruwbouw
+    required:
+      - naam
+      - uitgebreide_naam
+  arbeidsovereenkomst.object:
+    type: object
+    description: >-
+      Soort overeenkomst die afgesloten wordt binnen de werkplekcomponent in
+      duaal leren.
+    properties:
+      soort_arbeidsovereenkomst:
+        type: object
+        properties:
+          code:
+            type: string
+            example: OAO
+            enum:
+              - OAO
+              - SOAO
+              - DAO
+          naam:
+            type: string
+            example: Overeenkomst Alternerende Opleiding
+            enum:
+              - Overeenkomst Alternerende Opleiding
+              - Stageovereenkomst Alternerende Opleiding
+              - Deeltijdse arbeidsovereenkomst
+        required:
+          - code
+          - naam
+      werkplekcomponent_type:
+        type: string
+        example: Opleidingsuren gesimuleerde werkplek bepaald in bereik 14-38/week
+        enum:
+          - Opleidingsuren gesimuleerde werkplek bepaald in bereik 14-38/week
+          - test
+      uren_per_week:
+        type: integer
+      maribel:
+        type: boolean
+      omschrijving:
+        type: string
+        example: >-
+          De werkplekcomponent in de opleiding ‘Assistentie in wonen, zorg en
+          welzijn duaal’ omvat gemiddeld op jaarbasis minstens 20 opleidingsuren
+          per week op de reële werkplek. Indien de werkplek in aanmerking komt
+          voor de sociale maribel regeling kan er een deeltijdse
+          arbeidsovereenkomst gesloten worden. Wanneer de jongere een deeltijdse
+          arbeidsovereenkomst sluit moet hij 20u werkplekleren aanvullen met de
+          lestijden op school; het totaal hoeft geen 38 opleidingsuren te zijn.
+    required:
+      - soort_arbeidsovereenkomst
+      - werkplekcomponent_type
+      - maribel
+      - tekst
+  verplichte_contexten.object:
+    type: object
+    description: >-
+      Hier wordt, als dat noodzakelijk is, aangegeven welk soort werkplek,
+      toestel, proces, onderwerp of materiaal in de opleiding aan bod komt.
+    properties:
+      code:
+        type: string
+        example: MINIMAAL
+        enum:
+          - MINIMAAL
+          - EXACT
+      aantal:
+        type: integer
+      titel:
+        type: string
+      contexten:
+        type: array
+        items:
+          $ref: '#/definitions/context.object'
+    required:
+      - code
+      - aantal
+      - contexten
+      - tekst
+  context.object:
+    type: object
+    properties:
+      naam:
+        type: string
+        example: >-
+          akkerbouw als soort werkplek, heftruck als soort toestel,
+          hoeknaadlassen halfautomaat als soort proces.
+    required:
+      - naam
+  meta.object:
+    type: object
+    properties:
+      total_elements:
+        type: integer
+        description: Het totaal aantal elementen dat voldoet aan de zoekopdracht
+      total_pages:
+        type: integer
+        description: Het totaal aantal pagina's
+      number:
+        type: integer
+        description: Het huidige paginanummer
+      number_of_elements:
+        type: integer
+        description: Het aantal elementen op deze pagina
+      size:
+        type: integer
+        description: Het aantal elementen per pagina zoals gevraagd in de request
+      first:
+        type: boolean
+        example: true
+        enum:
+          - true
+          - false
+        description: Aanduiding of het eerste element op de huidige pagina staat
+      last:
+        type: boolean
+        example: false
+        enum:
+          - true
+          - false
+        description: Aanduiding of het laatste element op de huidige pagina staat
+    required:
+      - total_elements
+      - total_pages
+      - number
+      - number_of_elements
+      - size
+      - first
+      - last
+  structuuronderdeel-detail-informatie.object:
+    type: object
+    properties:
+      informatie_type:
+        type: string
+        example: CURRICULUMDOSSIER
+        description: Type informatie van een structuuronderdeel detail
+        enum:
+          - CURRICULUMDOSSIER
+      content_type:
+        type: string
+        example: string
+        description: Type informatie van een structuuronderdeel detail
+        enum:
+          - text/plain
+          - text/html
+          - application/pdf
+          - application/octet-stream
+      filename:
+        type: string
+        example: example.pdf
+        description: Type informatie van een structuuronderdeel detail
+      content:
+        type: string
+    required:
+      - informatie_type
+      - content_type
+      - content
